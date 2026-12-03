@@ -9,9 +9,17 @@ export interface SlidingIndicatorStyle {
 }
 
 const LIQUID_TRANSITION_X =
-  "transform 340ms cubic-bezier(0.34, 1.28, 0.64, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
+  "transform 300ms cubic-bezier(0.34, 1.24, 0.64, 1), opacity 160ms ease";
 const LIQUID_TRANSITION_Y =
-  "transform 340ms cubic-bezier(0.34, 1.24, 0.64, 1), height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
+  "transform 300ms cubic-bezier(0.34, 1.2, 0.64, 1), opacity 160ms ease";
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /**
  * Tracks the active item inside a horizontal or vertical nav rail and produces
@@ -58,7 +66,7 @@ export function useSlidingIndicator(
       const size = orientation === "horizontal" ? activeEl.offsetWidth : activeEl.offsetHeight;
       if (size === 0) return;
 
-      const shouldAnimate = allowAnimate && hasMeasuredRef.current;
+      const shouldAnimate = allowAnimate && hasMeasuredRef.current && !prefersReducedMotion();
       hasMeasuredRef.current = true;
 
       setState((prev) => {
@@ -92,19 +100,28 @@ export function useSlidingIndicator(
     return () => ro.disconnect();
   }, [measure]);
 
+  const reducedMotion = prefersReducedMotion();
   const indicatorStyle: SlidingIndicatorStyle =
     orientation === "horizontal"
       ? {
           transform: `translate3d(${state.offset}px, 0, 0)`,
           width: `${state.size}px`,
           opacity: state.visible ? 1 : 0,
-          transition: state.animate ? LIQUID_TRANSITION_X : "opacity 180ms ease",
+          transition: reducedMotion
+            ? "none"
+            : state.animate
+              ? LIQUID_TRANSITION_X
+              : "opacity 160ms ease",
         }
       : {
           transform: `translate3d(0, ${state.offset}px, 0)`,
           height: `${state.size}px`,
           opacity: state.visible ? 1 : 0,
-          transition: state.animate ? LIQUID_TRANSITION_Y : "opacity 180ms ease",
+          transition: reducedMotion
+            ? "none"
+            : state.animate
+              ? LIQUID_TRANSITION_Y
+              : "opacity 160ms ease",
         };
 
   return { containerRef, setItemRef, indicatorStyle, visible: state.visible };

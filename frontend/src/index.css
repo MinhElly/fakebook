@@ -37,12 +37,46 @@
   --glass-teal: #0d9488;
   --glass-ink: #0f172a;
   --glass-ink-muted: #526075;
+
+  /* Purposeful Motion Tokens */
+  --motion-instant: 90ms;
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 html,
 body,
 #root {
   height: 100%;
+}
+
+html {
+  scroll-padding-top: 76px;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :is(button, a, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--glass-accent);
+    outline-offset: 2px;
+  }
 }
 
 body {
@@ -58,14 +92,25 @@ h1, h2, h3, .font-display {
 }
 
 @layer components {
-  /* Atmospheric sunlit mineral daylight backdrop (static CSS, zero scroll jank) */
+  /* Atmospheric sunlit mineral daylight backdrop (GPU-promoted fixed layer, zero scroll repaint) */
   .glass-canvas {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--glass-canvas);
+  }
+
+  .glass-canvas::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-color: var(--glass-canvas);
     background-image:
       radial-gradient(62rem 40rem at 8% -6%, rgba(15, 98, 254, 0.095), transparent 62%),
       radial-gradient(54rem 38rem at 94% 12%, rgba(13, 148, 136, 0.08), transparent 60%),
       radial-gradient(48rem 34rem at 52% 108%, rgba(56, 189, 248, 0.075), transparent 62%);
-    background-attachment: fixed;
+    transform: translateZ(0);
   }
 
   /* Suspended top navigation chrome */
@@ -98,7 +143,24 @@ h1, h2, h3, .font-display {
       inset 0 0 0 1px rgba(255, 255, 255, 0.7),
       0 3px 10px -2px rgba(15, 23, 42, 0.13),
       0 0 0 1px rgba(15, 98, 254, 0.08);
-    will-change: transform;
+  }
+
+  /* Invisible expanded hit target for compact buttons (keeps dense UI crisp while improving touch ergonomics) */
+  .hit-target-expand {
+    position: relative;
+  }
+
+  .hit-target-expand::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+  }
+
+  @media (pointer: coarse) {
+    .hit-target-expand::after {
+      inset: -8px;
+    }
   }
 
   /* Tactile hover & press transitions for sidebar items and nav orbs */
@@ -258,7 +320,7 @@ h1, h2, h3, .font-display {
     color: var(--glass-ink);
     border: 1px solid rgba(15, 23, 42, 0.07);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, transform var(--motion-instant) var(--ease-enter);
   }
 
   .glass-btn-secondary:hover:not(:disabled) {
@@ -266,11 +328,15 @@ h1, h2, h3, .font-display {
     border-color: rgba(15, 23, 42, 0.11);
   }
 
+  .glass-btn-secondary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
   .glass-btn-soft {
     background: var(--glass-accent-soft);
     color: var(--glass-accent);
     border: 1px solid rgba(15, 98, 254, 0.14);
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, transform var(--motion-instant) var(--ease-enter);
   }
 
   .glass-btn-soft:hover:not(:disabled) {
@@ -278,16 +344,50 @@ h1, h2, h3, .font-display {
     border-color: rgba(15, 98, 254, 0.24);
   }
 
+  .glass-btn-soft:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
   .glass-icon-orb {
     background: rgba(226, 234, 244, 0.68);
     color: var(--glass-ink);
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(15, 23, 42, 0.06);
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    transition:
+      background-color var(--motion-fast) ease,
+      color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      transform var(--motion-instant) var(--ease-spring);
   }
 
   .glass-icon-orb:hover:not(:disabled) {
     background: rgba(213, 224, 238, 0.88);
+  }
+
+  .glass-icon-orb:active:not(:disabled) {
+    transform: scale(0.93);
+  }
+
+  .glass-icon-dark {
+    background: rgba(15, 23, 42, 0.68);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+    transition:
+      background-color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      transform var(--motion-instant) var(--ease-spring);
+  }
+
+  .glass-icon-dark:hover:not(:disabled) {
+    background: rgba(15, 23, 42, 0.88);
+    border-color: rgba(255, 255, 255, 0.38);
+  }
+
+  .glass-icon-dark:active:not(:disabled) {
+    transform: scale(0.93);
   }
 
   .glass-icon-orb-active {
@@ -415,6 +515,118 @@ h1, h2, h3, .font-display {
   animation: fbPulse 2.4s ease-in-out infinite;
 }
 
+@keyframes reactionPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.26);
+  }
+  72% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-reaction-pop {
+  animation: reactionPop 260ms var(--ease-spring) both;
+}
+
+@keyframes reactionItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-reaction-item {
+  animation: reactionItemIn 200ms var(--ease-spring) both;
+  animation-delay: calc(var(--stagger-index, 0) * 24ms);
+}
+
+@keyframes mediaFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-media-fade {
+  animation: mediaFadeIn 190ms var(--ease-enter) both;
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.animate-toast-out {
+  animation: toastOut 130ms var(--ease-exit) forwards;
+}
+
+/* Native <dialog> smooth enter/exit transitions */
+dialog.glass-modal {
+  transition:
+    opacity var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit),
+    display var(--motion-fast) allow-discrete,
+    overlay var(--motion-fast) allow-discrete;
+}
+
+dialog.glass-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--motion-base) var(--ease-enter),
+    transform var(--motion-base) var(--ease-enter),
+    display var(--motion-base) allow-discrete,
+    overlay var(--motion-base) allow-discrete;
+}
+
+@starting-style {
+  dialog.glass-modal[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+dialog.glass-modal::backdrop {
+  transition:
+    opacity var(--motion-fast) var(--ease-exit),
+    display var(--motion-fast) allow-discrete,
+    overlay var(--motion-fast) allow-discrete;
+}
+
+dialog.glass-modal[open]::backdrop {
+  opacity: 1;
+  transition:
+    opacity var(--motion-base) var(--ease-enter),
+    display var(--motion-base) allow-discrete,
+    overlay var(--motion-base) allow-discrete;
+}
+
+@starting-style {
+  dialog.glass-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
 /* Scrollbar polish */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -442,23 +654,12 @@ h1, h2, h3, .font-display {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton,
-  .animate-pulse,
-  .animate-spin,
-  .animate-fb-pulse,
-  .animate-slide-up,
-  .animate-glass-modal,
-  .animate-glass-dropdown,
-  .animate-glass-nav,
-  .animate-glass-sidebar-left,
-  .animate-glass-sidebar-right {
-    animation: none !important;
-  }
-
-  .glass-pill-slider,
-  .glass-nav,
-  .glass-nav-orb-motion,
-  .glass-sidebar-row {
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

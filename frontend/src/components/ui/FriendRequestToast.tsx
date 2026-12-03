@@ -1,6 +1,7 @@
 import MediaImage from "@/components/feed/MediaImage";
 import BrandMark from "@/components/ui/BrandMark";
-import { useEffect } from "react";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { getUserAvatarUrl, type FriendRequestItem } from "@/services/friendsService";
 
@@ -20,13 +21,17 @@ export default function FriendRequestToast({
   duration = 8000,
 }: FriendRequestToastProps) {
   const navigate = useNavigate();
+  const [closing, setClosing] = useState(false);
+
+  const dismiss = useCallback(() => {
+    setClosing(true);
+    window.setTimeout(onClose, 130);
+  }, [onClose]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      onClose();
-    }, duration);
-    return () => clearTimeout(timer);
-  }, [onClose, duration]);
+    const timer = window.setTimeout(dismiss, duration);
+    return () => window.clearTimeout(timer);
+  }, [dismiss, duration]);
 
   const sender = request.sender;
   const avatarUrl = getUserAvatarUrl(sender);
@@ -34,28 +39,27 @@ export default function FriendRequestToast({
   const handleProfileClick = () => {
     if (sender && sender.id) {
       navigate(`/profile/${sender.id}`);
-      onClose();
+      dismiss();
     }
   };
 
   return (
-    <div className="fixed bottom-5 left-5 z-[210] w-[360px] max-w-[calc(100vw-40px)] glass-modal rounded-2xl p-4 animate-slide-up">
+    <div
+      role="status"
+      aria-live="polite"
+      className={`fixed bottom-5 right-5 z-[210] w-[360px] max-w-[calc(100vw-40px)] glass-modal rounded-2xl p-4 ${
+        closing ? "animate-toast-out" : "animate-slide-up"
+      }`}
+    >
       {/* Header Notification Title */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <BrandMark size={22} />
           <span className="text-xs font-semibold text-[#526075]">Lời mời kết bạn mới</span>
         </div>
-        <button
-          type="button"
-          aria-label="Đóng"
-          onClick={onClose}
-          className="w-7 h-7 rounded-full hover:bg-slate-900/[0.06] text-[#526075] flex items-center justify-center transition-colors"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <IconButton size="xs" variant="ghost" aria-label="Đóng thông báo lời mời" onClick={dismiss}>
+          <CloseIcon className="w-4 h-4" />
+        </IconButton>
       </div>
 
       {/* Body Info */}
@@ -89,9 +93,9 @@ export default function FriendRequestToast({
               type="button"
               onClick={() => {
                 onAccept(request);
-                onClose();
+                dismiss();
               }}
-              className="flex-1 py-1.5 glass-btn-primary text-xs font-semibold rounded-xl text-center"
+              className="flex-1 py-2 glass-btn-primary text-xs font-semibold rounded-xl text-center"
             >
               Chấp nhận
             </button>
@@ -99,9 +103,9 @@ export default function FriendRequestToast({
               type="button"
               onClick={() => {
                 onReject(request);
-                onClose();
+                dismiss();
               }}
-              className="flex-1 py-1.5 glass-btn-secondary text-xs font-semibold rounded-xl text-center"
+              className="flex-1 py-2 glass-btn-secondary text-xs font-semibold rounded-xl text-center"
             >
               Xóa
             </button>

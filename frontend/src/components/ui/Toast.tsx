@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 
 export interface ToastProps {
   message: string;
@@ -8,45 +9,64 @@ export interface ToastProps {
 }
 
 export default function Toast({ message, type, onClose, duration = 3000 }: ToastProps) {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onClose();
-    }, duration);
-    return () => clearTimeout(timer);
-  }, [onClose, duration]);
+  const [closing, setClosing] = useState(false);
 
+  const dismiss = useCallback(() => {
+    setClosing(true);
+    window.setTimeout(onClose, 130);
+  }, [onClose]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(dismiss, duration);
+    return () => window.clearTimeout(timer);
+  }, [dismiss, duration]);
+
+  const isError = type === "error";
   const isSuccess = type === "success";
 
   return (
-    <div className="fixed bottom-5 left-5 z-[200] flex items-center gap-3 px-4 py-3 rounded-2xl glass-modal transition-all animate-slide-up max-w-[calc(100vw-40px)]">
+    <div
+      role={isError ? "alert" : "status"}
+      aria-live={isError ? "assertive" : "polite"}
+      className={`fixed bottom-5 left-5 z-[200] flex items-center gap-3 px-4 py-3 rounded-2xl glass-modal max-w-[calc(100vw-40px)] ${
+        closing ? "animate-toast-out" : "animate-slide-up"
+      }`}
+    >
       <div
         className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-          isSuccess ? "bg-[#0D9488]/12 text-[#0D9488]" : "bg-red-500/12 text-[#DC2626]"
+          isSuccess
+            ? "bg-[#0D9488]/12 text-[#0D9488]"
+            : isError
+              ? "bg-red-500/12 text-[#DC2626]"
+              : "bg-[#0F62FE]/12 text-[#0F62FE]"
         }`}
+        aria-hidden="true"
       >
         {isSuccess ? (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
           </svg>
-        ) : (
+        ) : isError ? (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" />
           </svg>
         )}
       </div>
 
       <div className="flex-1 text-sm font-semibold text-[#0F172A]">{message}</div>
 
-      <button
-        type="button"
+      <IconButton
+        size="xs"
+        variant="ghost"
         aria-label="Đóng thông báo"
-        onClick={onClose}
-        className="text-[#526075] hover:text-[#0F172A] p-1 rounded-full hover:bg-slate-900/[0.06] transition-colors"
+        onClick={dismiss}
       >
-        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-        </svg>
-      </button>
+        <CloseIcon className="w-4 h-4" />
+      </IconButton>
     </div>
   );
 }

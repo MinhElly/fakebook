@@ -123,7 +123,7 @@ export default function HomePage() {
       {toastMessage && (
         <Toast
           message={toastMessage}
-          type={toastMessage.includes("Lỗi") ? "error" : "success"}
+          type={/lỗi|không thể|thất bại/i.test(toastMessage) ? "error" : "success"}
           onClose={() => setToastMessage(null)}
         />
       )}
