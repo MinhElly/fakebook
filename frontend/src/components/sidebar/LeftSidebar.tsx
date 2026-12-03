@@ -1,36 +1,37 @@
 import Skeleton from "@/components/ui/Skeleton";
 import MediaImage from "@/components/feed/MediaImage";
+import SidebarPrismIcon, { type SidebarPrismIconName } from "@/components/ui/SidebarPrismIcon";
 import { useLocation, useNavigate } from "react-router";
 import { useUserStore } from "@/stores/userStore";
 import { useSlidingIndicator } from "@/hooks/useSlidingIndicator";
 
-const NAV_LINKS = [
+const NAV_LINKS: {
+  label: string;
+  path: string;
+  icon: SidebarPrismIconName;
+  accent: string;
+  accentGlow: string;
+}[] = [
   {
-    icon: (
-      <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" />
-      </svg>
-    ),
     label: "Bảng tin",
     path: "/",
+    icon: "user-feed",
+    accent: "#0F62FE",
+    accentGlow: "rgba(15, 98, 254, 0.42)",
   },
   {
-    icon: (
-      <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19m16 0v-1.5a3.5 3.5 0 0 0-2.5-3.35M15 4.2a3.2 3.2 0 0 1 0 6.1M10 10.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z" />
-      </svg>
-    ),
     label: "Bạn bè",
     path: "/friends",
+    icon: "user-friends",
+    accent: "#0D9488",
+    accentGlow: "rgba(13, 148, 136, 0.42)",
   },
   {
-    icon: (
-      <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4v-15a1 1 0 0 1 1-1Z" />
-      </svg>
-    ),
     label: "Đã lưu",
     path: "/saved",
+    icon: "user-saved",
+    accent: "#D97706",
+    accentGlow: "rgba(217, 119, 6, 0.42)",
   },
 ];
 
@@ -39,6 +40,7 @@ export default function LeftSidebar() {
   const location = useLocation();
   const { profile, loading: profileLoading } = useUserStore();
   const activeIndex = NAV_LINKS.findIndex((item) => item.path === location.pathname);
+  const activeItem = activeIndex >= 0 ? NAV_LINKS[activeIndex] : NAV_LINKS[0];
   const { containerRef, setItemRef, indicatorStyle } = useSlidingIndicator(activeIndex, "vertical");
 
   return (
@@ -82,16 +84,22 @@ export default function LeftSidebar() {
       <hr className="glass-divider my-1.5" />
 
       {/* Nav links with vertical sliding Liquid Glass indicator */}
-      <div ref={containerRef} className="relative space-y-1 mt-1">
+      <div ref={containerRef} className="relative space-y-1.5 mt-1">
         <span
           aria-hidden="true"
           style={indicatorStyle}
           className="glass-pill-slider absolute left-0 right-0 top-0 rounded-xl pointer-events-none flex items-center"
         >
-          <span className="hidden lg:block w-[3px] h-5 rounded-full bg-[#0F62FE] ml-1 shadow-[0_0_8px_rgba(15,98,254,0.45)]" />
+          <span
+            className="hidden lg:block w-[3px] h-5 rounded-full ml-1 transition-colors duration-200"
+            style={{
+              backgroundColor: activeItem.accent,
+              boxShadow: `0 0 8px ${activeItem.accentGlow}`,
+            }}
+          />
         </span>
 
-        {NAV_LINKS.map(({ icon, label, path }, index) => {
+        {NAV_LINKS.map(({ icon, label, path, accent, accentGlow }, index) => {
           const active = index === activeIndex;
           return (
             <button
@@ -101,26 +109,32 @@ export default function LeftSidebar() {
               title={label}
               aria-current={active ? "page" : undefined}
               onClick={() => navigate(path)}
+              style={active ? { color: accent } : undefined}
               className={`relative z-10 flex items-center md:justify-center lg:justify-start gap-0 lg:gap-3 p-2 rounded-xl glass-sidebar-row group w-full focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
-                active
-                  ? "text-[#0F62FE] font-semibold"
-                  : "text-[#0F172A] hover:bg-white/55 font-medium"
+                active ? "font-semibold" : "text-[#0F172A] hover:bg-white/60 font-medium"
               }`}
             >
               <span
-                className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                  active
-                    ? "bg-[#0F62FE]/12 text-[#0F62FE] scale-[1.03]"
-                    : "bg-slate-900/[0.045] text-[#526075] group-hover:bg-white/90 group-hover:text-[#0F172A] group-hover:scale-105"
+                style={{
+                  filter: active
+                    ? `drop-shadow(0 4px 10px ${accentGlow})`
+                    : "drop-shadow(0 2px 5px rgba(15, 23, 42, 0.14))",
+                }}
+                className={`flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
+                  active ? "scale-[1.05]" : "group-hover:scale-[1.07]"
                 }`}
               >
-                {icon}
+                <SidebarPrismIcon name={icon} size={36} />
               </span>
               <span className="hidden lg:block text-[14px]">{label}</span>
             </button>
           );
         })}
       </div>
+
+      <p className="hidden lg:block text-[11px] text-[#64748B] px-2 pt-4 mt-auto leading-relaxed">
+        Fakebook · Mạng xã hội kết nối cộng đồng
+      </p>
     </aside>
   );
 }
