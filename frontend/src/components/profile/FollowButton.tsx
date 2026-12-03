@@ -38,10 +38,10 @@ export default function FollowButton({ user, size = "md" }: Props) {
     <button
       onClick={handleToggleFollow}
       disabled={loading || pendingUsers.has(String(user.id))}
-      className={`flex items-center gap-1.5 font-semibold rounded-lg transition-colors ${pad} ${
+      className={`flex items-center gap-1.5 font-semibold rounded-xl transition-all ${pad} ${
         following
-          ? "bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21]"
-          : "bg-[#1877F2] hover:bg-[#166FE5] text-white"
+          ? "glass-btn-secondary"
+          : "glass-btn-primary"
       } ${loading ? "opacity-75 cursor-not-allowed" : ""}`}
     >
       {loading ? (

@@ -1,4 +1,5 @@
 import type { FriendTabType } from "@/services/friendsService";
+import { useSlidingIndicator } from "@/hooks/useSlidingIndicator";
 
 interface FriendsSidebarProps {
   activeTab: FriendTabType;
@@ -72,42 +73,55 @@ export default function FriendsSidebar({
     },
   ];
 
+  const activeIndex = menuItems.findIndex((item) => item.id === activeTab);
+  const { containerRef, setItemRef, indicatorStyle } = useSlidingIndicator(activeIndex, "vertical");
+
   return (
     <>
-      {/* ── Desktop Left Sidebar ───────────────────────────────────── */}
-      <aside className="hidden md:block w-80 lg:w-[360px] bg-white border-r border-[#E4E6EB] p-4 flex-shrink-0 min-h-[calc(100vh-56px)] sticky top-14">
+      {/* ── Desktop Left Floating Glass Sidebar ────────────────────── */}
+      <aside className="hidden md:block w-72 lg:w-[304px] glass-panel rounded-2xl p-4 flex-shrink-0 h-fit md:sticky md:top-20 md:ml-4 md:my-5 animate-glass-sidebar-left">
         <div className="flex items-center justify-between mb-4">
-          <h1 className="text-2xl font-bold text-[#1C1E21]">Bạn bè</h1>
+          <h1 className="text-xl font-bold tracking-[-0.02em] text-[#0F172A]">Bạn bè</h1>
           <button
             onClick={onOpenSentModal}
             title="Xem lời mời đã gửi"
-            className="p-2 rounded-full hover:bg-[#F0F2F5] text-[#65676B] hover:text-[#1877F2] transition-colors"
+            aria-label="Xem lời mời đã gửi"
+            className="w-9 h-9 rounded-full glass-icon-orb glass-nav-orb-motion flex items-center justify-center"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
             </svg>
           </button>
         </div>
 
-        <nav className="space-y-1">
-          {menuItems.map((item) => {
-            const isActive = activeTab === item.id;
+        <nav ref={containerRef} className="relative space-y-1">
+          <span
+            aria-hidden="true"
+            style={indicatorStyle}
+            className="glass-pill-slider absolute left-0 right-0 top-0 rounded-xl pointer-events-none flex items-center"
+          >
+            <span className="w-[3px] h-6 rounded-full bg-[#0F62FE] ml-1 shadow-[0_0_8px_rgba(15,98,254,0.45)]" />
+          </span>
+
+          {menuItems.map((item, index) => {
+            const isActive = index === activeIndex;
             return (
               <button
                 key={item.id}
+                ref={setItemRef(index)}
                 onClick={() => onTabChange(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                className={`relative z-10 w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold glass-sidebar-row group ${
                   isActive
-                    ? "bg-[#E7F3FF] text-[#1877F2]"
-                    : "hover:bg-[#F0F2F5] text-[#050505]"
+                    ? "text-[#0F62FE]"
+                    : "hover:bg-white/55 text-[#0F172A]"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 ${
                       isActive
-                        ? "bg-[#1877F2] text-white"
-                        : "bg-[#E4E6EB] text-[#050505]"
+                        ? "bg-[#0F62FE] text-white shadow-xs scale-[1.03]"
+                        : "bg-slate-900/[0.05] text-[#526075] group-hover:bg-white/90 group-hover:text-[#0F172A] group-hover:scale-105"
                     }`}
                   >
                     {item.icon}
@@ -116,7 +130,7 @@ export default function FriendsSidebar({
                 </div>
 
                 {item.badge !== null && item.badge !== undefined && (
-                  <span className="bg-[#E41E3F] text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-[#DC2626] text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform duration-200 group-hover:scale-105">
                     {item.badge}
                   </span>
                 )}
@@ -125,38 +139,38 @@ export default function FriendsSidebar({
           })}
         </nav>
 
-        <hr className="my-4 border-[#E4E6EB]" />
+        <hr className="my-4 glass-divider" />
 
-        <div className="px-3">
+        <div className="px-2">
           <button
             onClick={onOpenSentModal}
-            className="w-full flex items-center justify-between text-left text-sm font-medium text-[#1877F2] hover:underline py-1"
+            className="w-full flex items-center justify-between text-left text-sm font-semibold text-[#0F62FE] hover:underline py-1 group"
           >
             <span>Lời mời đã gửi</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
       </aside>
 
-      {/* ── Mobile Horizontal Pill Navigation ────────────────────── */}
-      <div className="md:hidden bg-white border-b border-[#E4E6EB] p-2 overflow-x-auto flex items-center gap-2 scrollbar-none sticky top-14 z-30">
+      {/* ── Mobile Horizontal Glass Pill Navigation ────────────────── */}
+      <div className="md:hidden glass-nav px-3 py-2.5 overflow-x-auto flex items-center gap-2 scrollbar-none sticky top-16 z-30">
         {menuItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
               onClick={() => onTabChange(item.id)}
-              className={`flex-shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
+              className={`flex-shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 ${
                 isActive
-                  ? "bg-[#1877F2] text-white"
-                  : "bg-[#E4E6EB] text-[#050505]"
+                  ? "glass-btn-primary"
+                  : "glass-btn-secondary"
               }`}
             >
               <span>{item.label}</span>
               {item.badge !== null && item.badge !== undefined && (
-                <span className="bg-[#E41E3F] text-white text-[10px] px-1.5 py-0.2 rounded-full">
+                <span className="bg-[#DC2626] text-white text-[10px] px-1.5 py-0.2 rounded-full">
                   {item.badge}
                 </span>
               )}
@@ -165,7 +179,7 @@ export default function FriendsSidebar({
         })}
         <button
           onClick={onOpenSentModal}
-          className="flex-shrink-0 bg-[#F0F2F5] text-[#1877F2] px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap"
+          className="flex-shrink-0 glass-btn-soft px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap"
         >
           Lời mời đã gửi
         </button>

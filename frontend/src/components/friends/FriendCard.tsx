@@ -111,16 +111,16 @@ export default function FriendCard({
   };
 
   return (
-    <div className="flex flex-col bg-white border border-[#E4E6EB] rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+    <div className="flex flex-col glass-card-interactive rounded-2xl overflow-hidden">
       {/* ── Avatar / Photo Top area ────────────────────────────────── */}
       <div
         onClick={handleProfileClick}
-        className="relative aspect-square w-full bg-[#F0F2F5] cursor-pointer overflow-hidden group"
+        className="relative aspect-square w-full bg-slate-900/[0.04] cursor-pointer overflow-hidden group"
       >
         <MediaImage
           src={avatarUrl}
           alt={user.displayName || "Avatar"}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             if (!target.src.includes("default-avatar.svg")) {
@@ -131,18 +131,18 @@ export default function FriendCard({
       </div>
 
       {/* ── Content & Actions ──────────────────────────────────────── */}
-      <div className="p-3 flex flex-col justify-between flex-1 gap-2">
+      <div className="p-3.5 flex flex-col justify-between flex-1 gap-2">
         {cardType === "friend" && <PresenceIndicator userId={user.id} enabled={actionDoneText !== "Đã hủy kết bạn"} />}
         <div>
           <h3
             onClick={handleProfileClick}
-            className="font-semibold text-[#050505] hover:underline cursor-pointer truncate text-base leading-tight"
+            className="font-semibold text-[#0F172A] hover:underline cursor-pointer truncate text-[15px] leading-tight"
             title={user.displayName || user.username}
           >
             {user.displayName || user.username || "Người dùng"}
           </h3>
 
-          <div className="text-xs text-[#65676B] mt-1 h-4 flex items-center gap-1 truncate">
+          <div className="text-xs text-[#526075] mt-1 h-4 flex items-center gap-1 truncate">
             {mutualFriendsCount > 0 ? (
               <span>{mutualFriendsCount} bạn chung</span>
             ) : user.location ? (
@@ -157,7 +157,7 @@ export default function FriendCard({
 
         {/* ── Action Buttons State Feedback ─────────────────────────── */}
         {actionDoneText ? (
-          <div className="text-center py-2 px-3 bg-[#F0F2F5] text-[#65676B] text-xs font-semibold rounded-lg">
+          <div className="text-center py-2 px-3 bg-slate-900/[0.05] text-[#526075] text-xs font-semibold rounded-xl">
             {actionDoneText}
           </div>
         ) : (
@@ -167,14 +167,14 @@ export default function FriendCard({
                 <button
                   disabled={loading}
                   onClick={handleAccept}
-                  className="w-full py-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-sm rounded-lg transition-colors disabled:opacity-50"
+                  className="w-full py-2 glass-btn-primary font-semibold text-sm rounded-xl disabled:opacity-50"
                 >
                   {loading ? "Đang xử lý..." : "Xác nhận"}
                 </button>
                 <button
                   disabled={loading}
                   onClick={handleReject}
-                  className="w-full py-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#050505] font-semibold text-sm rounded-lg transition-colors disabled:opacity-50"
+                  className="w-full py-2 glass-btn-secondary font-semibold text-sm rounded-xl disabled:opacity-50"
                 >
                   Xóa
                 </button>
@@ -186,7 +186,7 @@ export default function FriendCard({
                 <button
                   disabled={loading}
                   onClick={handleAddFriend}
-                  className="w-full py-2 bg-[#E7F3FF] hover:bg-[#DBEAFE] text-[#1877F2] font-semibold text-sm rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="w-full py-2 glass-btn-soft font-semibold text-sm rounded-xl disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
@@ -197,7 +197,7 @@ export default function FriendCard({
                   <button
                     disabled={loading}
                     onClick={() => onRemoveSuggestion(user.id)}
-                    className="w-full py-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#050505] font-semibold text-sm rounded-lg transition-colors disabled:opacity-50"
+                    className="w-full py-2 glass-btn-secondary font-semibold text-sm rounded-xl disabled:opacity-50"
                   >
                     Gỡ
                   </button>
@@ -209,7 +209,7 @@ export default function FriendCard({
               <>
                 <button
                   onClick={handleProfileClick}
-                  className="w-full py-2 bg-[#E7F3FF] hover:bg-[#DBEAFE] text-[#1877F2] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full py-2 glass-btn-soft font-semibold text-sm rounded-xl flex items-center justify-center gap-1.5"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -219,7 +219,7 @@ export default function FriendCard({
                 <button
                   disabled={loading}
                   onClick={handleUnfriend}
-                  className="w-full py-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#050505] font-semibold text-sm rounded-lg transition-colors disabled:opacity-50"
+                  className="w-full py-2 glass-btn-secondary font-semibold text-sm rounded-xl disabled:opacity-50"
                 >
                   Hủy kết bạn
                 </button>
@@ -230,7 +230,7 @@ export default function FriendCard({
               <button
                 disabled={loading}
                 onClick={handleCancelSent}
-                className="w-full py-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#050505] font-semibold text-sm rounded-lg transition-colors disabled:opacity-50"
+                className="w-full py-2 glass-btn-secondary font-semibold text-sm rounded-xl disabled:opacity-50"
               >
                 {loading ? "Đang hủy..." : "Hủy lời mời"}
               </button>

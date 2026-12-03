@@ -93,42 +93,44 @@ export default function EditProfileModal({ onClose }: Props) {
     }
   }
 
-  const inputCls = "w-full border border-[#CED0D4] rounded-lg px-3 h-11 text-sm outline-none focus:border-[#1877F2] text-[#1C1E21] placeholder-[#90949C] transition-colors disabled:bg-gray-100";
-  const labelCls = "block text-sm font-semibold text-[#1C1E21] mb-1.5";
+  const inputCls = "w-full glass-input rounded-xl px-3.5 h-11 text-sm outline-none placeholder-[#64748B] disabled:opacity-60";
+  const labelCls = "block text-sm font-semibold text-[#0F172A] mb-1.5";
 
   return (
     <>
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
 
-      <div className="fixed inset-0 z-[100] flex items-center justify-center">
-        <div className="absolute inset-0 bg-black/50" onClick={isSaving ? undefined : onClose} />
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3">
+        <div className="absolute inset-0 glass-scrim" onClick={isSaving ? undefined : onClose} />
 
-        <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-[560px] mx-4 max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="relative glass-modal rounded-3xl w-full max-w-[560px] max-h-[90vh] flex flex-col overflow-hidden animate-glass-modal">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E4E6EB] flex-shrink-0">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b glass-divider flex-shrink-0">
             <div className="w-9" />
-            <h2 className="font-bold text-[#1C1E21] text-lg">Chỉnh sửa trang cá nhân</h2>
+            <h2 className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">Chỉnh sửa trang cá nhân</h2>
             <button
               onClick={onClose}
               disabled={isSaving}
-              className="w-9 h-9 rounded-full bg-[#E4E6EB] hover:bg-[#D8DADF] flex items-center justify-center transition-colors disabled:opacity-50"
+              className="w-9 h-9 rounded-full glass-icon-orb flex items-center justify-center disabled:opacity-50"
             >
-              <svg className="w-5 h-5 text-[#1C1E21]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
             </button>
           </div>
 
           {/* Tabs */}
-          <div className="flex border-b border-[#E4E6EB] flex-shrink-0">
-            {([["info", "Thông tin"], ["avatar", "Ảnh đại diện"], ["cover", "Ảnh bìa"]] as [Tab, string][]).map(([t, label]) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                disabled={isSaving}
-                className={`flex-1 py-3 text-sm font-semibold transition-colors ${tab === t ? "text-[#1877F2] border-b-[3px] border-[#1877F2]" : "text-[#65676B] hover:bg-[#F0F2F5]"}`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="px-5 pt-3 pb-2 flex-shrink-0">
+            <div className="glass-pill-rail p-1 rounded-2xl flex gap-1">
+              {([["info", "Thông tin"], ["avatar", "Ảnh đại diện"], ["cover", "Ảnh bìa"]] as [Tab, string][]).map(([t, label]) => (
+                <button
+                  key={t}
+                  onClick={() => setTab(t)}
+                  disabled={isSaving}
+                  className={`flex-1 py-2 text-sm font-semibold rounded-xl transition-all ${tab === t ? "glass-pill-active" : "text-[#526075] hover:text-[#0F172A]"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Body */}
@@ -142,7 +144,7 @@ export default function EditProfileModal({ onClose }: Props) {
                 <div>
                   <label className={labelCls}>Tiểu sử</label>
                   <textarea
-                    className="w-full border border-[#CED0D4] rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#1877F2] text-[#1C1E21] placeholder-[#90949C] resize-none transition-colors disabled:bg-gray-100"
+                    className="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm outline-none text-[#0F172A] placeholder-[#64748B] resize-none transition-colors disabled:opacity-60"
                     rows={3}
                     disabled={isSaving}
                     value={form.bio}
@@ -150,29 +152,29 @@ export default function EditProfileModal({ onClose }: Props) {
                     placeholder="Mô tả bản thân..."
                     maxLength={101}
                   />
-                  <p className="text-xs text-[#65676B] text-right mt-0.5">{form.bio.length}/101</p>
+                  <p className="text-xs text-[#526075] text-right mt-0.5">{form.bio.length}/101</p>
                 </div>
                 <div>
                   <label className={labelCls}>
-                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z"/></svg> Nơi sống</span>
+                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z"/></svg> Nơi sống</span>
                   </label>
                   <input className={inputCls} disabled={isSaving} value={form.location} onChange={update("location")} placeholder="Thành phố, Quốc gia" />
                 </div>
                 <div>
                   <label className={labelCls}>
-                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2.12-1.15V17h2V7.4L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg> Học vấn</span>
+                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2.12-1.15V17h2V7.4L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg> Học vấn</span>
                   </label>
                   <input className={inputCls} disabled={isSaving} value={form.education} onChange={update("education")} placeholder="Trường học, Đại học..." />
                 </div>
                 <div>
                   <label className={labelCls}>
-                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> Nơi làm việc</span>
+                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> Nơi làm việc</span>
                   </label>
                   <input className={inputCls} disabled={isSaving} value={form.work} onChange={update("work")} placeholder="Công ty, vị trí..." />
                 </div>
                 <div>
                   <label className={labelCls}>
-                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Tình trạng quan hệ</span>
+                    <span className="flex items-center gap-2"><svg className="w-5 h-5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Tình trạng quan hệ</span>
                   </label>
                   <select
                     className={`${inputCls} cursor-pointer`}
@@ -194,10 +196,10 @@ export default function EditProfileModal({ onClose }: Props) {
                   <MediaImage
                     src={avatarPreview}
                     alt="avatar preview"
-                    className="w-32 h-32 rounded-full object-cover border-4 border-[#E4E6EB]"
+                    className="w-32 h-32 rounded-full object-cover ring-4 ring-white shadow-md"
                     onError={(e) => (e.currentTarget.src = profile.avatar)}
                   />
-                  <p className="text-sm text-[#65676B]">Xem trước ảnh đại diện</p>
+                  <p className="text-sm text-[#526075]">Xem trước ảnh đại diện</p>
                 </div>
 
                 <div>
@@ -213,7 +215,7 @@ export default function EditProfileModal({ onClose }: Props) {
                         setAvatarPreview(URL.createObjectURL(file));
                       }
                     }}
-                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-[#1877F2] hover:file:bg-blue-100 cursor-pointer"
+                    className="block w-full text-sm text-[#526075] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#0F62FE]/10 file:text-[#0F62FE] hover:file:bg-[#0F62FE]/15 cursor-pointer"
                   />
                 </div>
               </div>
@@ -225,10 +227,10 @@ export default function EditProfileModal({ onClose }: Props) {
                   <MediaImage
                     src={coverPreview}
                     alt="cover preview"
-                    className="w-full h-32 object-cover rounded-xl border border-[#E4E6EB]"
+                    className="w-full h-32 object-cover rounded-2xl border border-slate-900/10"
                     onError={(e) => (e.currentTarget.src = profile.cover)}
                   />
-                  <p className="text-sm text-[#65676B] mt-1 text-center">Xem trước ảnh bìa</p>
+                  <p className="text-sm text-[#526075] mt-1 text-center">Xem trước ảnh bìa</p>
                 </div>
 
                 <div>
@@ -244,7 +246,7 @@ export default function EditProfileModal({ onClose }: Props) {
                         setCoverPreview(URL.createObjectURL(file));
                       }
                     }}
-                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-[#1877F2] hover:file:bg-blue-100 cursor-pointer"
+                    className="block w-full text-sm text-[#526075] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#0F62FE]/10 file:text-[#0F62FE] hover:file:bg-[#0F62FE]/15 cursor-pointer"
                   />
                 </div>
               </div>
@@ -252,18 +254,18 @@ export default function EditProfileModal({ onClose }: Props) {
           </div>
 
           {/* Footer */}
-          <div className="px-4 py-3 border-t border-[#E4E6EB] flex gap-2 flex-shrink-0">
+          <div className="px-5 py-3.5 border-t glass-divider flex gap-2.5 flex-shrink-0">
             <button
               onClick={onClose}
               disabled={isSaving}
-              className="flex-1 h-10 rounded-lg bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] font-semibold text-sm transition-colors disabled:opacity-50"
+              className="flex-1 h-10 rounded-xl glass-btn-secondary font-semibold text-sm disabled:opacity-50"
             >
               Hủy
             </button>
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="flex-1 h-10 rounded-lg bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-75"
+              className="flex-1 h-10 rounded-xl glass-btn-primary font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-75"
             >
               {isSaving ? (
                 <>
