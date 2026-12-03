@@ -165,7 +165,7 @@ export default function FriendsPage() {
   }, [friends, searchQuery, myUser]);
 
   return (
-    <div className="flex flex-col md:flex-row min-h-[calc(100vh-56px)] bg-[#F0F2F5]">
+    <div className="flex flex-col md:flex-row min-h-[calc(100vh-64px)]">
       {/* ── Left Sidebar Navigation ────────────────────────────────── */}
       <FriendsSidebar
         activeTab={activeTab}
@@ -175,11 +175,11 @@ export default function FriendsPage() {
       />
 
       {/* ── Right Content Area ────────────────────────────────────── */}
-      <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+      <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-[1280px] w-full mx-auto">
         {errorMsg && (
-          <div role="alert" className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center justify-between">
+          <div role="alert" className="mb-6 p-4 rounded-2xl glass-card border-red-200/80 bg-red-50/80 text-[#B42318] text-sm flex items-center justify-between">
             <span>{errorMsg}</span>
-            <button onClick={loadData} className="font-semibold underline hover:no-underline ml-4">
+            <button onClick={loadData} className="font-semibold text-[#0F62FE] underline hover:no-underline ml-4">
               Thử lại
             </button>
           </div>
@@ -192,8 +192,8 @@ export default function FriendsPage() {
             <section>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-xl font-bold text-[#1C1E21]">Lời mời kết bạn</h2>
-                  <p className="text-sm text-[#65676B]">
+                  <h2 className="text-xl font-bold text-[#0F172A]">Lời mời kết bạn</h2>
+                  <p className="text-sm text-[#526075]">
                     {requests.length > 0
                       ? `Bạn có ${requests.length} lời mời kết bạn chưa phản hồi`
                       : "Không có lời mời kết bạn mới"}
@@ -202,7 +202,7 @@ export default function FriendsPage() {
                 {requests.length > 0 && (
                   <button
                     onClick={() => handleTabChange("requests")}
-                    className="text-sm font-semibold text-[#1877F2] hover:underline"
+                    className="text-sm font-semibold text-[#0F62FE] hover:underline"
                   >
                     Xem tất cả ({requests.length})
                   </button>
@@ -212,13 +212,13 @@ export default function FriendsPage() {
               {loading && !loaded ? (
                 <FriendsSkeleton />
               ) : requests.length === 0 ? (
-                <div className="bg-white rounded-xl border border-[#E4E6EB] p-8 text-center">
-                  <div className="w-12 h-12 bg-[#F0F2F5] rounded-full flex items-center justify-center mx-auto mb-2 text-[#65676B]">
+                <div className="glass-card rounded-2xl p-8 text-center">
+                  <div className="w-12 h-12 bg-slate-900/[0.05] rounded-2xl flex items-center justify-center mx-auto mb-2.5 text-[#526075]">
                     <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9 0c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm9 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-2c0-2.66-5.33-4-7-4z" />
                     </svg>
                   </div>
-                  <p className="text-sm font-medium text-[#65676B]">Không có lời mời kết bạn mới nào.</p>
+                  <p className="text-sm font-medium text-[#526075]">Không có lời mời kết bạn mới nào.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
@@ -236,19 +236,19 @@ export default function FriendsPage() {
               )}
             </section>
 
-            <hr className="border-[#E4E6EB]" />
+            <hr className="glass-divider" />
 
             {/* Gợi ý kết bạn section */}
             <section>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-xl font-bold text-[#1C1E21]">Những người bạn có thể biết</h2>
-                  <p className="text-sm text-[#65676B]">Gợi ý dựa trên thông tin cá nhân và bạn chung</p>
+                  <h2 className="text-xl font-bold text-[#0F172A]">Những người bạn có thể biết</h2>
+                  <p className="text-sm text-[#526075]">Gợi ý dựa trên thông tin cá nhân và bạn chung</p>
                 </div>
                 {suggestions.length > 0 && (
                   <button
                     onClick={() => handleTabChange("suggestions")}
-                    className="text-sm font-semibold text-[#1877F2] hover:underline"
+                    className="text-sm font-semibold text-[#0F62FE] hover:underline"
                   >
                     Xem tất cả
                   </button>
@@ -258,8 +258,8 @@ export default function FriendsPage() {
               {loading && !loaded ? (
                 <FriendsSkeleton />
               ) : suggestions.length === 0 ? (
-                <div className="bg-white rounded-xl border border-[#E4E6EB] p-8 text-center">
-                  <p className="text-sm font-medium text-[#65676B]">Hiện chưa có thêm gợi ý kết bạn mới nào.</p>
+                <div className="glass-card rounded-2xl p-8 text-center">
+                  <p className="text-sm font-medium text-[#526075]">Hiện chưa có thêm gợi ý kết bạn mới nào.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
@@ -284,14 +284,14 @@ export default function FriendsPage() {
           <div>
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-2xl font-bold text-[#1C1E21]">Lời mời kết bạn</h1>
-                <p className="text-sm text-[#65676B] mt-0.5">
+                <h1 className="text-2xl font-bold text-[#0F172A]">Lời mời kết bạn</h1>
+                <p className="text-sm text-[#526075] mt-0.5">
                   {requests.length > 0 ? `Tất cả ${requests.length} lời mời chờ phản hồi` : "Danh sách trống"}
                 </p>
               </div>
               <button
                 onClick={() => setIsSentModalOpen(true)}
-                className="text-sm font-semibold text-[#1877F2] bg-[#E7F3FF] hover:bg-[#DBEAFE] px-4 py-2 rounded-lg transition-colors"
+                className="text-sm font-semibold glass-btn-soft px-4 py-2 rounded-xl"
               >
                 Xem lời mời đã gửi
               </button>
@@ -300,14 +300,14 @@ export default function FriendsPage() {
             {loading && !loaded ? (
               <FriendsSkeleton />
             ) : requests.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E4E6EB] p-12 text-center max-w-md mx-auto my-8">
-                <div className="w-16 h-16 bg-[#F0F2F5] rounded-full flex items-center justify-center mx-auto mb-3 text-[#65676B]">
+              <div className="glass-card rounded-2xl p-12 text-center max-w-md mx-auto my-8">
+                <div className="w-16 h-16 bg-slate-900/[0.05] rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#526075]">
                   <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9 0c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm9 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-2c0-2.66-5.33-4-7-4z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold text-[#050505]">Không có lời mời kết bạn nào</h3>
-                <p className="text-sm text-[#65676B] mt-1">
+                <h3 className="text-lg font-bold text-[#0F172A]">Không có lời mời kết bạn nào</h3>
+                <p className="text-sm text-[#526075] mt-1">
                   Khi người khác gửi lời mời kết bạn cho bạn, lời mời sẽ xuất hiện ở đây.
                 </p>
               </div>
@@ -332,15 +332,15 @@ export default function FriendsPage() {
         {(loading || loaded) && activeTab === "suggestions" && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-[#1C1E21]">Gợi ý bạn bè</h1>
-              <p className="text-sm text-[#65676B] mt-0.5">Khám phá và kết nối với những người bạn có thể biết</p>
+              <h1 className="text-2xl font-bold text-[#0F172A]">Gợi ý bạn bè</h1>
+              <p className="text-sm text-[#526075] mt-0.5">Khám phá và kết nối với những người bạn có thể biết</p>
             </div>
 
             {loading && !loaded ? (
               <FriendsSkeleton />
             ) : suggestions.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E4E6EB] p-12 text-center max-w-md mx-auto my-8">
-                <p className="text-base font-semibold text-[#050505]">Hiện chưa có thêm gợi ý kết bạn nào</p>
+              <div className="glass-card rounded-2xl p-12 text-center max-w-md mx-auto my-8">
+                <p className="text-base font-semibold text-[#0F172A]">Hiện chưa có thêm gợi ý kết bạn nào</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
@@ -364,8 +364,8 @@ export default function FriendsPage() {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h1 className="text-2xl font-bold text-[#1C1E21]">Tất cả bạn bè</h1>
-                <p className="text-sm text-[#65676B] mt-0.5">
+                <h1 className="text-2xl font-bold text-[#0F172A]">Tất cả bạn bè</h1>
+                <p className="text-sm text-[#526075] mt-0.5">
                   {friends.length} người bạn trong danh sách của bạn
                 </p>
               </div>
@@ -373,7 +373,7 @@ export default function FriendsPage() {
               {/* Real-time search filter */}
               <div className="relative w-full sm:w-72">
                 <svg
-                  className="w-4 h-4 text-[#65676B] absolute left-3 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#526075] absolute left-3 top-1/2 -translate-y-1/2"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -388,7 +388,7 @@ export default function FriendsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Tìm kiếm bạn bè..."
-                  className="w-full pl-9 pr-4 py-2 bg-white border border-[#CED0D4] rounded-full text-sm outline-none focus:border-[#1877F2] text-[#050505]"
+                  className="w-full pl-9 pr-4 py-2 glass-input rounded-full text-sm outline-none"
                 />
               </div>
             </div>
@@ -396,14 +396,14 @@ export default function FriendsPage() {
             {loading && !loaded ? (
               <FriendsSkeleton />
             ) : filteredFriends.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E4E6EB] p-12 text-center max-w-md mx-auto my-8">
-                <p className="text-base font-semibold text-[#050505]">
+              <div className="glass-card rounded-2xl p-12 text-center max-w-md mx-auto my-8">
+                <p className="text-base font-semibold text-[#0F172A]">
                   {searchQuery ? "Không tìm thấy bạn bè phù hợp" : "Bạn chưa có người bạn nào trong danh sách"}
                 </p>
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="mt-2 text-sm text-[#1877F2] font-semibold hover:underline"
+                    className="mt-2 text-sm text-[#0F62FE] font-semibold hover:underline"
                   >
                     Xóa từ khóa tìm kiếm
                   </button>
@@ -432,8 +432,8 @@ export default function FriendsPage() {
         {(loading || loaded) && activeTab === "following" && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-[#1C1E21]">Đang theo dõi</h1>
-              <p className="text-sm text-[#65676B] mt-0.5">
+              <h1 className="text-2xl font-bold text-[#0F172A]">Đang theo dõi</h1>
+              <p className="text-sm text-[#526075] mt-0.5">
                 Tất cả {followingList.length} người dùng bạn đang theo dõi
               </p>
             </div>
@@ -441,8 +441,8 @@ export default function FriendsPage() {
             {loading && !loaded ? (
               <FriendsSkeleton />
             ) : followingList.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E4E6EB] p-12 text-center max-w-md mx-auto my-8">
-                <p className="text-base font-semibold text-[#050505]">Bạn chưa theo dõi người dùng nào</p>
+              <div className="glass-card rounded-2xl p-12 text-center max-w-md mx-auto my-8">
+                <p className="text-base font-semibold text-[#0F172A]">Bạn chưa theo dõi người dùng nào</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -463,24 +463,24 @@ export default function FriendsPage() {
                   return (
                     <div
                       key={item.id || target.id}
-                      className="bg-white border border-[#E4E6EB] rounded-xl p-4 shadow-sm flex items-center justify-between gap-4 hover:border-[#1877F2]/40 transition-all"
+                      className="glass-card-interactive rounded-2xl p-4 flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <MediaImage
                           src={u.avatar}
                           alt={u.name}
                           onClick={() => navigate(`/profile/${u.id}`)}
-                          className="w-16 h-16 rounded-full object-cover border border-[#E4E6EB] flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                          className="w-16 h-16 rounded-full object-cover ring-2 ring-white flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
                         />
                         <div className="min-w-0 flex-1">
                           <h3
                             onClick={() => navigate(`/profile/${u.id}`)}
-                            className="font-bold text-base text-[#1C1E21] truncate cursor-pointer hover:underline"
+                            className="font-bold text-base text-[#0F172A] truncate cursor-pointer hover:underline"
                           >
                             {u.name}
                           </h3>
-                          {u.bio && <p className="text-xs text-[#65676B] truncate mt-0.5">{u.bio}</p>}
-                          {u.location && !u.bio && <p className="text-xs text-[#65676B] truncate mt-0.5">🏠 {u.location}</p>}
+                          {u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">{u.bio}</p>}
+                          {u.location && !u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">🏠 {u.location}</p>}
                         </div>
                       </div>
                       <div className="flex-shrink-0">
@@ -498,8 +498,8 @@ export default function FriendsPage() {
         {(loading || loaded) && activeTab === "followers" && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-[#1C1E21]">Người theo dõi</h1>
-              <p className="text-sm text-[#65676B] mt-0.5">
+              <h1 className="text-2xl font-bold text-[#0F172A]">Người theo dõi</h1>
+              <p className="text-sm text-[#526075] mt-0.5">
                 Tất cả {followerList.length} người dùng đang theo dõi bạn
               </p>
             </div>
@@ -507,8 +507,8 @@ export default function FriendsPage() {
             {loading && !loaded ? (
               <FriendsSkeleton />
             ) : followerList.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E4E6EB] p-12 text-center max-w-md mx-auto my-8">
-                <p className="text-base font-semibold text-[#050505]">Chưa có ai theo dõi bạn</p>
+              <div className="glass-card rounded-2xl p-12 text-center max-w-md mx-auto my-8">
+                <p className="text-base font-semibold text-[#0F172A]">Chưa có ai theo dõi bạn</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -529,24 +529,24 @@ export default function FriendsPage() {
                   return (
                     <div
                       key={item.id || target.id}
-                      className="bg-white border border-[#E4E6EB] rounded-xl p-4 shadow-sm flex items-center justify-between gap-4 hover:border-[#1877F2]/40 transition-all"
+                      className="glass-card-interactive rounded-2xl p-4 flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <MediaImage
                           src={u.avatar}
                           alt={u.name}
                           onClick={() => navigate(`/profile/${u.id}`)}
-                          className="w-16 h-16 rounded-full object-cover border border-[#E4E6EB] flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                          className="w-16 h-16 rounded-full object-cover ring-2 ring-white flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
                         />
                         <div className="min-w-0 flex-1">
                           <h3
                             onClick={() => navigate(`/profile/${u.id}`)}
-                            className="font-bold text-base text-[#1C1E21] truncate cursor-pointer hover:underline"
+                            className="font-bold text-base text-[#0F172A] truncate cursor-pointer hover:underline"
                           >
                             {u.name}
                           </h3>
-                          {u.bio && <p className="text-xs text-[#65676B] truncate mt-0.5">{u.bio}</p>}
-                          {u.location && !u.bio && <p className="text-xs text-[#65676B] truncate mt-0.5">🏠 {u.location}</p>}
+                          {u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">{u.bio}</p>}
+                          {u.location && !u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">🏠 {u.location}</p>}
                         </div>
                       </div>
                       <div className="flex-shrink-0">

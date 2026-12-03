@@ -45,7 +45,7 @@ export default function ProfilePage() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasMore, loading]);
 
@@ -59,7 +59,7 @@ export default function ProfilePage() {
       <button
         disabled
         title="Cần kết nối stories service"
-        className="flex cursor-not-allowed items-center gap-2 rounded-lg bg-[#E4E6EB] px-4 py-2 text-sm font-semibold text-[#65676B]"
+        className="flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-900/[0.06] px-4 py-2 text-sm font-semibold text-[#64748B]"
       >
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
           <path
@@ -72,7 +72,7 @@ export default function ProfilePage() {
       </button>
       <button
         onClick={() => setShowEditModal(true)}
-        className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+        className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl"
       >
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
           <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />

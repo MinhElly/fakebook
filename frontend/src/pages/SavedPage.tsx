@@ -40,27 +40,32 @@ export default function SavedPage() {
   }, [status, user?.id, retry]);
 
   return (
-    <div className="flex bg-[#F0F2F5] min-h-screen">
+    <div className="flex min-h-[calc(100vh-64px)]">
       <LeftSidebar />
 
-      <main className="
-            flex-1 min-w-0 py-4 px-3 sm:px-4
-            ml-0 md:ml-[72px] lg:ml-[280px] xl:ml-[360px]
-            mr-0 xl:mr-[360px]
-          ">
-        <section className="rounded-xl bg-transparent mt-4 mb-4">
-          <h1 className="text-2xl font-bold mb-4 px-2">Bài viết đã lưu</h1>
-          
+      <main
+        className="
+          flex-1 min-w-0 py-5 px-3 sm:px-5
+          ml-0 md:ml-[80px] lg:ml-[276px] xl:ml-[316px]
+          mr-0 xl:mr-[316px]
+        "
+      >
+        <section className="mx-auto w-full max-w-[660px]">
+          <div className="mb-4 px-1">
+            <h1 className="text-2xl font-bold tracking-[-0.025em] text-[#0F172A]">Bài viết đã lưu</h1>
+            <p className="text-sm text-[#526075] mt-0.5">Bộ sưu tập các bài viết bạn muốn xem lại.</p>
+          </div>
+
           {error && <LoadError message="Không tải được bài viết đã lưu." onRetry={() => setRetry(n => n + 1)} />}
-          {loading && savedPosts.length === 0 ? <PostSkeleton /> : savedPosts.length > 0 ? (
-            savedPosts.map((post) => (
-              <Post key={post.id} post={post} />
-            ))
+          {loading && savedPosts.length === 0 ? (
+            <PostSkeleton />
+          ) : savedPosts.length > 0 ? (
+            savedPosts.map((post) => <Post key={post.id} post={post} />)
           ) : !error && !loading && (
-            <div className="bg-white rounded-xl border border-[#E4E6EB] p-4">
-              <FeatureEmptyState 
-                title="Chưa có bài viết nào được lưu" 
-                description="Các bài viết bạn đã lưu sẽ xuất hiện ở đây." 
+            <div className="glass-card rounded-2xl p-4">
+              <FeatureEmptyState
+                title="Chưa có bài viết nào được lưu"
+                description="Các bài viết bạn đã lưu sẽ xuất hiện ở đây."
               />
             </div>
           )}

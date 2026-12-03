@@ -55,7 +55,7 @@ export default function UserProfilePage() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasMore, loadingPosts]);
 
@@ -160,15 +160,15 @@ export default function UserProfilePage() {
 
   if (error || !profileDetail) {
     return (
-      <main className="min-h-[calc(100vh-56px)] bg-[#F0F2F5] px-4 py-8">
-        <div className="mx-auto max-w-[720px] rounded-xl border border-[#E4E6EB] bg-white p-8 text-center">
-          <div className="flex justify-center mb-4"><svg className="w-16 h-16 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
-          <h2 className="text-xl font-bold text-[#1C1E21]">{error || "Không tìm thấy hồ sơ người dùng"}</h2>
-          <button onClick={() => setAttempt(n => n + 1)} className="mt-3 text-[#1877F2]">Thử lại</button>
-          <p className="text-sm text-[#65676B] mt-1 mb-6">Trang này có thể đã bị xóa hoặc đường dẫn không đúng.</p>
+      <main className="min-h-[calc(100vh-64px)] px-4 py-10">
+        <div className="mx-auto max-w-[640px] rounded-3xl glass-card p-8 text-center">
+          <div className="flex justify-center mb-4"><svg className="w-14 h-14 text-[#64748B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+          <h2 className="text-xl font-bold text-[#0F172A]">{error || "Không tìm thấy hồ sơ người dùng"}</h2>
+          <button onClick={() => setAttempt(n => n + 1)} className="mt-3 text-sm font-semibold text-[#0F62FE] hover:underline">Thử lại</button>
+          <p className="text-sm text-[#526075] mt-1 mb-6">Trang này có thể đã bị xóa hoặc đường dẫn không đúng.</p>
           <button
             onClick={() => navigate(-1)}
-            className="rounded-lg bg-[#1877F2] hover:bg-[#166FE5] text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+            className="rounded-xl glass-btn-primary px-5 py-2.5 text-sm font-semibold"
           >
             Quay lại
           </button>
@@ -202,7 +202,7 @@ export default function UserProfilePage() {
   const actionButtons = isOwn ? (
     <button
       onClick={() => navigate("/profile")}
-      className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+      className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl"
     >
       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
         <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
@@ -210,24 +210,24 @@ export default function UserProfilePage() {
       Chỉnh sửa trang cá nhân
     </button>
   ) : (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap gap-2">
       {profileDetail.friendshipStatus === "FRIEND" && (
         <div className="relative">
           <button
             onClick={() => setShowFriendMenu(!showFriendMenu)}
-            className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl"
           >
-            <svg className="w-4 h-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-4 h-4 text-[#0F62FE]" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
             </svg>
             Bạn bè
           </button>
 
           {showFriendMenu && (
-            <div className="absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-lg border border-[#E4E6EB] py-1 z-20 animate-fade-in">
+            <div className="absolute right-0 mt-1.5 w-48 glass-dropdown rounded-2xl p-1.5 z-20 animate-glass-dropdown">
               <button
                 onClick={handleUnfriend}
-                className="w-full text-left px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-[#F0F2F5] transition-colors flex items-center gap-2"
+                className="w-full text-left px-3 py-2 text-sm font-semibold text-[#DC2626] hover:bg-red-500/[0.08] rounded-xl transition-colors flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.366zm1.414-1.414L6.525 5.11a6 6 0 018.366 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clipRule="evenodd" />
@@ -242,9 +242,9 @@ export default function UserProfilePage() {
       {profileDetail.friendshipStatus === "PENDING_SENT" && (
         <button
           onClick={handleToggleFriend}
-          className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl"
         >
-          <svg className="w-4 h-4 text-[#65676B]" fill="currentColor" viewBox="0 0 20 20">
+          <svg className="w-4 h-4 text-[#526075]" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
           </svg>
           Hủy lời mời
@@ -255,13 +255,13 @@ export default function UserProfilePage() {
         <div className="flex gap-2">
           <button
             onClick={handleToggleFriend}
-            className="flex items-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 glass-btn-primary text-sm font-semibold px-4 py-2 rounded-xl"
           >
             Chấp nhận lời mời
           </button>
           <button
             onClick={handleRejectRequest}
-            className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl"
           >
             Từ chối
           </button>
@@ -271,7 +271,7 @@ export default function UserProfilePage() {
       {profileDetail.friendshipStatus === "NONE" && (
         <button
           onClick={handleToggleFriend}
-          className="flex items-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex items-center gap-2 glass-btn-primary text-sm font-semibold px-4 py-2 rounded-xl"
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 00-6 6h12a6 6 0 00-6-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 102 0v-1h1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
@@ -294,7 +294,7 @@ export default function UserProfilePage() {
         }}
       />
 
-      <button className="flex items-center gap-2 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+      <button className="flex items-center gap-2 glass-btn-secondary text-sm font-semibold px-4 py-2 rounded-xl">
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
           <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zm-4 0H9v2h2V9z" clipRule="evenodd" />
         </svg>
@@ -318,7 +318,7 @@ export default function UserProfilePage() {
       friends={friends}
       mutualCount={friendsLoading || mutualLoading ? profileDetail.mutualFriendsCount : mutualFriends.length}
       mutualFriends={mutualFriends}
-      actionButtons={<fieldset disabled={friendBusy} className="contents">{actionButtons}{friendBusy && <span role="status" className="text-sm text-[#65676B]">Đang xử lý…</span>}{friendActionError && <span role="alert" className="text-sm text-[#B42318]">{friendActionError}</span>}</fieldset>}
+      actionButtons={<fieldset disabled={friendBusy} className="contents">{actionButtons}{friendBusy && <span role="status" className="text-sm text-[#526075]">Đang xử lý…</span>}{friendActionError && <span role="alert" className="text-sm text-[#B42318]">{friendActionError}</span>}</fieldset>}
       loading={loadingPosts}
       hasMore={hasMore}
     />
