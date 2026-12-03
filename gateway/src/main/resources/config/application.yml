@@ -213,6 +213,8 @@ spring:
             issuer-uri: ${FAKEBOOK_OIDC_ISSUER_URI:http://localhost:9080/realms/jhipster}
         registration:
           oidc:
+            client-id: ${FAKEBOOK_OIDC_GATEWAY_CLIENT_ID:web_app}
+            client-secret: ${FAKEBOOK_OIDC_GATEWAY_CLIENT_SECRET:web_app}
             scope: openid, profile
           internal:
             provider: oidc
