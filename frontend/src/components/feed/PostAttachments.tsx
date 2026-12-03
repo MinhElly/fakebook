@@ -101,34 +101,34 @@ export default function PostAttachments({ manager, disabled }: { manager: Return
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [editing, setEditing] = useState(false);
-  return <section aria-label="Ảnh và video đính kèm" className={`relative mx-4 mb-3 overflow-hidden rounded-lg border ${dragging ? "border-[#1877F2] bg-[#E7F3FF]" : "border-[#CED0D4]"}`}
+  return <section aria-label="Ảnh và video đính kèm" className={`relative mx-4 mb-3 overflow-hidden rounded-2xl border transition-colors ${dragging ? "border-[#0F62FE] bg-[#0F62FE]/[0.08]" : "border-slate-900/[0.1] bg-slate-900/[0.02]"}`}
     onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); setDragging(true); } }}
     onDragLeave={event => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
     onDrop={event => { event.preventDefault(); event.stopPropagation(); setDragging(false); if (!disabled && event.dataTransfer.files.length) manager.add(event.dataTransfer.files); }}>
-    <div className={`flex items-center gap-2 p-3 text-sm ${manager.items.length && !editing ? "absolute left-0 top-0 z-10" : "justify-between"}`}><button type="button" disabled={disabled} onClick={() => setEditing(!editing)} className="rounded-md bg-white px-3 py-2 font-semibold shadow-sm">✎ {editing ? "Xong" : "Chỉnh sửa"}</button>{editing && <span>{manager.items.length}/30</span>}
-      <button type="button" disabled={disabled || manager.items.length === 30} onClick={() => input.current?.click()} className={`rounded-md bg-[#E7F3FF] px-3 py-2 font-semibold text-[#1877F2] disabled:opacity-50 ${manager.items.length && !editing ? "hidden" : ""}`}>Thêm tệp</button></div>
+    <div className={`flex items-center gap-2 p-3 text-sm ${manager.items.length && !editing ? "absolute left-0 top-0 z-10" : "justify-between"}`}><button type="button" disabled={disabled} onClick={() => setEditing(!editing)} className="rounded-xl bg-white/90 backdrop-blur-sm border border-slate-900/10 px-3 py-1.5 font-semibold text-[#0F172A] shadow-xs">✎ {editing ? "Xong" : "Chỉnh sửa"}</button>{editing && <span className="text-xs font-semibold text-[#526075]">{manager.items.length}/30</span>}
+      <button type="button" disabled={disabled || manager.items.length === 30} onClick={() => input.current?.click()} className={`rounded-xl glass-btn-soft px-3 py-1.5 font-semibold disabled:opacity-50 ${manager.items.length && !editing ? "hidden" : ""}`}>Thêm tệp</button></div>
     <input ref={input} aria-label="Chọn ảnh hoặc video" className="hidden" type="file" multiple accept={[...allowed].join(",")} disabled={disabled}
       onChange={event => { if (event.target.files) manager.add(event.target.files); event.target.value = ""; }} />
-    {!manager.items.length && <button type="button" disabled={disabled} onClick={() => input.current?.click()} className="flex min-h-28 w-full flex-col items-center justify-center gap-1 bg-[#F0F2F5] p-4 text-sm"><strong>Thêm ảnh hoặc video</strong><span className="text-[#65676B]">Chọn nhiều tệp hoặc kéo thả vào đây</span></button>}
+    {!manager.items.length && <button type="button" disabled={disabled} onClick={() => input.current?.click()} className="flex min-h-28 w-full flex-col items-center justify-center gap-1 bg-slate-900/[0.03] hover:bg-slate-900/[0.05] transition-colors p-4 text-sm text-[#0F172A]"><strong>Thêm ảnh hoặc video</strong><span className="text-[#526075]">Chọn nhiều tệp hoặc kéo thả vào đây</span></button>}
     <ol className={`grid gap-1 ${manager.items.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>{manager.items.map((item, index) => <li key={item.key} draggable={!disabled}
       onDragStart={event => event.dataTransfer.setData("application/x-fakebook-attachment", item.key)}
       onDragOver={event => { if (event.dataTransfer.types.includes("application/x-fakebook-attachment")) event.preventDefault(); }}
       onDrop={event => { const key = event.dataTransfer.getData("application/x-fakebook-attachment"); if (key) { event.preventDefault(); event.stopPropagation(); if (!disabled) manager.move(key, index); } }}
-      className={`min-w-0 overflow-hidden bg-[#F0F2F5] ${manager.items.length > 1 && manager.items.length % 2 === 1 && index === 0 ? "col-span-2" : ""}`}>
-      <div className={`relative overflow-hidden bg-black/5 ${manager.items.length === 1 ? "" : "aspect-square"}`}>
+      className={`min-w-0 overflow-hidden bg-slate-900/[0.04] ${manager.items.length > 1 && manager.items.length % 2 === 1 && index === 0 ? "col-span-2" : ""}`}>
+      <div className={`relative overflow-hidden bg-slate-900/[0.05] ${manager.items.length === 1 ? "" : "aspect-square"}`}>
         {item.type === "VIDEO" ? item.preview ? <video src={item.preview} controls playsInline preload="metadata" draggable={false} className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} /> : <MediaImage src={`${getMediaUrl(item.mediaId!)}?poster=true`} alt="Video đã đăng" className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} />
           : <MediaImage src={item.preview ?? getMediaUrl(item.mediaId!)} alt={item.name} draggable={false} className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} />}
-        <button type="button" aria-label={`Xóa tệp ${index + 1}`} disabled={disabled} onClick={() => manager.remove(item.key)} className="absolute right-1 top-1 size-7 rounded-full bg-white text-lg text-black">×</button>
-        {item.type === "VIDEO" && <span className="absolute bottom-1 left-1 bg-black/70 px-1 text-xs text-white">Video</span>}
+        <button type="button" aria-label={`Xóa tệp ${index + 1}`} disabled={disabled} onClick={() => manager.remove(item.key)} className="absolute right-1.5 top-1.5 size-7 rounded-full bg-white/90 text-base text-[#0F172A] shadow-sm">×</button>
+        {item.type === "VIDEO" && <span className="absolute bottom-1.5 left-1.5 rounded-md bg-slate-950/70 px-1.5 py-0.5 text-[11px] font-medium text-white">Video</span>}
       </div>
-      <div className="space-y-1 text-xs">{editing && <p className="truncate px-2" title={item.name}>{item.name}</p>}
-        <p aria-live="polite" className={item.status === "queued" || item.status === "ready" ? "sr-only" : "px-2 py-1"}>{item.status === "ready" ? "Sẵn sàng" : item.status === "processing" ? "Đang xử lý…" : item.status === "queued" ? "Đang chờ…" : item.status === "uploading" ? `Đang tải ${item.percent}%` : item.status === "cancelled" ? "Đã hủy" : "Không tải được tệp"}</p>
-        {(item.status === "uploading" || item.status === "processing") && <><progress aria-label={`Tiến độ ${item.name}`} value={item.percent} max={100} className="w-full" /><button type="button" onClick={() => manager.cancel(item.key)} className="text-[#1877F2]">Hủy tải</button></>}
-        {(item.status === "error" || item.status === "cancelled") && <button type="button" onClick={() => manager.retry(item.key)} title={item.error} className="font-semibold text-[#1877F2]">Thử lại</button>}
+      <div className="space-y-1 text-xs">{editing && <p className="truncate px-2 text-[#0F172A]" title={item.name}>{item.name}</p>}
+        <p aria-live="polite" className={item.status === "queued" || item.status === "ready" ? "sr-only" : "px-2 py-1 text-[#526075]"}>{item.status === "ready" ? "Sẵn sàng" : item.status === "processing" ? "Đang xử lý…" : item.status === "queued" ? "Đang chờ…" : item.status === "uploading" ? `Đang tải ${item.percent}%` : item.status === "cancelled" ? "Đã hủy" : "Không tải được tệp"}</p>
+        {(item.status === "uploading" || item.status === "processing") && <><progress aria-label={`Tiến độ ${item.name}`} value={item.percent} max={100} className="w-full accent-[#0F62FE]" /><button type="button" onClick={() => manager.cancel(item.key)} className="px-2 text-[#0F62FE] font-semibold">Hủy tải</button></>}
+        {(item.status === "error" || item.status === "cancelled") && <button type="button" onClick={() => manager.retry(item.key)} title={item.error} className="px-2 font-semibold text-[#0F62FE]">Thử lại</button>}
         {editing && <div className="flex justify-between gap-1"><button type="button" aria-label={`Di chuyển tệp ${index + 1} lên trước`} disabled={disabled || index === 0} onClick={() => manager.move(item.key, index - 1)} className="px-2 py-1 disabled:opacity-30">←</button>
           <button type="button" aria-label={`Di chuyển tệp ${index + 1} ra sau`} disabled={disabled || index === manager.items.length - 1} onClick={() => manager.move(item.key, index + 1)} className="px-2 py-1 disabled:opacity-30">→</button></div>}
       </div>
     </li>)}</ol>
-    {manager.error && <p role="alert" className="mt-2 text-sm text-red-600">{manager.error}</p>}
+    {manager.error && <p role="alert" className="mt-2 px-3 pb-2 text-sm text-[#B42318]">{manager.error}</p>}
   </section>;
 }

@@ -9,7 +9,8 @@ import { useUserStore } from "@/stores/userStore";
 import type { Post } from "@/types";
 import { getMyFriends, type FriendshipItem } from "@/services/friendsService";
 import { useAuth } from "@/providers/AuthProvider";
-import EmojiPicker, { EmojiStyle, Theme } from "emoji-picker-react";
+import LazyEmojiPicker from "@/components/ui/LazyEmojiPicker";
+import type { EmojiStyle, Theme } from "emoji-picker-react";
 
 interface Props {
   onClose: () => void;
@@ -303,26 +304,26 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
     };
 
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3">
         {/* Backdrop */}
-        <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+        <div className="absolute inset-0 glass-scrim" onClick={onClose} />
 
         {/* Modal */}
-        <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-[520px] mx-4 flex flex-col max-h-[90vh]"
+        <div className="relative glass-modal rounded-3xl w-full max-w-[540px] flex flex-col max-h-[90vh] animate-glass-modal"
           onDragOver={event => { if (event.dataTransfer.types.includes("Files")) event.preventDefault(); }}
           onDrop={event => { if (event.dataTransfer.files.length) { event.preventDefault(); if (!isLoading) { attachments.add(event.dataTransfer.files); setShowImageInput(true); setBgGradient(null); } } }}>
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E4E6EB]">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b glass-divider">
             <div className="w-9" />
-            <h2 className="font-bold text-[#1C1E21] text-lg">
+            <h2 className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">
               {isEdit ? "Chỉnh sửa bài viết" : "Tạo bài viết"}
             </h2>
             <button
               aria-label="Đóng trình soạn bài"
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-[#E4E6EB] hover:bg-[#D8DADF] flex items-center justify-center transition-colors text-[#1C1E21]"
+              className="w-9 h-9 rounded-full glass-icon-orb flex items-center justify-center"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
               </svg>
             </button>
@@ -331,39 +332,39 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           {/* Vùng chứa nội dung có thể cuộn */}
           <div className="flex-1 overflow-y-auto custom-scrollbar">
             {/* Author */}
-            <div className="flex items-center gap-3 px-4 pt-3 pb-1">
-            <MediaImage src={profile.avatar} alt="me" className="w-10 h-10 rounded-full object-cover" />
+            <div className="flex items-center gap-3 px-5 pt-4 pb-2">
+            <MediaImage src={profile.avatar} alt="me" className="w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-xs" />
             <div>
-              <p className="font-semibold text-[#1C1E21] text-sm">
+              <p className="font-semibold text-[#0F172A] text-sm">
                 <span className="font-bold">{profile.name}</span>
-                <span className="font-normal text-[#65676B]">
+                <span className="font-normal text-[#526075]">
                   {getTaggedNames()}
                 </span>
                 {location && (
-                  <span className="text-[#65676B] font-normal">
-                    {" "}đang ở <span className="font-semibold text-[#1C1E21]">{location}</span>
+                  <span className="text-[#526075] font-normal">
+                    {" "}đang ở <span className="font-semibold text-[#0F172A]">{location}</span>
                   </span>
                 )}
               </p>
               <div className="relative mt-1">
                 <button
                   onClick={() => setShowPrivacy(!showPrivacy)}
-                  className="flex items-center gap-1 bg-[#E4E6EB] hover:bg-[#D8DADF] text-[#1C1E21] text-xs font-semibold px-2 py-0.5 rounded-md transition-colors"
+                  className="flex items-center gap-1.5 glass-btn-secondary text-xs font-semibold px-2.5 py-1 rounded-lg"
                 >
                   <span>{currentPrivacy?.icon}</span>
                   {currentPrivacy?.label}
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
 
                 {showPrivacy && (
-                  <div className="absolute top-full left-0 mt-1 w-36 bg-white border border-[#E4E6EB] shadow-xl rounded-lg py-1 z-50">
+                  <div className="absolute top-full left-0 mt-1.5 w-40 glass-dropdown rounded-2xl p-1.5 z-50 animate-glass-dropdown">
                     {PRIVACY_OPTIONS.map(opt => (
                       <button
                         key={opt.value}
                         onClick={() => { setVisibility(opt.value); setShowPrivacy(false); }}
-                        className="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-[#F0F2F5] text-left"
+                        className="flex items-center gap-2 w-full px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/[0.05] rounded-xl text-left transition-colors"
                       >
                         <span>{opt.icon}</span> {opt.label}
                       </button>
@@ -375,7 +376,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           </div>
 
           <div
-            className="mx-4 rounded-xl overflow-hidden mb-2 transition-all"
+            className="mx-5 rounded-2xl overflow-hidden mb-3 transition-all"
             style={bgGradient ? { background: bgGradient } : {}}
           >
             <textarea
@@ -384,30 +385,30 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
               onChange={(e) => setContent(e.target.value)}
               placeholder={`${profile.name ? profile.name.trim().split(" ").pop() : ""} ơi, bạn đang nghĩ gì thế?`}
               rows={bgGradient ? 4 : 2}
-              style={bgGradient ? {} : { minHeight: attachments.items.length ? "48px" : "72px" }}
-              className={`w-full resize-none outline-none text-[#1C1E21] placeholder-[#65676B] leading-relaxed ${bgGradient
-                ? "bg-transparent text-white placeholder-white/70 text-3xl font-bold text-center py-20 px-6 max-h-[300px] overflow-y-auto custom-scrollbar transition-all" : "bg-transparent text-base p-2 overflow-hidden"
+              style={bgGradient ? {} : { minHeight: attachments.items.length ? "52px" : "86px" }}
+              className={`w-full resize-none outline-none text-[#0F172A] placeholder-[#64748B] leading-relaxed ${bgGradient
+                ? "bg-transparent text-white placeholder-white/75 text-2xl sm:text-3xl font-bold text-center py-20 px-6 max-h-[300px] overflow-y-auto custom-scrollbar transition-all" : "bg-transparent text-[15.5px] p-1 overflow-hidden"
                 }`}
             />
           </div>
 
           {/* Background color picker */}
           {!showImageInput && (
-            <div className="px-4 mb-2 flex items-center gap-2">
+            <div className="px-5 mb-3 flex items-center gap-2">
               {BG_COLORS.map((bg, i) => (
                   <button
                     key={i}
                     onClick={() => setBgGradient(bg === bgGradient ? null : bg)}
                     className={
-                      `w-8 h-8 rounded-md transition-all hover:scale-105 ` +
+                      `w-8 h-8 rounded-xl transition-all hover:scale-105 ` +
                       (bgGradient === bg 
-                        ? "ring-2 ring-offset-2 ring-[#1877F2] scale-105" 
-                        : "border border-gray-200 shadow-sm")
+                        ? "ring-2 ring-offset-2 ring-[#0F62FE] scale-105" 
+                        : "border border-slate-900/10 shadow-2xs")
                     }
-                    style={{ background: bg ?? "#E4E6EB" }}
+                    style={{ background: bg ?? "rgba(226, 234, 244, 0.85)" }}
                     title={bg ? "Nền màu" : "Không nền"}
                   >
-                    {!bg && <span className="text-xs text-[#65676B] flex items-center justify-center h-full font-bold">Aa</span>}
+                    {!bg && <span className="text-xs text-[#526075] flex items-center justify-center h-full font-bold">Aa</span>}
                   </button>
               ))}
             </div>
@@ -417,9 +418,9 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
 
           {/* Tag Friends UI */}
           {showTagFriends && (
-            <div className="mx-4 mb-3 p-3 border border-[#CED0D4] rounded-lg max-h-60 overflow-y-auto">
-              <h3 className="font-semibold text-sm mb-2">Gắn thẻ người khác</h3>
-              {friendsError ? <LoadError message="Không tải được bạn bè." onRetry={() => setFriendsAttempt(n => n + 1)} /> : friendsLoading || !friendsLoaded ? <UserRowsSkeleton count={3} /> : friendsList.length === 0 ? <p className="py-3 text-sm text-[#65676B]">Chưa có bạn bè.</p> : (
+            <div className="mx-5 mb-3 p-3.5 border border-slate-900/[0.08] bg-white/65 rounded-2xl max-h-60 overflow-y-auto">
+              <h3 className="font-semibold text-sm text-[#0F172A] mb-2">Gắn thẻ người khác</h3>
+              {friendsError ? <LoadError message="Không tải được bạn bè." onRetry={() => setFriendsAttempt(n => n + 1)} /> : friendsLoading || !friendsLoaded ? <UserRowsSkeleton count={3} /> : friendsList.length === 0 ? <p className="py-3 text-sm text-[#526075]">Chưa có bạn bè.</p> : (
                 <div className="flex flex-col gap-2">
                   {friendsList.map(f => {
                     const friendId = f.user.id === user?.id ? f.friend.id : f.user.id;
@@ -449,16 +450,15 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
 
           {/* Location input with Search & GPS */}
           {showLocationInput && (
-            <div className="mx-4 mb-3 relative">
+            <div className="mx-5 mb-3 relative">
               <div
                 className={
-                  "flex items-center gap-2 bg-[#F0F2F5] rounded-full " +
-                  "px-4 py-2 border border-transparent " +
-                  "focus-within:border-[#CED0D4] transition-colors"
+                  "flex items-center gap-2 glass-input rounded-full " +
+                  "px-4 py-2 transition-colors"
                 }
               >
                 <svg
-                  className="w-5 h-5 text-[#65676B] flex-shrink-0"
+                  className="w-5 h-5 text-[#526075] flex-shrink-0"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -477,7 +477,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   onChange={(e) => handleSearchLocation(e.target.value)}
                   className={
                     "w-full bg-transparent outline-none text-[15px] " +
-                    "text-[#1C1E21] placeholder-[#65676B]"
+                    "text-[#0F172A] placeholder-[#64748B]"
                   }
                 />
 
@@ -486,8 +486,8 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   onClick={handleCurrentLocation}
                   title="Sử dụng vị trí hiện tại"
                   className={
-                    "flex-shrink-0 p-1.5 hover:bg-[#E4E6EB] rounded-full " +
-                    "text-[#65676B] transition-colors"
+                    "flex-shrink-0 p-1.5 hover:bg-slate-900/[0.06] rounded-full " +
+                    "text-[#526075] transition-colors"
                   }
                 >
                   {isSearchingLoc ? (
@@ -514,13 +514,12 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
 
               {isSearchingLoc && <UserRowsSkeleton count={2} label="Đang tìm địa điểm" />}
               {locationError && <LoadError message="Không tải được địa điểm." onRetry={() => retryLocation.current()} />}
-              {locationSearched && !isSearchingLoc && !locationError && searchResults.length === 0 && <p className="py-2 text-sm text-[#65676B]">Không tìm thấy địa điểm phù hợp.</p>}
+              {locationSearched && !isSearchingLoc && !locationError && searchResults.length === 0 && <p className="py-2 text-sm text-[#526075]">Không tìm thấy địa điểm phù hợp.</p>}
               {/* Dropdown Results */}
               {searchResults.length > 0 && (
                 <div
                   className={
-                    "absolute top-full left-0 right-0 mt-2 bg-white border " +
-                    "border-[#CED0D4] shadow-xl rounded-lg z-50 max-h-60 " +
+                    "absolute top-full left-0 right-0 mt-2 glass-dropdown rounded-2xl z-50 max-h-60 " +
                     "overflow-y-auto custom-scrollbar"
                   }
                 >
@@ -536,19 +535,19 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                           setSearchResults([]);
                         }}
                         className={
-                          "flex items-center gap-3 p-3 hover:bg-[#F0F2F5] " +
+                          "flex items-center gap-3 p-3 hover:bg-slate-900/[0.04] " +
                           "cursor-pointer transition-colors border-b " +
-                          "border-[#E4E6EB] last:border-0"
+                          "border-slate-900/[0.06] last:border-0"
                         }
                       >
                         <div
                           className={
-                            "w-10 h-10 rounded-full bg-[#E4E6EB] flex " +
+                            "w-10 h-10 rounded-full bg-slate-900/[0.06] flex " +
                             "items-center justify-center flex-shrink-0"
                           }
                         >
                           <svg
-                            className="w-6 h-6 text-[#1C1E21]"
+                            className="w-6 h-6 text-[#0F172A]"
                             fill="currentColor"
                             viewBox="0 0 24 24"
                           >
@@ -563,12 +562,12 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                         <div className="flex flex-col overflow-hidden">
                           <span
                             className={
-                              "text-[15px] font-semibold text-[#1C1E21] truncate"
+                              "text-[15px] font-semibold text-[#0F172A] truncate"
                             }
                           >
                             {mainName}
                           </span>
-                          <span className="text-[13px] text-[#65676B] truncate">
+                          <span className="text-[13px] text-[#526075] truncate">
                             {subName}
                           </span>
                         </div>
@@ -583,13 +582,8 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           </div> {/* Kết thúc Vùng chứa nội dung có thể cuộn */}
 
           {/* Toolbar */}
-          <div
-            className={
-              "mx-4 mb-3 border border-[#CED0D4] rounded-xl " +
-              "px-3 py-2 flex items-center justify-between"
-            }
-          >
-            <span className="text-sm font-semibold text-[#1C1E21]">
+          <div className="mx-5 mb-3 rounded-2xl border border-slate-900/[0.08] bg-white/65 px-3.5 py-2 flex items-center justify-between">
+            <span className="text-sm font-semibold text-[#0F172A]">
               Thêm vào bài viết của bạn
             </span>
 
@@ -600,14 +594,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
               {showEmoji && (
                 <div
                   className={
-                    "absolute right-0 bottom-12 z-[100] shadow-2xl rounded-xl " +
-                    "overflow-hidden border border-[#CED0D4]"
+                    "absolute right-0 bottom-12 z-[100] shadow-2xl rounded-2xl " +
+                    "overflow-hidden border border-slate-900/10"
                   }
                 >
-                  <EmojiPicker
+                  <LazyEmojiPicker
                     onEmojiClick={(emojiData) => insertEmoji(emojiData.emoji)}
-                    emojiStyle={EmojiStyle.FACEBOOK}
-                    theme={Theme.LIGHT}
+                    emojiStyle={"facebook" as EmojiStyle}
+                    theme={"light" as Theme}
                     searchPlaceholder="Tìm kiếm cảm xúc..."
                     previewConfig={{ showPreview: false }}
                     skinTonesDisabled={true}
@@ -627,14 +621,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   setShowEmoji(false);
                 }}
                 className={
-                  "w-9 h-9 rounded-full hover:bg-[#F0F2F5] " +
+                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
                   "flex items-center justify-center transition-colors " +
-                  (activeTab === 'image' ? "bg-[#E7F3FF]" : "bg-transparent")
+                  (activeTab === 'image' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#0D9488]")
                 }
                 title="Photo/Video"
               >
                 <svg
-                  className="w-6 h-6 text-[#65676B]"
+                  className="w-5 h-5"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -654,14 +648,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   setShowTagFriends(false);
                 }}
                 className={
-                  "w-9 h-9 rounded-full hover:bg-[#F0F2F5] " +
+                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
                   "flex items-center justify-center transition-colors " +
-                  (activeTab === 'emoji' ? "bg-[#E7F3FF]" : "bg-transparent")
+                  (activeTab === 'emoji' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#0F62FE]")
                 }
                 title="Feeling/Activity"
               >
                 <svg
-                  className="w-6 h-6 text-[#65676B]"
+                  className="w-5 h-5"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -686,14 +680,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   setShowEmoji(false);
                 }}
                 className={
-                  "w-9 h-9 rounded-full hover:bg-[#F0F2F5] " +
+                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
                   "flex items-center justify-center transition-colors " +
-                  (activeTab === 'tag' ? "bg-[#E7F3FF]" : "bg-transparent")
+                  (activeTab === 'tag' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#526075]")
                 }
                 title="Tag friends"
               >
                 <svg
-                  className="w-6 h-6 text-[#65676B]"
+                  className="w-5 h-5"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -713,14 +707,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   setShowEmoji(false);
                 }}
                 className={
-                  "w-9 h-9 rounded-full hover:bg-[#F0F2F5] " +
+                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
                   "flex items-center justify-center transition-colors " +
-                  (activeTab === 'location' ? "bg-[#E7F3FF]" : "bg-transparent")
+                  (activeTab === 'location' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#E11D48]")
                 }
                 title="Check in"
               >
                 <svg
-                  className="w-6 h-6 text-[#65676B]"
+                  className="w-5 h-5"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -735,15 +729,15 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
             </div>
           </div>
 
-          {submitError && <p role="alert" className="mx-4 mb-3 text-sm text-red-600">{submitError}</p>}
+          {submitError && <p role="alert" className="mx-5 mb-3 text-sm text-[#B42318]">{submitError}</p>}
           {/* Submit */}
-          <div className="px-4 pb-4">
+          <div className="px-5 pb-5">
             <button
               onClick={handleSubmit}
               disabled={!canSubmit || isLoading}
-              className={`w-full h-10 rounded-lg font-bold text-sm transition-colors ${canSubmit && !isLoading
-                  ? "bg-[#1877F2] hover:bg-[#166FE5] text-white"
-                  : "bg-[#E4E6EB] text-[#BCC0C4] cursor-not-allowed"
+              className={`w-full h-11 rounded-xl font-bold text-sm transition-all ${canSubmit && !isLoading
+                  ? "glass-btn-primary"
+                  : "bg-slate-900/[0.07] text-[#94A3B8] cursor-not-allowed"
                 }`}
             >
               {isLoading ? (isEdit ? "Đang lưu..." : "Đang đăng...") : (isEdit ? "Lưu" : "Đăng")}

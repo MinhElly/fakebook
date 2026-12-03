@@ -1,22 +1,17 @@
 import MediaImage from "./MediaImage";
 import PostStats from "./PostStats";
-import PostMediaViewer from "./PostMediaViewer";
-import { useEffect, useRef, useState } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { usePostStore } from "@/stores/postStore";
-import { useCommentStore } from "@/stores/commentStore";
-import { useFriendStore } from "@/stores/friendStore";
+import { usePostActions } from "@/stores/postStore";
+import { usePostCommentCount } from "@/stores/commentStore";
+import { useFriendActions, useFriendStatus } from "@/stores/friendStore";
 import { useOutsideClick } from "@/hooks/useOutsideClick";
-import CreatePostModal from "./CreatePostModal";
-import CommentSection from "./CommentSection";
-import PostDetailModal from "./PostDetailModal";
 import { getTimeAgo } from "@/utils/timeUtils";
 import MediaGrid from "./MediaGrid";
 import type { Post as PostType } from "@/types";
 import { useAuth } from "@/providers/AuthProvider";
 import keycloak from "@/services/keycloak";
-import { Emoji, EmojiStyle } from "emoji-picker-react";
-import ReactorsModal from "./ReactorsModal";
+import FacebookEmoji from "@/components/ui/FacebookEmoji";
 import {
   emptyReactionSummary,
   removePostReaction,
@@ -25,6 +20,39 @@ import {
   type ReactionType,
 } from "@/services/reactionService";
 import api from "@/services/apis";
+import useRequireLogin from "@/hooks/useRequireLogin";
+
+const PostMediaViewer = lazy(() => import("./PostMediaViewer"));
+const CreatePostModal = lazy(() => import("./CreatePostModal"));
+const CommentSection = lazy(() => import("./CommentSection"));
+const PostDetailModal = lazy(() => import("./PostDetailModal"));
+const ReactorsModal = lazy(() => import("./ReactorsModal"));
+const PostHistory = lazy(() => import("./PostHistory"));
+
+const LOC_REGEX = /\[LOC:(.+?)\](?:\n|$)/;
+const BG_REGEX = /\[BG:(.+?)\](?:\n|$)/;
+const EMOJI_CHAR_REGEX = /\p{Emoji_Presentation}|\p{Extended_Pictographic}/u;
+const GRAPHEME_SEGMENTER =
+  typeof Intl !== "undefined" && "Segmenter" in Intl
+    ? new (Intl as any).Segmenter("en", { granularity: "grapheme" })
+    : null;
+const COMPACT_NUMBER_FORMAT = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+const VI_DATE_TIME_FORMAT = new Intl.DateTimeFormat("vi-VN", {
+  weekday: "long",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+function formatViDateTime(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Invalid Date" : VI_DATE_TIME_FORMAT.format(date);
+}
 
 interface Props {
   post: PostType;
@@ -35,26 +63,24 @@ interface Props {
 }
 
 const REACTIONS = [
-  { key: "like", unified: "1f44d", label: "Thích", color: "text-[#1877F2]" },
-  { key: "love", unified: "2764-fe0f", label: "Yêu thích", color: "text-red-500" },
-  { key: "haha", unified: "1f606", label: "Haha", color: "text-yellow-400" },
-  { key: "wow", unified: "1f62e", label: "Wow", color: "text-yellow-400" },
-  { key: "sad", unified: "1f622", label: "Buồn", color: "text-yellow-400" },
-  { key: "angry", unified: "1f621", label: "Phẫn nộ", color: "text-orange-500" },
+  { key: "like", unified: "1f44d", label: "Thích", color: "text-[#0F62FE]" },
+  { key: "love", unified: "2764-fe0f", label: "Yêu thích", color: "text-rose-500" },
+  { key: "haha", unified: "1f606", label: "Haha", color: "text-amber-500" },
+  { key: "wow", unified: "1f62e", label: "Wow", color: "text-amber-500" },
+  { key: "sad", unified: "1f622", label: "Buồn", color: "text-amber-500" },
+  { key: "angry", unified: "1f621", label: "Phẫn nộ", color: "text-orange-600" },
 ];
 
-import PostHistory from "./PostHistory";
-import useRequireLogin from "@/hooks/useRequireLogin";
-
-export default function Post({ post, isModal = false, context = "feed", presentation = "card", onReactionChange }: Props) {
+const Post = memo(function Post({ post, isModal = false, context = "feed", presentation = "card", onReactionChange }: Props) {
   const navigate = useNavigate();
   const requireLogin = useRequireLogin();
   const [showHistory, setShowHistory] = useState(false);
   const [selectedMediaIndex, setSelectedMediaIndex] = useState<number | null>(null);
   const { user } = useAuth();
-  const { deletePost, setToastMessage } = usePostStore();
-  const { comments: commentStoreComments, fetchedPosts: commentStoreFetchedPosts } = useCommentStore();
-  const { getStatus, sendRequest, cancelRequest } = useFriendStore();
+  const { deletePost, setToastMessage } = usePostActions();
+  const commentCount = usePostCommentCount(post.id, post.comments);
+  const friendStatus = useFriendStatus(post.authorId);
+  const { sendRequest, cancelRequest } = useFriendActions();
 
   const [showComments, setShowComments] = useState(isModal);
   const [showMenu, setShowMenu] = useState(false);
@@ -78,7 +104,8 @@ export default function Post({ post, isModal = false, context = "feed", presenta
 
   const menuRef = useRef<HTMLDivElement>(null);
   const reactionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useOutsideClick(menuRef, () => setShowMenu(false));
+  const closeMenu = useCallback(() => setShowMenu(false), []);
+  useOutsideClick(menuRef, closeMenu, showMenu);
   useEffect(() => () => {
     if (reactionTimer.current) clearTimeout(reactionTimer.current);
   }, []);
@@ -87,32 +114,22 @@ export default function Post({ post, isModal = false, context = "feed", presenta
   const isAdmin = keycloak.hasRealmRole("ROLE_ADMIN");
   const canDelete = isOwn || isAdmin;
   
-  const friendStatus = getStatus(post.authorId);
   const showAddFriend = !isOwn && post.visibility === "PUBLIC" && friendStatus !== "friends";
   
   let displayContent = post.content || "";
   let bgGradient = null;
   let location = null;
 
-  const locMatch = displayContent.match(/\[LOC:(.+?)\](?:\n|$)/);
+  const locMatch = displayContent.match(LOC_REGEX);
   if (locMatch) {
     location = locMatch[1];
     displayContent = displayContent.replace(locMatch[0], "").trim();
   }
 
-  const bgMatch = displayContent.match(/\[BG:(.+?)\](?:\n|$)/);
+  const bgMatch = displayContent.match(BG_REGEX);
   if (bgMatch) {
     bgGradient = bgMatch[1];
     displayContent = displayContent.replace(bgMatch[0], "").trim();
-  }
-
-  let commentCount = post.comments;
-  if (commentStoreFetchedPosts.has(post.id)) {
-    commentCount = commentStoreComments.filter(c => c.postId === post.id).length;
-  } else {
-    // If not fetched but we somehow have some comments (e.g. newly created locally), show the max
-    const localCount = commentStoreComments.filter(c => c.postId === post.id).length;
-    commentCount = Math.max(post.comments, localCount);
   }
   
   // Calculate computed values from the server-backed summary.
@@ -180,9 +197,9 @@ export default function Post({ post, isModal = false, context = "feed", presenta
 
     if (tagged.length === 1) {
       return (
-        <span className="font-normal text-[#65676B]">
-          {" "}cùng với{" "}
-          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span className="font-normal text-[#526075]">
+          cùng với{" "}
+          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[0].name}
           </span>
         </span>
@@ -190,13 +207,13 @@ export default function Post({ post, isModal = false, context = "feed", presenta
     }
     if (tagged.length === 2) {
       return (
-        <span className="font-normal text-[#65676B]">
-          {" "}cùng với{" "}
-          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span className="font-normal text-[#526075]">
+          cùng với{" "}
+          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[0].name}
           </span>
           {" "}và{" "}
-          <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+          <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[1].name}
           </span>
         </span>
@@ -204,17 +221,17 @@ export default function Post({ post, isModal = false, context = "feed", presenta
     }
     if (tagged.length === 3) {
       return (
-        <span className="font-normal text-[#65676B]">
-          {" "}cùng với{" "}
-          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span className="font-normal text-[#526075]">
+          cùng với{" "}
+          <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[0].name}
           </span>
           {", "}
-          <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+          <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[1].name}
           </span>
           {" "}và{" "}
-          <span onClick={() => handleUserClick(tagged[2].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+          <span onClick={() => handleUserClick(tagged[2].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
             {tagged[2].name}
           </span>
         </span>
@@ -223,21 +240,21 @@ export default function Post({ post, isModal = false, context = "feed", presenta
     
     // Nếu tag hơn 3 người (4 người trở lên)
     return (
-      <span className="font-normal text-[#65676B]">
-        {" "}cùng với{" "}
-        <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+      <span className="font-normal text-[#526075]">
+        cùng với{" "}
+        <span onClick={() => handleUserClick(tagged[0].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
           {tagged[0].name}
         </span>
         {", "}
-        <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span onClick={() => handleUserClick(tagged[1].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
           {tagged[1].name}
         </span>
         {", "}
-        <span onClick={() => handleUserClick(tagged[2].id)} className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span onClick={() => handleUserClick(tagged[2].id)} className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
           {tagged[2].name}
         </span>
         {" "}và{" "}
-        <span className="font-semibold text-[#1C1E21] hover:underline cursor-pointer">
+        <span className="font-semibold text-[#0F172A] hover:underline cursor-pointer">
           {tagged.length - 3} người khác
         </span>
       </span>
@@ -319,30 +336,25 @@ export default function Post({ post, isModal = false, context = "feed", presenta
   // Icon helper
   const getPrivacyIcon = (visibility: string) => {
     switch (visibility) {
-      case "PRIVATE": return <svg className="w-3.5 h-3.5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>;
-      case "FRIENDS": return <svg className="w-3.5 h-3.5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>;
-      default: return <svg className="w-3.5 h-3.5 text-[#65676B]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>;
+      case "PRIVATE": return <svg className="w-3.5 h-3.5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>;
+      case "FRIENDS": return <svg className="w-3.5 h-3.5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>;
+      default: return <svg className="w-3.5 h-3.5 text-[#526075]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>;
     }
   };
 
   const renderFacebookText = (text: string) => {
     if (!text) return text;
     try {
-      // @ts-ignore
-      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-        // @ts-ignore
-        const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-        // @ts-ignore
-        const segments = Array.from(segmenter.segment(text), (segment: any) => segment.segment) as string[];
+      if (GRAPHEME_SEGMENTER) {
+        const segments = Array.from(GRAPHEME_SEGMENTER.segment(text), (segment: any) => segment.segment) as string[];
         return segments.map((char, i) => {
-          const isEmoji = /\p{Emoji_Presentation}|\p{Extended_Pictographic}/u.test(char);
-          if (isEmoji) {
+          if (EMOJI_CHAR_REGEX.test(char)) {
             const unified = Array.from(char)
               .map(c => c.codePointAt(0)?.toString(16))
               .join('-');
             return (
               <span key={i} className="inline-block mx-[1px] translate-y-[3px]">
-                <Emoji unified={unified} emojiStyle={EmojiStyle.FACEBOOK} size={20} />
+                <FacebookEmoji unified={unified} size={20} />
               </span>
             );
           }
@@ -357,29 +369,38 @@ export default function Post({ post, isModal = false, context = "feed", presenta
 
   return (
     <>
-      {postBusy && <p role="status" className="p-2 text-sm text-[#65676B]">Đang xử lý…</p>}
-      <div data-post-id={post.id} className={presentation === "media" ? "bg-white" : `bg-white rounded-xl shadow-sm border border-[#E4E6EB] ${isModal ? "" : "mb-4"}`}>
+      {postBusy && <p role="status" className="p-2 text-sm text-[#526075]">Đang xử lý…</p>}
+      <div
+        data-post-id={post.id}
+        className={
+          presentation === "media"
+            ? "bg-transparent"
+            : isModal
+              ? "bg-transparent"
+              : "glass-card rounded-2xl mb-4"
+        }
+      >
         <div className="flex flex-col">
-          <div className="flex items-center gap-2 px-4 pt-3">
+          <div className="flex items-center gap-3 px-4 pt-4">
             <MediaImage
               src={post.avatar}
               alt={post.user}
               onClick={handleAuthorClick}
-              className="w-10 h-10 rounded-full object-cover cursor-pointer hover:opacity-90 transition-opacity"
+              className="w-10 h-10 rounded-full object-cover cursor-pointer ring-2 ring-white shadow-xs hover:opacity-90 transition-opacity"
             />
-            <div className="flex flex-col justify-center leading-snug">
-              <p className="font-semibold text-[#1C1E21] text-sm inline-flex items-center flex-wrap">
+            <div className="flex flex-col justify-center leading-snug min-w-0">
+              <p className="font-semibold text-[#0F172A] text-[14.5px] inline-flex items-center flex-wrap gap-x-1">
                 <span onClick={handleAuthorClick} className="hover:underline cursor-pointer">
                   {post.user}
                 </span>
                 
                 {showAddFriend && (
                   <>
-                    <span className="mx-1 text-[#65676B]">•</span>
+                    <span className="mx-1.5 text-[#94A3B8]">•</span>
                     {friendStatus === "none" && (
                       <button 
                         onClick={() => sendRequest({ id: post.authorId, name: post.user, avatar: post.avatar, cover: "", mutualFriends: 0, location: "", work: "", education: "", bio: "" })}
-                        className="text-[#1877F2] font-semibold hover:underline"
+                        className="text-[#0F62FE] font-semibold hover:underline"
                       >
                         Thêm bạn bè
                       </button>
@@ -387,13 +408,13 @@ export default function Post({ post, isModal = false, context = "feed", presenta
                     {friendStatus === "pending_sent" && (
                       <button 
                         onClick={() => cancelRequest(post.authorId)}
-                        className="text-[#65676B] font-semibold hover:underline"
+                        className="text-[#526075] font-semibold hover:underline"
                       >
                         Đã gửi lời mời
                       </button>
                     )}
                     {friendStatus === "pending_received" && (
-                      <span className="text-[#65676B] font-semibold">
+                      <span className="text-[#526075] font-semibold">
                         Đã nhận lời mời
                       </span>
                     )}
@@ -402,20 +423,19 @@ export default function Post({ post, isModal = false, context = "feed", presenta
 
                 {renderTaggedUsers()}
                 {location && (
-                  <span className="text-[#65676B] font-normal">
-                    {" "}đang ở <span className="font-semibold text-[#1C1E21] cursor-pointer hover:underline">{location}</span>
+                  <span className="text-[#526075] font-normal">
+                    đang ở <span className="font-semibold text-[#0F172A] cursor-pointer hover:underline">{location}</span>
                   </span>
                 )}
               </p>
-              <p className="text-[#65676B] text-[13px] flex items-center gap-1.5 mt-0.5">
+              <p className="text-[#526075] text-[12.5px] flex items-center gap-1.5 mt-0.5">
                 <span className="hover:underline cursor-pointer relative group/time">
                   {getTimeAgo(post.time)}
-                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-max bg-black/80 text-white text-[12px] font-semibold px-2.5 py-1.5 rounded-lg opacity-0 group-hover/time:opacity-100 transition-opacity pointer-events-none z-10 shadow-lg">
-                    {new Date(post.time).toLocaleString('vi-VN', { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}
-                    <svg className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] text-black/80 w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21l-12-18h24z"/></svg>
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-max bg-slate-900/90 backdrop-blur-md text-white text-[12px] font-medium px-2.5 py-1.5 rounded-xl opacity-0 group-hover/time:opacity-100 transition-opacity pointer-events-none z-10 shadow-lg">
+                    {formatViDateTime(post.time)}
                   </span>
                 </span>
-                • {getPrivacyIcon(post.visibility || "PUBLIC")}
+                <span className="text-[#94A3B8]">•</span> {getPrivacyIcon(post.visibility || "PUBLIC")}
               </p>
             </div>
 
@@ -423,7 +443,7 @@ export default function Post({ post, isModal = false, context = "feed", presenta
               <button
                 aria-label="Tùy chọn bài viết"
                 onClick={() => setShowMenu(p => !p)}
-                className="w-8 h-8 rounded-full hover:bg-[#F0F2F5] flex items-center justify-center transition-colors text-[#65676B]"
+                className="w-8 h-8 rounded-full hover:bg-slate-900/[0.06] flex items-center justify-center transition-colors text-[#526075] hover:text-[#0F172A]"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
@@ -431,18 +451,18 @@ export default function Post({ post, isModal = false, context = "feed", presenta
               </button>
 
               {showMenu && (
-                <div className="absolute right-0 top-full mt-1 w-64 bg-white rounded-lg shadow-xl border border-[#E4E6EB] py-2 z-10">
+                <div className="absolute right-0 top-full mt-1.5 w-60 glass-dropdown rounded-2xl p-1.5 z-20 animate-glass-dropdown">
                   <button
-                    className="block w-full rounded-lg px-3 py-2 text-left hover:bg-gray-100"
+                    className="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-[#0F172A] hover:bg-slate-900/[0.05] transition-colors"
                     onClick={() => { setShowHistory(true); setShowMenu(false); }}
                   >
                     Lịch sử chỉnh sửa
                   </button>
                   <button
                     disabled={postBusy} onClick={handleSavePost}
-                    className="w-full flex items-center gap-3 px-4 py-2 hover:bg-[#F0F2F5] transition-colors text-sm text-[#1C1E21] font-medium"
+                    className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-slate-900/[0.05] transition-colors text-sm text-[#0F172A] font-medium"
                   >
-                    <svg className="w-5 h-5 text-[#1C1E21]" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-[#526075]" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/>
                     </svg>
                     Lưu bài viết
@@ -450,12 +470,12 @@ export default function Post({ post, isModal = false, context = "feed", presenta
 
                   {(isOwn || isAdmin) && (
                     <>
-                      <hr className="my-1 border-[#E4E6EB]" />
+                      <hr className="my-1 glass-divider" />
                       <button
                         onClick={() => { setShowEditModal(true); setShowMenu(false); }}
-                        className="w-full flex items-center gap-3 px-4 py-2 hover:bg-[#F0F2F5] transition-colors text-sm text-[#1C1E21] font-medium"
+                        className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-slate-900/[0.05] transition-colors text-sm text-[#0F172A] font-medium"
                       >
-                        <svg className="w-5 h-5 text-[#1C1E21]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                        <svg className="w-4 h-4 text-[#526075]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                         </svg>
                         Chỉnh sửa bài viết
@@ -465,9 +485,9 @@ export default function Post({ post, isModal = false, context = "feed", presenta
                   {canDelete && (
                     <button
                       onClick={() => { setShowDeleteModal(true); setShowMenu(false); }}
-                      className="w-full flex items-center gap-3 px-4 py-2 hover:bg-[#F0F2F5] transition-colors text-sm text-red-500 font-medium"
+                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-red-500/[0.08] transition-colors text-sm text-[#DC2626] font-medium"
                     >
-                      <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 text-[#DC2626]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                       </svg>
                       Xóa bài viết
@@ -478,16 +498,16 @@ export default function Post({ post, isModal = false, context = "feed", presenta
             </div>
           </div>
 
-          <div className="px-4 mt-2 mb-1">
+          <div className="px-4 mt-3 mb-1">
             {bgGradient ? (
               <div
-                className="w-full min-h-[300px] flex items-center justify-center p-6 text-white text-3xl font-bold text-center rounded-lg shadow-inner"
+                className="w-full min-h-[280px] flex items-center justify-center p-6 text-white text-2xl sm:text-3xl font-bold text-center rounded-2xl shadow-inner"
                 style={{ background: bgGradient }}
               >
                 <p className="whitespace-pre-wrap">{renderFacebookText(displayContent)}</p>
               </div>
             ) : (
-              <p className="text-[#1C1E21] text-[15px] leading-relaxed whitespace-pre-wrap">
+              <p className="text-[#0F172A] text-[15px] leading-[1.6] whitespace-pre-wrap break-words">
                 {renderFacebookText(displayContent)}
               </p>
             )}
@@ -515,8 +535,8 @@ export default function Post({ post, isModal = false, context = "feed", presenta
             >
               {/* Reaction floating picker */}
               {showReactionPicker && (
-                <div className="absolute bottom-full left-[-10px] w-max pb-1 z-20">
-                  <div className="bg-white rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-[#E4E6EB] px-2 py-1.5 flex gap-1">
+                <div className="absolute bottom-full left-[-10px] w-max pb-1.5 z-20 animate-glass-dropdown">
+                  <div className="glass-modal rounded-full px-2.5 py-1.5 flex gap-1.5">
                     {REACTIONS.map(r => (
                       <button
                         key={r.key}
@@ -524,10 +544,10 @@ export default function Post({ post, isModal = false, context = "feed", presenta
                         title={r.label}
                         className="flex flex-col items-center gap-0.5 group/r hover:bg-transparent"
                       >
-                        <span className="text-2xl transform group-hover/r:scale-125 group-hover/r:-translate-y-2 transition-all duration-200 origin-bottom">
-                          <Emoji unified={r.unified} emojiStyle={EmojiStyle.FACEBOOK} size={32} />
+                        <span className="text-2xl transform group-hover/r:scale-125 group-hover/r:-translate-y-2 transition-all duration-150 origin-bottom">
+                          <FacebookEmoji unified={r.unified} size={32} />
                         </span>
-                        <span className="absolute -top-7 text-[10px] font-bold text-white bg-black/75 px-1.5 py-0.5 rounded-full opacity-0 group-hover/r:opacity-100 transition-opacity whitespace-nowrap">
+                        <span className="absolute -top-7 text-[10px] font-bold text-white bg-slate-900/85 px-1.5 py-0.5 rounded-full opacity-0 group-hover/r:opacity-100 transition-opacity whitespace-nowrap">
                           {r.label}
                         </span>
                       </button>
@@ -542,59 +562,65 @@ export default function Post({ post, isModal = false, context = "feed", presenta
                 aria-pressed={!!myReaction}
                 title={currentReaction?.label ?? "Thích · Di chuột để chọn cảm xúc"}
                 onClick={handleLikeClick}
-                className={`flex min-h-9 items-center gap-1.5 px-2 py-1.5 hover:bg-[#F0F2F5] rounded-md transition-colors ${
-                  currentReaction ? currentReaction.color : "text-[#65676B]"
-                } text-xs focus-visible:outline-2 focus-visible:outline-[#1877F2]`}
+                className={`flex min-h-9 items-center gap-1.5 px-2.5 py-1.5 hover:bg-slate-900/[0.05] rounded-xl font-medium transition-colors ${
+                  currentReaction ? currentReaction.color : "text-[#526075] hover:text-[#0F172A]"
+                } text-xs focus-visible:outline-2 focus-visible:outline-[#0F62FE]`}
               >
                 {currentReaction ? (
-                  <Emoji unified={currentReaction.unified} emojiStyle={EmojiStyle.FACEBOOK} size={20} />
+                  <FacebookEmoji unified={currentReaction.unified} size={20} />
                 ) : (
-                  <svg className="w-5 h-5 text-[#65676B]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <svg className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.85} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
                   </svg>
                 )}
-                {totalLikes > 0 && <span className="text-[#65676B]">{new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(totalLikes)}</span>}
+                {totalLikes > 0 && <span className="text-[#526075]">{COMPACT_NUMBER_FORMAT.format(totalLikes)}</span>}
               </button>
             </div>
           }
         />
 
         {(isModal || context === "profile") && (
-          <CommentSection postId={post.id} initialVisible={showComments || context === "profile"} isModal={isModal}
-            autoFocusInput={presentation !== "media"}
-            previewAuthorId={!isModal ? post.authorId : undefined} />
+          <Suspense fallback={null}>
+            <CommentSection postId={post.id} initialVisible={showComments || context === "profile"} isModal={isModal}
+              autoFocusInput={presentation !== "media"}
+              previewAuthorId={!isModal ? post.authorId : undefined} />
+          </Suspense>
         )}
       </div>
 
-      {showHistory && <PostHistory id={post.id} onClose={() => setShowHistory(false)} />}
-      {selectedMediaIndex !== null && <PostMediaViewer post={{ ...post, reactionSummary }} initialIndex={selectedMediaIndex} onClose={() => setSelectedMediaIndex(null)} onReactionChange={setReactionSummary} />}
+      {showHistory && <Suspense fallback={null}><PostHistory id={post.id} onClose={() => setShowHistory(false)} /></Suspense>}
+      {selectedMediaIndex !== null && <Suspense fallback={null}><PostMediaViewer post={{ ...post, reactionSummary }} initialIndex={selectedMediaIndex} onClose={() => setSelectedMediaIndex(null)} onReactionChange={setReactionSummary} /></Suspense>}
       {!isModal && showDetailModal && (
-        <PostDetailModal post={post} onClose={() => setShowDetailModal(false)} />
+        <Suspense fallback={null}>
+          <PostDetailModal post={post} onClose={() => setShowDetailModal(false)} />
+        </Suspense>
       )}
 
       {showEditModal && (
-        <CreatePostModal onClose={() => setShowEditModal(false)} editPost={post} />
+        <Suspense fallback={null}>
+          <CreatePostModal onClose={() => setShowEditModal(false)} editPost={post} />
+        </Suspense>
       )}
 
       {showDeleteModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-white/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-[500px] rounded-xl bg-white shadow-[0_12px_28px_rgba(0,0,0,0.2)] border border-[#E4E6EB]">
-            <div className="flex items-center justify-between border-b border-[#E4E6EB] px-4 py-3">
-              <h3 className="text-xl font-bold text-[#1C1E21]">Xóa bài viết?</h3>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center glass-scrim p-4">
+          <div className="w-full max-w-[460px] glass-modal rounded-3xl animate-glass-modal overflow-hidden">
+            <div className="flex items-center justify-between border-b glass-divider px-5 py-4">
+              <h3 className="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">Xóa bài viết?</h3>
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E4E6EB] text-[#65676B] hover:bg-[#D8DADF]"
+                className="flex h-8 w-8 items-center justify-center rounded-full glass-icon-orb"
               >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
-            <div className="p-4 text-[#65676B] text-[15px]">
+            <div className="p-5 text-[#526075] text-[14.5px] leading-relaxed">
               Bạn có chắc chắn muốn xóa bài viết này không? Bài viết sẽ bị gỡ vĩnh viễn khỏi trang cá nhân của bạn.
             </div>
-            <div className="flex items-center justify-end gap-2 border-t border-[#E4E6EB] p-4">
+            <div className="flex items-center justify-end gap-2.5 border-t glass-divider px-5 py-3.5">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="rounded-md px-5 py-2 font-semibold text-[#1877F2] hover:bg-[#F0F2F5]"
+                className="rounded-xl px-5 py-2 text-sm font-semibold glass-btn-secondary"
               >
                 Hủy
               </button>
@@ -607,7 +633,7 @@ export default function Post({ post, isModal = false, context = "feed", presenta
                   catch { /* Provider displays the failure; keep confirmation open for retry. */ }
                   finally { postAction.current = false; setPostBusy(false); }
                 }}
-                className="rounded-md bg-[#1877F2] px-10 py-2 font-semibold text-white hover:bg-[#166FE5]"
+                className="rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] px-7 py-2 text-sm font-semibold text-white shadow-sm transition-colors disabled:opacity-60"
               >
                 {postBusy ? "Đang xóa…" : "Xóa"}
               </button>
@@ -616,7 +642,9 @@ export default function Post({ post, isModal = false, context = "feed", presenta
         </div>
       )}
 
-      {showReactors && <ReactorsModal postId={post.id} onClose={() => setShowReactors(false)} />}
+      {showReactors && <Suspense fallback={null}><ReactorsModal postId={post.id} onClose={() => setShowReactors(false)} /></Suspense>}
     </>
   );
-}
+});
+
+export default Post;

@@ -8,16 +8,18 @@ import { Link } from "react-router";
 import { useCommentStore } from "@/stores/commentStore";
 import { useUserStore } from "@/stores/userStore";
 import { useOutsideClick } from "@/hooks/useOutsideClick";
-import EmojiPicker, { Emoji, EmojiStyle, Theme } from "emoji-picker-react";
+import FacebookEmoji from "@/components/ui/FacebookEmoji";
+import LazyEmojiPicker from "@/components/ui/LazyEmojiPicker";
+import type { EmojiStyle, Theme } from "emoji-picker-react";
 import type { Comment } from "@/types";
 
 const REACTIONS = [
-  { key: "like",  unified: "1f44d",     label: "Thích",     color: "text-[#1877F2]" },
-  { key: "love",  unified: "2764-fe0f", label: "Yêu thích", color: "text-red-500" },
-  { key: "haha",  unified: "1f606",     label: "Haha",      color: "text-yellow-400" },
-  { key: "wow",   unified: "1f62e",     label: "Wow",       color: "text-yellow-400" },
-  { key: "sad",   unified: "1f622",     label: "Buồn",      color: "text-yellow-400" },
-  { key: "angry", unified: "1f621",     label: "Phẫn nộ",   color: "text-orange-500" },
+  { key: "like",  unified: "1f44d",     label: "Thích",     color: "text-[#0F62FE]" },
+  { key: "love",  unified: "2764-fe0f", label: "Yêu thích", color: "text-rose-500" },
+  { key: "haha",  unified: "1f606",     label: "Haha",      color: "text-amber-500" },
+  { key: "wow",   unified: "1f62e",     label: "Wow",       color: "text-amber-500" },
+  { key: "sad",   unified: "1f622",     label: "Buồn",      color: "text-amber-500" },
+  { key: "angry", unified: "1f621",     label: "Phẫn nộ",   color: "text-orange-600" },
 ];
 
 // ─── Single comment item ───────────────────────────────────────────────────────
@@ -124,55 +126,55 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
     <div className={`relative flex gap-2 ${depth > 0 ? "mt-2" : "mt-3"}`}>
       {/* Tree vertical line from parent to children */}
       {depth === 0 && (showReplies || showReplyBox) && replies.length > 0 && (
-        <div className="absolute left-4 top-10 bottom-2 w-0.5 bg-[#E4E6EB] -ml-px z-0 rounded-full"></div>
+        <div className="absolute left-4 top-10 bottom-2 w-0.5 bg-slate-900/10 -ml-px z-0 rounded-full"></div>
       )}
 
       {/* Tree curved line for child */}
       {depth > 0 && (
-        <div className="absolute -left-6 -top-2 w-6 h-5 border-l-2 border-b-2 border-[#E4E6EB] rounded-bl-xl z-0 pointer-events-none"></div>
+        <div className="absolute -left-6 -top-2 w-6 h-5 border-l-2 border-b-2 border-slate-900/10 rounded-bl-xl z-0 pointer-events-none"></div>
       )}
 
       <div className="relative z-10 flex-shrink-0">
-        <MediaImage src={comment.avatar} alt={comment.user} className={`rounded-full object-cover bg-white ${depth > 0 ? "w-6 h-6" : "w-8 h-8"}`} />
+        <MediaImage src={comment.avatar} alt={comment.user} className={`rounded-full object-cover ring-2 ring-white bg-white ${depth > 0 ? "w-6 h-6" : "w-8 h-8"}`} />
       </div>
 
       <div className="flex-1 min-w-0">
         {/* Bubble */}
         {editing ? (
-          <div className="bg-[#F0F2F5] rounded-2xl px-3 py-2">
-            <p className="font-semibold text-[#1C1E21] text-xs mb-1">{comment.user}</p>
+          <div className="glass-input rounded-2xl px-3.5 py-2.5">
+            <p className="font-semibold text-[#0F172A] text-xs mb-1">{comment.user}</p>
             <textarea
               ref={editRef}
               disabled={pendingAction}
               value={editText}
               onChange={(e) => setEditText(e.target.value)}
-              className="w-full bg-transparent outline-none text-sm text-[#1C1E21] resize-none leading-snug"
+              className="w-full bg-transparent outline-none text-sm text-[#0F172A] resize-none leading-snug"
               rows={2}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSaveEdit(); }
                 if (e.key === "Escape") { setEditing(false); setEditText(comment.content); }
               }}
             />
-            <div className="flex gap-2 mt-1">
-              <button disabled={pendingAction} onClick={handleSaveEdit} className="text-xs text-[#1877F2] font-semibold hover:underline">{pendingAction ? "Đang lưu…" : "Lưu"}</button>
-              <span className="text-xs text-[#65676B]">·</span>
-              <button onClick={() => { setEditing(false); setEditText(comment.content); }} className="text-xs text-[#65676B] hover:underline">Hủy</button>
+            <div className="flex gap-2 mt-1.5">
+              <button disabled={pendingAction} onClick={handleSaveEdit} className="text-xs text-[#0F62FE] font-semibold hover:underline">{pendingAction ? "Đang lưu…" : "Lưu"}</button>
+              <span className="text-xs text-[#526075]">·</span>
+              <button onClick={() => { setEditing(false); setEditText(comment.content); }} className="text-xs text-[#526075] hover:underline">Hủy</button>
             </div>
           </div>
         ) : (
           <div className="group flex items-start gap-1">
             <div className="relative">
-              <div className="bg-[#F0F2F5] rounded-2xl px-3 py-2 inline-block max-w-full">
-                <p className="font-semibold text-[#1C1E21] text-xs leading-none mb-0.5">
+              <div className="bg-slate-900/[0.045] border border-slate-900/[0.05] rounded-2xl px-3.5 py-2 inline-block max-w-full">
+                <p className="font-semibold text-[#0F172A] text-xs leading-none mb-1">
                   <Link to={`/profile/${comment.authorId || comment.user}`} className="hover:underline">{comment.user}</Link>
                 </p>
-                <p className="text-sm text-[#1C1E21] leading-snug whitespace-pre-wrap break-words">{comment.content}</p>
+                <p className="text-sm text-[#0F172A] leading-snug whitespace-pre-wrap break-words">{comment.content}</p>
               </div>
               
               {comment.likes > 0 && (
-                <div className="absolute -bottom-2 -right-3 flex items-center gap-1 bg-white rounded-full shadow-sm border border-[#E4E6EB] px-1.5 py-0.5 text-xs text-[#65676B] cursor-pointer hover:underline z-10">
+                <div className="absolute -bottom-2 -right-3 flex items-center gap-1 bg-white/95 rounded-full shadow-xs border border-slate-900/10 px-1.5 py-0.5 text-xs text-[#526075] cursor-pointer hover:underline z-10">
                   <span className="flex items-center -ml-0.5">
-                    <Emoji unified={currentReaction ? currentReaction.unified : "1f44d"} emojiStyle={EmojiStyle.FACEBOOK} size={14} />
+                    <FacebookEmoji unified={currentReaction ? currentReaction.unified : "1f44d"} size={14} />
                   </span>
                   <span>{comment.likes}</span>
                 </div>
@@ -185,25 +187,25 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
                 <button
                   aria-label={`Tùy chọn bình luận của ${comment.user}`}
                   onClick={() => setShowMenu(p => !p)}
-                  className="w-7 h-7 rounded-full hover:bg-[#E4E6EB] flex items-center justify-center text-[#65676B] transition-colors"
+                  className="w-7 h-7 rounded-full hover:bg-slate-900/[0.07] flex items-center justify-center text-[#526075] transition-colors"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
                 </button>
                 {showMenu && (
-                  <div className="absolute left-full top-0 ml-1 bg-white rounded-xl shadow-xl border border-[#E4E6EB] w-44 z-20 py-1 overflow-hidden">
+                  <div className="absolute left-full top-0 ml-1 glass-dropdown rounded-2xl w-44 z-20 p-1.5 overflow-hidden animate-glass-dropdown">
                     <button
                       onClick={() => { setEditText(comment.content); setActionError(""); setEditing(true); setShowMenu(false); }}
-                      className="flex items-center gap-2 w-full px-3 py-2 hover:bg-[#F0F2F5] text-sm text-[#1C1E21] font-medium transition-colors"
+                      className="flex items-center gap-2 w-full px-3 py-2 rounded-xl hover:bg-slate-900/[0.05] text-sm text-[#0F172A] font-medium transition-colors"
                     >
-                      <svg className="w-4 h-4 text-[#65676B]" fill="currentColor" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+                      <svg className="w-4 h-4 text-[#526075]" fill="currentColor" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
                       Chỉnh sửa
                     </button>
                     <button
                       disabled={pendingAction}
                       onClick={() => void runAction(() => deleteComment(comment.id), () => setShowMenu(false))}
-                      className="flex items-center gap-2 w-full px-3 py-2 hover:bg-[#F0F2F5] text-sm text-red-600 font-medium transition-colors"
+                      className="flex items-center gap-2 w-full px-3 py-2 rounded-xl hover:bg-red-500/[0.08] text-sm text-[#DC2626] font-medium transition-colors"
                     >
-                      <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd"/></svg>
+                      <svg className="w-4 h-4 text-[#DC2626]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd"/></svg>
                       {pendingAction ? "Đang xóa…" : "Xóa"}
                     </button>
                   </div>
@@ -225,7 +227,7 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
               {/* Reaction floating picker */}
               {showReactionPicker && (
                 <div className="absolute bottom-[120%] left-[-10px] w-max pb-1 z-30">
-                  <div className="bg-white rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-[#E4E6EB] px-2 py-1.5 flex gap-1">
+                  <div className="glass-dropdown rounded-full px-2 py-1.5 flex gap-1">
                     {REACTIONS.map(r => (
                       <button
                         key={r.key}
@@ -234,7 +236,7 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
                         className="flex flex-col items-center gap-0.5 group/r hover:bg-transparent"
                       >
                         <span className="text-2xl transform group-hover/r:scale-125 group-hover/r:-translate-y-2 transition-all duration-200 origin-bottom">
-                          <Emoji unified={r.unified} emojiStyle={EmojiStyle.FACEBOOK} size={28} />
+                          <FacebookEmoji unified={r.unified} size={28} />
                         </span>
                         <span className="absolute -top-7 text-[10px] font-bold text-white bg-black/75 px-1.5 py-0.5 rounded-full opacity-0 group-hover/r:opacity-100 transition-opacity whitespace-nowrap">
                           {r.label}
@@ -246,7 +248,7 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
               )}
               <button
                 onClick={handleCommentLikeClick}
-                className={`text-xs font-bold transition-colors ${currentReaction ? currentReaction.color : "text-[#65676B] hover:text-[#1C1E21]"}`}
+                className={`text-xs font-bold transition-colors ${currentReaction ? currentReaction.color : "text-[#526075] hover:text-[#0F172A]"}`}
               >
                 {currentReaction ? currentReaction.label : "Thích"}
               </button>
@@ -254,24 +256,24 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
             {depth === 0 && (
               <button
                 onClick={() => setShowReplyBox(p => !p)}
-                className="text-xs font-bold text-[#65676B] hover:text-[#1C1E21] transition-colors"
+                className="text-xs font-bold text-[#526075] hover:text-[#0F172A] transition-colors"
               >
                 Phản hồi
               </button>
             )}
-            <span className="text-xs text-[#65676B]">{comment.time}</span>
-            {comment.editedAt && <button type="button" onClick={() => setHistoryOpen(true)} className="text-xs text-[#65676B] hover:underline focus-visible:outline-2">(đã chỉnh sửa)</button>}
+            <span className="text-xs text-[#526075]">{comment.time}</span>
+            {comment.editedAt && <button type="button" onClick={() => setHistoryOpen(true)} className="text-xs text-[#526075] hover:underline focus-visible:outline-2">(đã chỉnh sửa)</button>}
           </div>
         )}
 
         {actionError && <p role="alert" className="mt-2 text-xs text-[#B42318]">{actionError}</p>}
-        {pendingAction && showReplyBox && <p role="status" className="text-xs text-[#65676B]">Đang gửi phản hồi…</p>}
+        {pendingAction && showReplyBox && <p role="status" className="text-xs text-[#526075]">Đang gửi phản hồi…</p>}
         {historyOpen && <CommentHistory id={comment.id} onClose={() => setHistoryOpen(false)} />}
         {/* View replies toggle */}
         {depth === 0 && replies.length > 0 && !previewAuthorId && (
           <button
             onClick={() => setShowReplies(p => !p)}
-            className="flex items-center gap-1 mt-1 ml-2 text-xs font-bold text-[#65676B] hover:text-[#1C1E21] transition-colors"
+            className="flex items-center gap-1 mt-1 ml-2 text-xs font-bold text-[#526075] hover:text-[#0F172A] transition-colors"
           >
             <svg className={`w-3 h-3 transition-transform ${showReplies ? "rotate-180" : ""}`} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
             {showReplies ? "Ẩn câu trả lời" : `Xem ${replies.length} câu trả lời`}
@@ -287,14 +289,14 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
         {showReplyBox && (
           <div className="flex items-center gap-2 mt-2 ml-10">
             <MediaImage src={profile.avatar} alt="me" className="w-7 h-7 rounded-full object-cover flex-shrink-0" />
-            <div className="flex-1 flex items-center bg-[#F0F2F5] rounded-full px-3 h-8 gap-2">
+            <div className="flex-1 flex items-center glass-input rounded-full px-3 h-8 gap-2">
               <input
                 ref={replyRef}
                 disabled={pendingAction}
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder={`Phản hồi ${comment.user}...`}
-                className="flex-1 bg-transparent outline-none text-xs text-[#1C1E21] placeholder-[#65676B]"
+                className="flex-1 bg-transparent outline-none text-xs text-[#0F172A] placeholder-[#64748B]"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleReply();
                   if (e.key === "Escape") { setShowReplyBox(false); setReplyText(""); }
@@ -303,17 +305,17 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
               <div className="flex items-center gap-1 flex-shrink-0 relative" ref={replyEmojiRef}>
                 <button 
                   onClick={() => setShowReplyEmoji(p => !p)}
-                  className={`transition-colors ${showReplyEmoji ? "text-[#1877F2]" : "text-[#65676B] hover:text-[#1877F2]"}`} 
+                  className={`transition-colors ${showReplyEmoji ? "text-[#0F62FE]" : "text-[#526075] hover:text-[#0F62FE]"}`} 
                   title="Emoji"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
                 </button>
                 {showReplyEmoji && (
-                  <div className="absolute right-0 bottom-full mb-2 z-50 shadow-2xl rounded-xl overflow-hidden border border-[#CED0D4]">
-                    <EmojiPicker
+                  <div className="absolute right-0 bottom-full mb-2 z-50 shadow-2xl rounded-2xl overflow-hidden border border-slate-900/10">
+                    <LazyEmojiPicker
                       onEmojiClick={(e) => setReplyText(prev => prev + e.emoji)}
-                      emojiStyle={EmojiStyle.FACEBOOK}
-                      theme={Theme.LIGHT}
+                      emojiStyle={"facebook" as EmojiStyle}
+                      theme={"light" as Theme}
                       searchPlaceholder="Tìm kiếm..."
                       previewConfig={{ showPreview: false }}
                       skinTonesDisabled={true}
@@ -323,7 +325,7 @@ function CommentItem({ comment, postId, depth = 0, previewAuthorId }: CommentIte
                   </div>
                 )}
                 {replyText && (
-                  <button onClick={handleReply} className="text-[#1877F2] flex-shrink-0">
+                  <button onClick={handleReply} className="text-[#0F62FE] flex-shrink-0">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
                   </button>
                 )}
@@ -474,7 +476,7 @@ export default function CommentSection({ postId, initialVisible = false, isModal
           <div className="relative" ref={filterRef}>
             <button
               onClick={() => setShowFilterDropdown(p => !p)}
-              className="flex items-center gap-1 text-[14px] font-semibold text-[#65676B] hover:text-[#1C1E21] transition-colors"
+              className="flex items-center gap-1 text-[14px] font-semibold text-[#526075] hover:text-[#0F172A] transition-colors"
             >
               {FILTER_LABELS[filter]}
               <svg className={`w-3 h-3 transition-transform ${showFilterDropdown ? "rotate-180" : ""}`} fill="currentColor" viewBox="0 0 20 20">
@@ -482,22 +484,22 @@ export default function CommentSection({ postId, initialVisible = false, isModal
               </svg>
             </button>
             {showFilterDropdown && (
-              <div className="absolute left-0 top-full mt-1 w-56 bg-white rounded-lg shadow-lg border border-[#E4E6EB] py-1 z-50">
+              <div className="absolute left-0 top-full mt-1 w-56 glass-dropdown rounded-2xl p-1.5 z-50 animate-glass-dropdown">
                 {(["relevant", "all", "newest"] as const).map(key => (
                   <button
                     key={key}
                     onClick={() => { setFilter(key); setShowFilterDropdown(false); }}
-                    className={`w-full text-left px-3 py-2 hover:bg-[#F0F2F5] transition-colors ${filter === key ? "bg-[#E7F3FF]" : ""}`}
+                    className={`w-full text-left px-3 py-2 rounded-xl hover:bg-slate-900/[0.05] transition-colors ${filter === key ? "bg-[#0F62FE]/[0.09]" : ""}`}
                   >
-                    <div className="text-[13px] font-semibold text-[#1C1E21] flex items-center gap-2">
+                    <div className="text-[13px] font-semibold text-[#0F172A] flex items-center gap-2">
                       {FILTER_LABELS[key]}
                       {filter === key && (
-                        <svg className="w-4 h-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-4 h-4 text-[#0F62FE]" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
                         </svg>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#65676B]">
+                    <div className="text-[11px] text-[#526075]">
                       {FILTER_DESCRIPTIONS[key]}
                     </div>
                   </button>
@@ -511,17 +513,17 @@ export default function CommentSection({ postId, initialVisible = false, isModal
       {visible && (isModal || previewAuthorId) && <div aria-busy={loadingPosts.has(postId)}>
         {!fetchedPosts.has(postId) && !errors[postId] && <CommentSkeleton />}
         {errors[postId] && <LoadError message={errors[postId]} onRetry={() => void fetchComments(postId, true)} />}
-        {fetchedPosts.has(postId) && !errors[postId] && topComments.length === 0 && <p className="px-4 py-3 text-sm text-[#65676B]">Chưa có bình luận.</p>}
+        {fetchedPosts.has(postId) && !errors[postId] && topComments.length === 0 && <p className="px-4 py-3 text-sm text-[#526075]">Chưa có bình luận.</p>}
       </div>}
       {submitError && <p role="alert" className="px-4 py-2 text-sm text-[#B42318]">{submitError}</p>}
-      {submitting && <p role="status" className="px-4 text-xs text-[#65676B]">Đang gửi bình luận…</p>}
+      {submitting && <p role="status" className="px-4 text-xs text-[#526075]">Đang gửi bình luận…</p>}
       {/* Comments list */}
       {visible && displayed.length > 0 && (
         <div className="px-4 pb-2">
           {isModal && !showAll && filteredComments.length > PREVIEW_COUNT && (
             <button
               onClick={() => setShowAll(true)}
-              className="text-sm font-bold text-[#65676B] hover:text-[#1C1E21] transition-colors mt-1"
+              className="text-sm font-bold text-[#526075] hover:text-[#0F172A] transition-colors mt-1"
             >
               Xem thêm {filteredComments.length - PREVIEW_COUNT} bình luận
             </button>
@@ -532,7 +534,7 @@ export default function CommentSection({ postId, initialVisible = false, isModal
           {isModal && showAll && filteredComments.length > PREVIEW_COUNT && (
             <button
               onClick={() => setShowAll(false)}
-              className="text-sm font-bold text-[#65676B] hover:text-[#1C1E21] transition-colors mt-2 ml-10"
+              className="text-sm font-bold text-[#526075] hover:text-[#0F172A] transition-colors mt-2 ml-10"
             >
               Ẩn bớt bình luận
             </button>
@@ -541,9 +543,9 @@ export default function CommentSection({ postId, initialVisible = false, isModal
       )}
 
       {/* New comment input */}
-      <div className="px-4 pb-3 flex items-center gap-2">
-        <MediaImage src={profile.avatar} alt="me" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-        <div className="flex-1 flex items-center bg-[#F0F2F5] hover:bg-[#E4E6EB] rounded-full px-4 h-9 gap-2 transition-colors">
+      <div className="px-4 pb-3.5 pt-1 flex items-center gap-2.5">
+        <MediaImage src={profile.avatar} alt="me" className="w-8 h-8 rounded-full object-cover ring-2 ring-white flex-shrink-0" />
+        <div className="flex-1 flex items-center glass-input rounded-full px-4 h-10 gap-2">
           <input
             ref={inputRef}
             disabled={submitting}
@@ -551,23 +553,23 @@ export default function CommentSection({ postId, initialVisible = false, isModal
             onChange={(e) => setText(e.target.value)}
             onClick={() => setVisible(true)}
             placeholder="Viết bình luận..."
-            className="flex-1 bg-transparent outline-none text-sm text-[#1C1E21] placeholder-[#65676B]"
+            className="flex-1 bg-transparent outline-none text-sm text-[#0F172A] placeholder-[#64748B]"
             onKeyDown={(e) => { if (e.key === "Enter") handleSubmit(); }}
           />
-          <div className="flex items-center gap-1 flex-shrink-0 relative" ref={emojiRef}>
+          <div className="flex items-center gap-1.5 flex-shrink-0 relative" ref={emojiRef}>
             <button 
               onClick={() => setShowEmojiPicker(p => !p)}
-              className={`transition-colors ${showEmojiPicker ? "text-[#1877F2]" : "text-[#65676B] hover:text-[#1877F2]"}`} 
+              className={`transition-colors ${showEmojiPicker ? "text-[#0F62FE]" : "text-[#526075] hover:text-[#0F62FE]"}`} 
               title="Emoji"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
             </button>
             {showEmojiPicker && (
-              <div className="absolute right-0 bottom-full mb-2 z-50 shadow-2xl rounded-xl overflow-hidden border border-[#CED0D4]">
-                <EmojiPicker
+              <div className="absolute right-0 bottom-full mb-2 z-50 glass-modal rounded-2xl overflow-hidden">
+                <LazyEmojiPicker
                   onEmojiClick={(e) => setText(prev => prev + e.emoji)}
-                  emojiStyle={EmojiStyle.FACEBOOK}
-                  theme={Theme.LIGHT}
+                  emojiStyle={"facebook" as EmojiStyle}
+                  theme={"light" as Theme}
                   searchPlaceholder="Tìm kiếm..."
                   previewConfig={{ showPreview: false }}
                   skinTonesDisabled={true}
@@ -577,7 +579,7 @@ export default function CommentSection({ postId, initialVisible = false, isModal
               </div>
             )}
             {text && (
-              <button disabled={submitting} onClick={handleSubmit} className="text-[#1877F2]">
+              <button disabled={submitting} onClick={handleSubmit} className="text-[#0F62FE] hover:text-[#094ED4]">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
               </button>
             )}

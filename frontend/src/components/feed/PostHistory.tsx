@@ -41,13 +41,9 @@ export default function PostHistory({
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
-
   const [rows, setRows] = useState<Revision[]>([])
-
   const [loading, setLoading] = useState(true)
-
   const [error, setError] = useState(false)
-
   const generation = useRef(0)
   const pending = useRef(false)
   const [more, setMore] = useState(true)
@@ -89,54 +85,54 @@ export default function PostHistory({
       ref={dialog}
       onCancel={onClose}
       onClose={onClose}
-      className="m-auto max-h-[85vh] w-[min(560px,95vw)] rounded-xl p-5 backdrop:bg-black/50"
+      className="m-auto max-h-[85vh] w-[min(560px,95vw)] glass-modal rounded-3xl p-5 text-[#0F172A] backdrop:bg-slate-900/35 backdrop:backdrop-blur-xs animate-glass-modal"
     >
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Lịch sử chỉnh sửa</h2>
+      <div className="flex items-center justify-between pb-3 border-b glass-divider">
+        <h2 className="text-lg font-bold tracking-[-0.02em]">Lịch sử chỉnh sửa</h2>
         <button
           autoFocus
           onClick={onClose}
           aria-label="Đóng lịch sử"
-          className="rounded p-2"
+          className="w-8 h-8 rounded-full glass-icon-orb flex items-center justify-center text-sm"
         >
           ✕
         </button>
       </div>
-      <p className="my-3 text-sm text-gray-600">
+      <p className="my-3 text-xs text-[#526075]">
         Ảnh cũ không được lưu trong lịch sử.
       </p>
       {rows.map((row, index) => (
-        <article key={row.revision} className="border-t py-4">
-          <p className="text-sm text-gray-600">
+        <article key={row.revision} className="border-t glass-divider py-4">
+          <p className="text-xs font-medium text-[#526075]">
             {new Date(row.editedAt).toLocaleString()} · Phiên bản {row.revision}
           </p>
-          <p className="my-2 whitespace-pre-wrap">{row.snapshot.content}</p>
-          <p className="text-sm">
+          <p className="my-2 whitespace-pre-wrap text-sm text-[#0F172A]">{row.snapshot.content}</p>
+          <p className="text-xs text-[#526075]">
             Thay đổi: {row.changedFields.map(field => changeLabels[field] || field).join(", ")}
           </p>
-          {row.changedFields.includes("media") && <p className="text-sm">Ảnh: {collectionChange(row.snapshot.mediaIds, rows[index + 1]?.snapshot.mediaIds)}</p>}
-          {row.changedFields.includes("tags") && <p className="text-sm">Người được gắn thẻ: {collectionChange(row.snapshot.taggedUserIds, rows[index + 1]?.snapshot.taggedUserIds)}</p>}
-          <p className="text-sm">
+          {row.changedFields.includes("media") && <p className="text-xs text-[#526075]">Ảnh: {collectionChange(row.snapshot.mediaIds, rows[index + 1]?.snapshot.mediaIds)}</p>}
+          {row.changedFields.includes("tags") && <p className="text-xs text-[#526075]">Người được gắn thẻ: {collectionChange(row.snapshot.taggedUserIds, rows[index + 1]?.snapshot.taggedUserIds)}</p>}
+          <p className="text-xs text-[#526075]">
             Quyền riêng tư: {row.changedFields.includes("visibility") && rows[index + 1] && <>{privacyLabels[rows[index + 1].snapshot.visibility]} → </>}
             {privacyLabels[row.snapshot.visibility] || row.snapshot.visibility}
           </p>
         </article>
       ))}
       {!loading && !error && rows.length === 0 && (
-        <p>Bài viết chưa có lịch sử chỉnh sửa được ghi nhận.</p>
+        <p className="py-4 text-sm text-[#526075]">Bài viết chưa có lịch sử chỉnh sửa được ghi nhận.</p>
       )}
       {loading && <HistorySkeleton />}
       {error && (
-        <p role="alert">
+        <p role="alert" className="text-sm text-[#B42318]">
           Không tải được lịch sử.{" "}
-          <button onClick={() => void load(rows.at(-1)?.revision)}>
+          <button onClick={() => void load(rows.at(-1)?.revision)} className="font-semibold text-[#0F62FE] underline">
             Thử lại
           </button>
         </p>
       )}
       {more && !loading && !error && rows.length > 0 && (
         <button
-          className="p-2 text-blue-600"
+          className="mt-2 px-3 py-1.5 rounded-xl glass-btn-soft text-sm font-semibold"
           onClick={() => void load(rows.at(-1)?.revision)}
         >
           Xem thêm

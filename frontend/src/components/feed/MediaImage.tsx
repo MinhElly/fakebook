@@ -110,7 +110,7 @@ export default function MediaImage({
         <span
           role="img"
           aria-label={`Không tải được ảnh ${alt}`}
-          className="absolute inset-0 flex items-center justify-center bg-[#E4E6EB] text-[#65676B]"
+          className="absolute inset-0 flex items-center justify-center bg-slate-200/70 text-[#526075]"
         >
           <svg
             aria-hidden="true"
