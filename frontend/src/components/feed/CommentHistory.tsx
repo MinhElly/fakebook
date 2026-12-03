@@ -5,6 +5,7 @@ import {
 } from "@/services/commentService"
 import { HistorySkeleton } from "@/components/ui/Skeleton"
 import LoadError from "@/components/ui/LoadError"
+import IconButton, { CloseIcon } from "@/components/ui/IconButton"
 
 export default function CommentHistory({
   id,
@@ -68,14 +69,15 @@ export default function CommentHistory({
         <h2 id="comment-history-title" className="text-lg font-bold tracking-[-0.02em]">
           Lịch sử chỉnh sửa bình luận
         </h2>
-        <button
+        <IconButton
           autoFocus
+          size="sm"
+          variant="orb"
           onClick={onClose}
           aria-label="Đóng lịch sử"
-          className="w-8 h-8 rounded-full glass-icon-orb flex items-center justify-center text-sm"
         >
-          ✕
-        </button>
+          <CloseIcon className="w-4 h-4" />
+        </IconButton>
       </header>
       <div className="min-h-0 overflow-y-auto overscroll-contain custom-scrollbar px-5 pb-5">
         <div aria-busy={loading}>
@@ -113,8 +115,9 @@ export default function CommentHistory({
         )}
         {more && !loading && !error && (
           <button
+            type="button"
             onClick={() => void load(rows.at(-1)?.revision)}
-            className="mt-2 px-3 py-1.5 rounded-xl glass-btn-soft text-sm font-semibold"
+            className="mt-2 min-h-9 px-3.5 py-1.5 rounded-xl glass-btn-soft text-sm font-semibold"
           >
             Xem thêm
           </button>

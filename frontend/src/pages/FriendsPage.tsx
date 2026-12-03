@@ -480,7 +480,14 @@ export default function FriendsPage() {
                             {u.name}
                           </h3>
                           {u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">{u.bio}</p>}
-                          {u.location && !u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">🏠 {u.location}</p>}
+                          {u.location && !u.bio && (
+                            <p className="text-xs text-[#526075] truncate mt-0.5 inline-flex items-center gap-1 max-w-full">
+                              <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
+                              </svg>
+                              <span className="truncate">{u.location}</span>
+                            </p>
+                          )}
                         </div>
                       </div>
                       <div className="flex-shrink-0">
@@ -546,7 +553,14 @@ export default function FriendsPage() {
                             {u.name}
                           </h3>
                           {u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">{u.bio}</p>}
-                          {u.location && !u.bio && <p className="text-xs text-[#526075] truncate mt-0.5">🏠 {u.location}</p>}
+                          {u.location && !u.bio && (
+                            <p className="text-xs text-[#526075] truncate mt-0.5 inline-flex items-center gap-1 max-w-full">
+                              <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
+                              </svg>
+                              <span className="truncate">{u.location}</span>
+                            </p>
+                          )}
                         </div>
                       </div>
                       <div className="flex-shrink-0">

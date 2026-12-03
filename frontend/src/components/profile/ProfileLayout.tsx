@@ -109,18 +109,25 @@ export default function ProfileLayout({
           <div className="px-4 sm:px-6 pb-3">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-12 sm:-mt-16 mb-3">
               {/* Avatar */}
-              <div className="relative w-fit" onClick={isOwn ? onEditAvatar : undefined} style={{ cursor: isOwn ? "pointer" : "default" }}>
+              <div className="relative w-fit">
                 <MediaImage
                   src={user.avatar}
                   alt={user.name}
                   referrerPolicy="no-referrer"
+                  onClick={isOwn ? onEditAvatar : undefined}
                   onError={(e) => { e.currentTarget.src = "/default-avatar.svg"; }}
-                  className="w-[92px] h-[92px] sm:w-[132px] sm:h-[132px] md:w-[152px] md:h-[152px] rounded-full object-cover ring-4 ring-white shadow-md hover:opacity-95 transition-opacity bg-white"
+                  className={`w-[92px] h-[92px] sm:w-[132px] sm:h-[132px] md:w-[152px] md:h-[152px] rounded-full object-cover ring-4 ring-white shadow-md hover:opacity-95 transition-opacity bg-white ${isOwn ? "cursor-pointer" : ""}`}
                 />
                 {isOwn && (
-                  <div className="absolute bottom-1.5 right-1.5 md:bottom-2.5 md:right-2.5 glass-modal w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center">
-                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#0F172A]" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/></svg>
-                  </div>
+                  <button
+                    type="button"
+                    aria-label="Đổi ảnh đại diện"
+                    title="Đổi ảnh đại diện"
+                    onClick={onEditAvatar}
+                    className="absolute bottom-1.5 right-1.5 md:bottom-2.5 md:right-2.5 glass-modal w-9 h-9 rounded-full flex items-center justify-center hit-target-expand active:scale-[0.93] hover:bg-white transition-[background-color,transform] duration-150"
+                  >
+                    <svg className="w-4 h-4 text-[#0F172A]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/></svg>
+                  </button>
                 )}
               </div>
               {/* Action buttons */}
@@ -464,18 +471,22 @@ export default function ProfileLayout({
 
               {/* Sub-tabs for other profile */}
               {!isOwn && (
-                <div className="flex glass-pill-rail p-1 rounded-full self-start sm:self-auto">
+                <div className="flex gap-1.5 glass-pill-rail p-1 rounded-full self-start sm:self-auto">
                   <button
+                    type="button"
+                    aria-pressed={friendTab === "all"}
                     onClick={() => setFriendTab("all")}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
+                    className={`min-h-8 px-3.5 py-1.5 text-xs font-semibold rounded-full active:scale-[0.97] transition-[background-color,color,transform] duration-150 ${
                       friendTab === "all" ? "glass-pill-active" : "text-[#526075] hover:text-[#0F172A]"
                     }`}
                   >
                     Tất cả bạn bè ({friends.length})
                   </button>
                   <button
+                    type="button"
+                    aria-pressed={friendTab === "mutual"}
                     onClick={() => setFriendTab("mutual")}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
+                    className={`min-h-8 px-3.5 py-1.5 text-xs font-semibold rounded-full active:scale-[0.97] transition-[background-color,color,transform] duration-150 ${
                       friendTab === "mutual" ? "glass-pill-active" : "text-[#526075] hover:text-[#0F172A]"
                     }`}
                   >

@@ -13,7 +13,7 @@ export default function FollowButton({ user, size = "md" }: Props) {
   const { loading: initialLoading, loadError, retry, pendingUsers, isFollowing, follow, unfollow } = useFriendStore();
   const following = isFollowing(user.id);
   const [loading, setLoading] = useState(false);
-  const pad = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm";
+  const pad = size === "sm" ? "min-h-8 px-3 py-1.5 text-xs" : "min-h-9 px-4 py-2 text-sm";
 
   const handleToggleFollow = async () => {
     if (loading) return;
@@ -36,13 +36,15 @@ export default function FollowButton({ user, size = "md" }: Props) {
 
   return (
     <button
+      type="button"
       onClick={handleToggleFollow}
       disabled={loading || pendingUsers.has(String(user.id))}
-      className={`flex items-center gap-1.5 font-semibold rounded-xl transition-all ${pad} ${
+      aria-busy={loading || undefined}
+      className={`flex items-center gap-1.5 font-semibold rounded-xl ${pad} ${
         following
           ? "glass-btn-secondary"
           : "glass-btn-primary"
-      } ${loading ? "opacity-75 cursor-not-allowed" : ""}`}
+      } ${loading ? "opacity-75" : ""}`}
     >
       {loading ? (
         <span className="inline-block animate-spin w-4 h-4 border-2 border-current border-t-transparent rounded-full" />

@@ -1,4 +1,5 @@
 import MediaImage from "@/components/feed/MediaImage";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 import { useState, useRef } from "react";
 import { useUserStore, type UserProfile } from "@/stores/userStore";
 import Toast from "@/components/ui/Toast";
@@ -100,32 +101,41 @@ export default function EditProfileModal({ onClose }: Props) {
     <>
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
 
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-profile-modal-title"
+        onKeyDown={(e) => { if (e.key === "Escape" && !isSaving) onClose(); }}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-3"
+      >
         <div className="absolute inset-0 glass-scrim" onClick={isSaving ? undefined : onClose} />
 
         <div className="relative glass-modal rounded-3xl w-full max-w-[560px] max-h-[90vh] flex flex-col overflow-hidden animate-glass-modal">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b glass-divider flex-shrink-0">
             <div className="w-9" />
-            <h2 className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">Chỉnh sửa trang cá nhân</h2>
-            <button
+            <h2 id="edit-profile-modal-title" className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">Chỉnh sửa trang cá nhân</h2>
+            <IconButton
+              size="sm"
+              variant="orb"
+              aria-label="Đóng chỉnh sửa trang cá nhân"
               onClick={onClose}
               disabled={isSaving}
-              className="w-9 h-9 rounded-full glass-icon-orb flex items-center justify-center disabled:opacity-50"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
-            </button>
+              <CloseIcon className="w-4 h-4" />
+            </IconButton>
           </div>
 
           {/* Tabs */}
           <div className="px-5 pt-3 pb-2 flex-shrink-0">
-            <div className="glass-pill-rail p-1 rounded-2xl flex gap-1">
+            <div className="glass-pill-rail p-1 rounded-2xl flex gap-1.5">
               {([["info", "Thông tin"], ["avatar", "Ảnh đại diện"], ["cover", "Ảnh bìa"]] as [Tab, string][]).map(([t, label]) => (
                 <button
                   key={t}
+                  type="button"
                   onClick={() => setTab(t)}
                   disabled={isSaving}
-                  className={`flex-1 py-2 text-sm font-semibold rounded-xl transition-all ${tab === t ? "glass-pill-active" : "text-[#526075] hover:text-[#0F172A]"}`}
+                  className={`flex-1 py-2 text-sm font-semibold rounded-xl transition-[background-color,color,box-shadow] duration-150 active:scale-[0.98] ${tab === t ? "glass-pill-active" : "text-[#526075] hover:text-[#0F172A]"}`}
                 >
                   {label}
                 </button>

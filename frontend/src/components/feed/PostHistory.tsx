@@ -1,4 +1,5 @@
 import { HistorySkeleton } from "@/components/ui/Skeleton";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 import { useEffect, useRef, useState } from "react"
 
 import api from "@/services/apis"
@@ -89,14 +90,15 @@ export default function PostHistory({
     >
       <div className="flex items-center justify-between pb-3 border-b glass-divider">
         <h2 className="text-lg font-bold tracking-[-0.02em]">Lịch sử chỉnh sửa</h2>
-        <button
+        <IconButton
           autoFocus
+          size="sm"
+          variant="orb"
           onClick={onClose}
           aria-label="Đóng lịch sử"
-          className="w-8 h-8 rounded-full glass-icon-orb flex items-center justify-center text-sm"
         >
-          ✕
-        </button>
+          <CloseIcon className="w-4 h-4" />
+        </IconButton>
       </div>
       <p className="my-3 text-xs text-[#526075]">
         Ảnh cũ không được lưu trong lịch sử.
@@ -125,14 +127,15 @@ export default function PostHistory({
       {error && (
         <p role="alert" className="text-sm text-[#B42318]">
           Không tải được lịch sử.{" "}
-          <button onClick={() => void load(rows.at(-1)?.revision)} className="font-semibold text-[#0F62FE] underline">
+          <button type="button" onClick={() => void load(rows.at(-1)?.revision)} className="px-2 py-1 rounded-lg font-semibold text-[#0F62FE] hover:bg-[#0F62FE]/10 underline">
             Thử lại
           </button>
         </p>
       )}
       {more && !loading && !error && rows.length > 0 && (
         <button
-          className="mt-2 px-3 py-1.5 rounded-xl glass-btn-soft text-sm font-semibold"
+          type="button"
+          className="mt-2 min-h-9 px-3.5 py-1.5 rounded-xl glass-btn-soft text-sm font-semibold"
           onClick={() => void load(rows.at(-1)?.revision)}
         >
           Xem thêm

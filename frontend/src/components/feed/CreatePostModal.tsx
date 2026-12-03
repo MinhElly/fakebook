@@ -1,6 +1,7 @@
 import { beginPublication, publicationStatus, cancelPublication, type PublicationDraft } from "@/services/postPublication";
 import { UserRowsSkeleton } from "@/components/ui/Skeleton";
 import LoadError from "@/components/ui/LoadError";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 import MediaImage from "./MediaImage";
 import PostAttachments, { usePostAttachments } from "./PostAttachments";
 import { useState, useEffect, useRef } from "react";
@@ -304,9 +305,15 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
     };
 
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-post-modal-title"
+        onKeyDown={(e) => { if (e.key === "Escape" && !isLoading) onClose(); }}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-3"
+      >
         {/* Backdrop */}
-        <div className="absolute inset-0 glass-scrim" onClick={onClose} />
+        <div className="absolute inset-0 glass-scrim" onClick={isLoading ? undefined : onClose} />
 
         {/* Modal */}
         <div className="relative glass-modal rounded-3xl w-full max-w-[540px] flex flex-col max-h-[90vh] animate-glass-modal"
@@ -315,18 +322,18 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b glass-divider">
             <div className="w-9" />
-            <h2 className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">
+            <h2 id="create-post-modal-title" className="font-bold tracking-[-0.02em] text-[#0F172A] text-lg">
               {isEdit ? "Chỉnh sửa bài viết" : "Tạo bài viết"}
             </h2>
-            <button
+            <IconButton
+              size="sm"
+              variant="orb"
               aria-label="Đóng trình soạn bài"
+              disabled={isLoading}
               onClick={onClose}
-              className="w-9 h-9 rounded-full glass-icon-orb flex items-center justify-center"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </button>
+              <CloseIcon className="w-4 h-4" />
+            </IconButton>
           </div>
 
           {/* Vùng chứa nội dung có thể cuộn */}
@@ -348,23 +355,31 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
               </p>
               <div className="relative mt-1">
                 <button
+                  type="button"
+                  aria-expanded={showPrivacy}
+                  aria-haspopup="listbox"
                   onClick={() => setShowPrivacy(!showPrivacy)}
-                  className="flex items-center gap-1.5 glass-btn-secondary text-xs font-semibold px-2.5 py-1 rounded-lg"
+                  className="flex items-center gap-1.5 min-h-8 glass-btn-secondary text-xs font-semibold px-3 py-1 rounded-lg"
                 >
                   <span>{currentPrivacy?.icon}</span>
                   {currentPrivacy?.label}
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <svg className={`w-3.5 h-3.5 transition-transform duration-150 ${showPrivacy ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
 
                 {showPrivacy && (
-                  <div className="absolute top-full left-0 mt-1.5 w-40 glass-dropdown rounded-2xl p-1.5 z-50 animate-glass-dropdown">
+                  <div role="listbox" className="absolute top-full left-0 mt-1.5 w-44 glass-dropdown rounded-2xl p-1.5 z-50 animate-glass-dropdown">
                     {PRIVACY_OPTIONS.map(opt => (
                       <button
                         key={opt.value}
+                        type="button"
+                        role="option"
+                        aria-selected={visibility === opt.value}
                         onClick={() => { setVisibility(opt.value); setShowPrivacy(false); }}
-                        className="flex items-center gap-2 w-full px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-900/[0.05] rounded-xl text-left transition-colors"
+                        className={`flex items-center gap-2 w-full px-3 py-2 text-sm font-medium rounded-xl text-left transition-colors ${
+                          visibility === opt.value ? "bg-[#0F62FE]/10 text-[#0F62FE]" : "text-[#0F172A] hover:bg-slate-900/[0.05]"
+                        }`}
                       >
                         <span>{opt.icon}</span> {opt.label}
                       </button>
@@ -376,7 +391,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           </div>
 
           <div
-            className="mx-5 rounded-2xl overflow-hidden mb-3 transition-all"
+            className="mx-5 rounded-2xl overflow-hidden mb-3 transition-colors duration-200"
             style={bgGradient ? { background: bgGradient } : {}}
           >
             <textarea
@@ -387,7 +402,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
               rows={bgGradient ? 4 : 2}
               style={bgGradient ? {} : { minHeight: attachments.items.length ? "52px" : "86px" }}
               className={`w-full resize-none outline-none text-[#0F172A] placeholder-[#64748B] leading-relaxed ${bgGradient
-                ? "bg-transparent text-white placeholder-white/75 text-2xl sm:text-3xl font-bold text-center py-20 px-6 max-h-[300px] overflow-y-auto custom-scrollbar transition-all" : "bg-transparent text-[15.5px] p-1 overflow-hidden"
+                ? "bg-transparent text-white placeholder-white/75 text-2xl sm:text-3xl font-bold text-center py-20 px-6 max-h-[300px] overflow-y-auto custom-scrollbar" : "bg-transparent text-[15.5px] p-1 overflow-hidden"
                 }`}
             />
           </div>
@@ -398,15 +413,18 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
               {BG_COLORS.map((bg, i) => (
                   <button
                     key={i}
+                    type="button"
+                    aria-label={bg ? `Chọn nền màu ${i}` : "Không dùng nền màu"}
+                    aria-pressed={bgGradient === bg}
                     onClick={() => setBgGradient(bg === bgGradient ? null : bg)}
                     className={
-                      `w-8 h-8 rounded-xl transition-all hover:scale-105 ` +
-                      (bgGradient === bg 
-                        ? "ring-2 ring-offset-2 ring-[#0F62FE] scale-105" 
+                      `w-9 h-9 rounded-xl transition-transform duration-150 hover:scale-105 active:scale-95 ` +
+                      (bgGradient === bg
+                        ? "ring-2 ring-offset-2 ring-[#0F62FE] scale-105"
                         : "border border-slate-900/10 shadow-2xs")
                     }
                     style={{ background: bg ?? "rgba(226, 234, 244, 0.85)" }}
-                    title={bg ? "Nền màu" : "Không nền"}
+                    title={bg ? `Nền màu ${i}` : "Không nền"}
                   >
                     {!bg && <span className="text-xs text-[#526075] flex items-center justify-center h-full font-bold">Aa</span>}
                   </button>
@@ -482,34 +500,24 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                 />
 
                 {/* GPS Button */}
-                <button
+                <IconButton
+                  size="xs"
+                  variant="ghost"
+                  loading={isSearchingLoc}
+                  aria-label="Sử dụng vị trí hiện tại"
                   onClick={handleCurrentLocation}
-                  title="Sử dụng vị trí hiện tại"
-                  className={
-                    "flex-shrink-0 p-1.5 hover:bg-slate-900/[0.06] rounded-full " +
-                    "text-[#526075] transition-colors"
-                  }
                 >
-                  {isSearchingLoc ? (
-                    <span
-                      className={
-                        "w-5 h-5 block border-2 border-red-500 " +
-                        "border-t-transparent rounded-full animate-spin"
-                      }
-                    ></span>
-                  ) : (
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d={
-                        "M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4" +
-                        "-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94" +
-                        "V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06" +
-                        "c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 " +
-                        "7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7" +
-                        "-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"
-                      } />
-                    </svg>
-                  )}
-                </button>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={
+                      "M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4" +
+                      "-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94" +
+                      "V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06" +
+                      "c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 " +
+                      "7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7" +
+                      "-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"
+                    } />
+                  </svg>
+                </IconButton>
               </div>
 
               {isSearchingLoc && <UserRowsSkeleton count={2} label="Đang tìm địa điểm" />}
@@ -520,7 +528,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                 <div
                   className={
                     "absolute top-full left-0 right-0 mt-2 glass-dropdown rounded-2xl z-50 max-h-60 " +
-                    "overflow-y-auto custom-scrollbar"
+                    "overflow-y-auto custom-scrollbar animate-glass-dropdown"
                   }
                 >
                   {searchResults.map((place, idx) => {
@@ -588,14 +596,14 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
             </span>
 
             {/* Relative wrapper to anchor the emoji picker precisely above the button */}
-            <div className="flex items-center gap-1 relative">
+            <div className="flex items-center gap-2 relative">
 
               {/* Full Emoji Picker anchored to the toolbar */}
               {showEmoji && (
                 <div
                   className={
-                    "absolute right-0 bottom-12 z-[100] shadow-2xl rounded-2xl " +
-                    "overflow-hidden border border-slate-900/10"
+                    "absolute right-0 bottom-12 z-[100] glass-modal rounded-2xl " +
+                    "overflow-hidden animate-glass-dropdown max-w-[calc(100vw-32px)]"
                   }
                 >
                   <LazyEmojiPicker
@@ -611,7 +619,12 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                 </div>
               )}
 
-              <button
+              <IconButton
+                size="sm"
+                variant="ghost"
+                active={activeTab === "image"}
+                aria-label="Ảnh hoặc video"
+                aria-pressed={activeTab === "image"}
                 onClick={() => {
                   setShowImageInput(p => !p);
                   setActiveTab(p => p === 'image' ? null : 'image');
@@ -620,45 +633,32 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                   setShowTagFriends(false);
                   setShowEmoji(false);
                 }}
-                className={
-                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
-                  "flex items-center justify-center transition-colors " +
-                  (activeTab === 'image' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#0D9488]")
-                }
-                title="Photo/Video"
+                className={activeTab === "image" ? "" : "!text-[#0D9488]"}
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={
                     "M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14" +
                     "c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5" +
                     "l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"
                   } />
                 </svg>
-              </button>
+              </IconButton>
 
-              <button
+              <IconButton
+                size="sm"
+                variant="ghost"
+                active={activeTab === "emoji"}
+                aria-label="Cảm xúc và biểu tượng"
+                aria-pressed={activeTab === "emoji"}
                 onClick={() => {
                   setShowEmoji(p => !p);
                   setActiveTab(p => p === 'emoji' ? null : 'emoji');
                   setShowLocationInput(false);
                   setShowTagFriends(false);
                 }}
-                className={
-                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
-                  "flex items-center justify-center transition-colors " +
-                  (activeTab === 'emoji' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#0F62FE]")
-                }
-                title="Feeling/Activity"
+                className={activeTab === "emoji" ? "" : "!text-[#0F62FE]"}
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={
                     "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 " +
                     "10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8" +
@@ -670,54 +670,45 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                     "3.5 5.11 3.5z"
                   } />
                 </svg>
-              </button>
+              </IconButton>
 
-              <button
+              <IconButton
+                size="sm"
+                variant="ghost"
+                active={activeTab === "tag"}
+                aria-label="Gắn thẻ bạn bè"
+                aria-pressed={activeTab === "tag"}
                 onClick={() => {
                   setShowTagFriends(p => !p);
                   setActiveTab(p => p === 'tag' ? null : 'tag');
                   setShowLocationInput(false);
                   setShowEmoji(false);
                 }}
-                className={
-                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
-                  "flex items-center justify-center transition-colors " +
-                  (activeTab === 'tag' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#526075]")
-                }
-                title="Tag friends"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={
                     "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 " +
                     "1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2" +
                     "c0-2.66-5.33-4-8-4z"
                   } />
                 </svg>
-              </button>
+              </IconButton>
 
-              <button
+              <IconButton
+                size="sm"
+                variant="ghost"
+                active={activeTab === "location"}
+                aria-label="Check in vị trí"
+                aria-pressed={activeTab === "location"}
                 onClick={() => {
                   setShowLocationInput(p => !p);
                   setActiveTab(p => p === 'location' ? null : 'location');
                   setShowTagFriends(false);
                   setShowEmoji(false);
                 }}
-                className={
-                  "w-9 h-9 rounded-full hover:bg-slate-900/[0.06] " +
-                  "flex items-center justify-center transition-colors " +
-                  (activeTab === 'location' ? "bg-[#0F62FE]/12 text-[#0F62FE]" : "bg-transparent text-[#E11D48]")
-                }
-                title="Check in"
+                className={activeTab === "location" ? "" : "!text-[#E11D48]"}
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={
                     "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 " +
                     "7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-" +
@@ -725,7 +716,7 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
                     "2.5-2.5 2.5z"
                   } />
                 </svg>
-              </button>
+              </IconButton>
             </div>
           </div>
 
@@ -733,11 +724,13 @@ export default function CreatePostModal({ onClose, editPost }: Props) {
           {/* Submit */}
           <div className="px-5 pb-5">
             <button
+              type="button"
               onClick={handleSubmit}
               disabled={!canSubmit || isLoading}
-              className={`w-full h-11 rounded-xl font-bold text-sm transition-all ${canSubmit && !isLoading
+              aria-busy={isLoading || undefined}
+              className={`w-full h-11 rounded-xl font-bold text-sm transition-[background-color,box-shadow,transform] duration-150 ${canSubmit && !isLoading
                   ? "glass-btn-primary"
-                  : "bg-slate-900/[0.07] text-[#94A3B8] cursor-not-allowed"
+                  : "bg-slate-900/[0.08] text-[#64748B] cursor-not-allowed"
                 }`}
             >
               {isLoading ? (isEdit ? "Đang lưu..." : "Đang đăng...") : (isEdit ? "Lưu" : "Đăng")}

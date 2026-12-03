@@ -1,6 +1,7 @@
 import { UserRowsSkeleton } from "@/components/ui/Skeleton";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 import MediaImage from "@/components/feed/MediaImage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getUserAvatarUrl, type FriendRequestItem } from "@/services/friendsService";
 
 interface SentRequestsModalProps {
@@ -20,6 +21,13 @@ export default function SentRequestsModal({
 }: SentRequestsModalProps) {
   const [cancellingId, setCancellingId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleCancel = async (req: FriendRequestItem) => {
@@ -32,19 +40,20 @@ export default function SentRequestsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center glass-scrim p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sent-requests-title"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      className="fixed inset-0 z-50 flex items-center justify-center glass-scrim p-4"
+    >
       <div className="glass-modal rounded-3xl w-full max-w-lg overflow-hidden flex flex-col max-h-[85vh] animate-glass-modal">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b glass-divider">
-          <h2 className="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">Lời mời kết bạn đã gửi</h2>
-          <button
-            onClick={onClose}
-            className="w-9 h-9 rounded-full glass-icon-orb flex items-center justify-center"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          <h2 id="sent-requests-title" className="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">Lời mời kết bạn đã gửi</h2>
+          <IconButton size="sm" variant="orb" aria-label="Đóng danh sách lời mời đã gửi" onClick={onClose}>
+            <CloseIcon className="w-4 h-4" />
+          </IconButton>
         </div>
 
         {/* Modal Body */}
@@ -90,9 +99,11 @@ export default function SentRequestsModal({
                   </div>
 
                   <button
+                    type="button"
                     disabled={isCancelling}
+                    aria-busy={isCancelling || undefined}
                     onClick={() => handleCancel(req)}
-                    className="px-4 py-2 glass-btn-secondary font-semibold text-xs rounded-xl flex-shrink-0 disabled:opacity-50"
+                    className="min-h-9 px-4 py-2 glass-btn-secondary font-semibold text-xs rounded-xl flex-shrink-0 disabled:opacity-50"
                   >
                     {isCancelling ? "Đang hủy..." : "Hủy lời mời"}
                   </button>
@@ -105,8 +116,9 @@ export default function SentRequestsModal({
         {/* Modal Footer */}
         <div className="px-5 py-3.5 border-t glass-divider flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 glass-btn-primary font-semibold text-sm rounded-xl"
+            className="min-h-9 px-5 py-2 glass-btn-primary font-semibold text-sm rounded-xl"
           >
             Đóng
           </button>

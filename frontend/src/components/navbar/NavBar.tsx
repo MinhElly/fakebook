@@ -130,9 +130,11 @@ export default function NavBar() {
         {/* Mobile search toggle */}
         <button
           type="button"
-          aria-label="Mở tìm kiếm"
+          aria-label={searchOpen ? "Đóng tìm kiếm" : "Mở tìm kiếm"}
+          aria-expanded={searchOpen}
+          title="Tìm kiếm"
           onClick={() => setSearchOpen((p) => !p)}
-          className={`md:hidden w-9 h-9 rounded-full flex items-center justify-center glass-nav-orb-motion ${
+          className={`md:hidden w-9 h-9 rounded-full flex items-center justify-center glass-nav-orb-motion hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
             searchOpen ? "glass-icon-orb-active" : "glass-icon-orb"
           }`}
         >
@@ -144,8 +146,11 @@ export default function NavBar() {
 
       {/* Mobile expandable search panel */}
       {searchOpen && (
-        <div className="md:hidden absolute top-16 left-0 right-0 glass-dropdown px-4 py-3 z-50 animate-glass-dropdown">
-          <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 glass-input rounded-full px-3.5 h-10">
+        <div
+          onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }}
+          className="md:hidden absolute top-16 left-0 right-0 glass-dropdown px-4 py-3 z-50 animate-glass-dropdown"
+        >
+          <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 glass-input rounded-full pl-3.5 pr-1.5 h-10">
             <svg className="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" />
             </svg>
@@ -155,7 +160,18 @@ export default function NavBar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               className="bg-transparent outline-none text-sm w-full text-[#0F172A] placeholder-[#64748B]"
               placeholder="Tìm kiếm trên Fakebook"
+              aria-label="Tìm kiếm trên Fakebook"
             />
+            <button
+              type="button"
+              aria-label="Đóng thanh tìm kiếm"
+              onClick={() => setSearchOpen(false)}
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[#526075] hover:bg-slate-900/[0.06] hover:text-[#0F172A] active:scale-[0.93] transition-[background-color,color,transform] duration-150 shrink-0"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </form>
         </div>
       )}
@@ -164,7 +180,7 @@ export default function NavBar() {
       <div className="flex items-center flex-1 justify-center min-w-0">
         <div
           ref={navRailRef}
-          className="relative glass-pill-rail inline-flex items-center gap-0.5 sm:gap-1 p-1 rounded-full"
+          className="relative glass-pill-rail inline-flex items-center gap-1 p-1 rounded-full"
         >
           {/* Sliding Liquid Glass active pill */}
           <span
@@ -180,9 +196,10 @@ export default function NavBar() {
                 ref={setNavItemRef(index)}
                 type="button"
                 aria-label={label}
+                title={label}
                 aria-current={active ? "page" : undefined}
                 onClick={() => navigate(path)}
-                className={`relative z-10 flex items-center justify-center gap-2 h-8 sm:h-9 px-2.5 sm:px-5 rounded-full text-[13.5px] font-semibold transition-colors duration-200 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-[#0F62FE] group ${
+                className={`relative z-10 flex items-center justify-center gap-2 h-9 px-3 sm:px-5 rounded-full text-[13.5px] font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-[#0F62FE] group ${
                   active
                     ? "text-[#0F62FE]"
                     : "text-[#526075] hover:text-[#0F172A] hover:bg-white/40"
@@ -199,15 +216,16 @@ export default function NavBar() {
       </div>
 
       {/* ── Right glass action orbs ───────────────────────────── */}
-      <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 md:w-[300px] lg:w-[370px] justify-end">
+      <div className="flex items-center gap-2 flex-shrink-0 md:w-[300px] lg:w-[370px] justify-end">
         {/* Messages */}
         <div ref={msgRef} className="relative">
           <button
             type="button"
             aria-label="Tin nhắn"
+            title="Tin nhắn"
             aria-expanded={openDropdown === "messages"}
             onClick={() => toggle("messages")}
-            className={`relative w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center glass-nav-orb-motion focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
+            className={`relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center glass-nav-orb-motion hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
               openDropdown === "messages" ? "glass-icon-orb-active" : "glass-icon-orb"
             }`}
           >
@@ -223,9 +241,10 @@ export default function NavBar() {
           <button
             type="button"
             aria-label="Thông báo"
+            title="Thông báo"
             aria-expanded={openDropdown === "notifications"}
             onClick={() => toggle("notifications")}
-            className={`relative w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center glass-nav-orb-motion focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
+            className={`relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center glass-nav-orb-motion hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
               openDropdown === "notifications" ? "glass-icon-orb-active" : "glass-icon-orb"
             }`}
           >
@@ -241,9 +260,10 @@ export default function NavBar() {
           <button
             type="button"
             aria-label="Tài khoản"
+            title="Tài khoản"
             aria-expanded={openDropdown === "profile"}
             onClick={() => toggle("profile")}
-            className={`rounded-full overflow-hidden p-[2px] glass-nav-orb-motion focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
+            className={`rounded-full overflow-hidden p-[2px] glass-nav-orb-motion hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE] ${
               openDropdown === "profile"
                 ? "ring-2 ring-[#0F62FE] bg-white"
                 : "ring-1 ring-slate-900/10 bg-white/80 hover:ring-[#0F62FE]/50"
@@ -254,12 +274,12 @@ export default function NavBar() {
             ) : (
               <MediaImage
                 src={profile.avatar}
-                alt="profile"
+                alt={profile.name || "Ảnh đại diện tài khoản"}
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                   e.currentTarget.src = "/default-avatar.svg";
                 }}
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full object-cover"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full object-cover"
               />
             )}
           </button>

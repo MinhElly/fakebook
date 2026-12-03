@@ -168,12 +168,12 @@ export default function ReactorsModal({ postId, onClose }: Props) {
             tabs[next].focus(); tabs[next].click();
           }}
           tabIndex={selected === type ? 0 : -1}
-          className={`flex h-full shrink-0 items-center justify-center gap-1.5 border-b-[3px] px-4 pt-[3px] text-sm font-semibold focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0F62FE] transition-colors ${selected === type ? "border-[#0F62FE] text-[#0F62FE]" : "border-transparent text-[#526075] hover:bg-slate-900/[0.04]"}`}>
+          className={`flex h-full shrink-0 items-center justify-center gap-1.5 border-b-[3px] px-4 pt-[3px] text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0F62FE] transition-colors ${selected === type ? "border-[#0F62FE] text-[#0F62FE]" : "border-transparent text-[#526075] hover:bg-slate-900/[0.04]"}`}>
           {type === "ALL" ? "Tất cả" : <><ReactionIcon type={type} /><span>{counts[type]}</span></>}
         </button>)}
       </div>
-      <button type="button" autoFocus aria-label="Đóng danh sách cảm xúc" onClick={onClose} className="flex size-9 shrink-0 items-center justify-center rounded-full glass-icon-orb focus-visible:outline-2 focus-visible:outline-[#0F62FE]">
-        <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 6 12 12M6 18 18 6" /></svg>
+      <button type="button" autoFocus aria-label="Đóng danh sách cảm xúc" title="Đóng danh sách cảm xúc" onClick={onClose} className="flex size-9 shrink-0 items-center justify-center rounded-full glass-icon-orb hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE]">
+        <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="m6 6 12 12M6 18 18 6" /></svg>
       </button>
     </div>
     <div id="reaction-panel" role="tabpanel" aria-labelledby={`reaction-tab-${selected}`} aria-busy={loading} className="max-h-[min(60dvh,480px)] min-h-[320px] overflow-y-auto custom-scrollbar px-4 py-2.5">
