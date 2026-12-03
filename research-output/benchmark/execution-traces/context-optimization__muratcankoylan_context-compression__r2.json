@@ -1,0 +1,85 @@
+{
+  "transcript_found": true,
+  "conversation_id": "6f870e83-3531-4b1f-acbb-4843b87286c9",
+  "transcript_path": "C:\\Users\\admin\\.gemini\\antigravity-cli\\brain\\6f870e83-3531-4b1f-acbb-4843b87286c9\\.system_generated\\logs\\transcript.jsonl",
+  "model": "gemini-4-neon-high",
+  "input_tokens": 38690,
+  "cache_read_tokens": 121671,
+  "output_tokens": 10084,
+  "total_tokens": 48774,
+  "planner_turns": 7,
+  "tool_calls_count": 17,
+  "tool_calls_summary": [
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "finish",
+      "path": ""
+    }
+  ],
+  "skill_activated": false,
+  "baseline_clean": true,
+  "activation_evidence": []
+}

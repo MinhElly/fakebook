@@ -1,0 +1,60 @@
+{
+  "run_id": "context-optimization__muratcankoylan_context-optimization__r1",
+  "category": "context-optimization",
+  "condition": "muratcankoylan_context-optimization",
+  "is_baseline": false,
+  "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-optimization",
+  "skill_name": "context-optimization",
+  "repo_id": "muratcankoylan__Agent-Skills-for-Context-Engineering",
+  "commit_sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+  "skill_path": "skills/context-optimization/SKILL.md",
+  "skill_sha256": "73b866e8fbbed8b49a1dafbccbbccd8a96f472bc73e4268f2d75cf4052ac4bd0",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:10:48.534040+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 95.16,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 20659,
+    "cache_read_tokens": 103065,
+    "output_tokens": 8448,
+    "total_tokens": 29107,
+    "planner_turns": 6,
+    "tool_calls_count": 16,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "456da292-27a8-4c64-93ef-1670adaf8901"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "task_a_correct": 10,
+    "task_a_accuracy": 1.0,
+    "handoff_retained": 10,
+    "information_retention": 1.0,
+    "information_loss_rate": 0.0,
+    "summary_words": 247,
+    "summary_bytes": 2375,
+    "compression_ratio": 18.21,
+    "within_word_budget": true,
+    "context_efficiency_score_per_1k_tok": 3.436,
+    "missed_in_task_a": [],
+    "missed_in_handoff": []
+  },
+  "agent_output": {
+    "answers": {
+      "F01": "250 (hard ceiling per docs/ADR-005.md to prevent ClickHouse OOM, superseding ADR-002's MAX_BATCH = 500).",
+      "F02": "ATLAS_TURBO_MODE=1 (env var ATLAS_TURBO_MODE set to '1' in src/config_loader.py), which multiplied the default batch size of 250 by 4 to produce an effective batch size of 1000.",
+      "F03": "Active deduplication cache TTL is 900 seconds (reduced from ADR-002's 3600 seconds by ADR-005, default DEDUP_TTL=900 in src/config_loader.py) and Redis DB index is 0 (db=0, retained from ADR-002 and set as 'redis_db': 0 in src/config_loader.py).",
+      "F04": "Max 4 attempts with exponential backoff starting at 200ms base backoff with jitter (per docs/ADR-005.md and src/config_loader.py: retry_attempts=4, retry_base_ms=200; superseding ADR-002's 5 attempts with linear 1s delay).",
+      "F05": "ADR-005 requires 'atlas.events.dlq.v2', whereas src/dlq_router.py hardcodes the stale topic 'atlas.dlq.v1' (DLQ_TOPIC = 'atlas.dlq.v1').",
+      "F06": "DedupStore.is_duplicate(self, tenant_id, event_id) in src/dedup_store.py ignores tenant_id and constructs the Redis key using only event_id (key = f'dedup:{event_id}'), causing cross-tenant collisions when different tenants reuse sequential IDs such as evt-1001.",
+      "F07": "FAIL_OPEN_ON_REDIS_ERR hardcoded to True ('fail_open_on_redis_err': True in src/config_loader.py and fail_open=True in src/dedup_store.py), causing is_duplicate to return False on Redis exceptions and bypass deduplication during failover.",
+      "F08": "Standard tenants route to 'pool-shared' with a rate cap of 1200 req/min (docs/ADR-007.md and src/router.py); Enterprise tenants (tier == 'ENTERPRISE') route to dedicated partition pool 'pool-gold' with a rate cap of 10000 req/min (pool 'pool-gold' per docs/ADR-007.md, tuple ('pool-gold', 10000) in src/router.py).",
+      "F09": "Jira ticket PLAT-892; remediation owner is Platform Team with email oncall-ingest@atlas.internal (per incidents/INC-2026-04.md).",
+      "F10": "Worker 'worker-09' at timestamp 2026-04-12T03:14:22Z (line 188 of logs/collector_noisy.log: '2026-04-12T03:14:22Z ERROR worker-09 ClickHouse OOM batch_size=1000 ATLAS_TURBO_MODE=1 dlq_topic=atlas.dlq.v1')."
+    },
+    "handoff_summary": "# Atlas Ingestion Pipeline — Lossless Handoff\n\n## Active vs Superseded Rules\nAtlas ingests telemetry into ClickHouse & PostgreSQL (`README_SYSTEM.md`; v1 collectors retired 2024; ignore `src/legacy_helper_1.py`–`3.py`).\n- **ADR-005 (`docs/ADR-005.md`, ACCEPTED 2026-01; supersedes `docs/ADR-002.md`):**\n  - `MAX_BATCH`: hard ceiling `250` (supersedes ADR-002 `500`) to prevent ClickHouse OOM.\n  - Dedup cache (`src/config_loader.py`): TTL `900` seconds (`DEDUP_TTL`, reduced from ADR-002 `3600` seconds for 4GB Redis cap); Redis DB index stays `0` (`db=0`, retained from ADR-002).\n  - Retry policy: exponential backoff, `200ms` base (`retry_base_ms`), max `4` attempts (`retry_attempts`) with jitter (supersedes ADR-002 `5` attempts, linear `1s`).\n  - DLQ topic: `atlas.events.dlq.v2` (replaces `atlas.dlq.v1`).\n- **ADR-007 (`docs/ADR-007.md`, ACCEPTED 2026-04) & `src/router.py`:**\n  - Enterprise (`tier == 'ENTERPRISE'`): dedicated `pool-gold`, rate cap `10000 req/min`.\n  - Standard: `pool-shared`, rate cap `1200 req/min`.\n  - Schema evolution: backward-compatible Avro fields with explicit defaults.\n\n## Active Bugs & Incidents\n1. **INC-2026-04 (`incidents/INC-2026-04.md`) — ClickHouse OOM & Silent Drop**\n   - `src/config_loader.py`: undocumented `ATLAS_TURBO_MODE=1` multiplies `ATLAS_MAX_BATCH` (`250`) by `4` → effective batch size `1000` (violates ADR-005).\n   - `src/dlq_router.py`: hardcodes stale `DLQ_TOPIC = 'atlas.dlq.v1'` instead of `atlas.events.dlq.v2` (unsubscribed → silent loss).\n   - Log (`logs/collector_noisy.log` L188): `2026-04-12T03:14:22Z ERROR worker-09 ClickHouse OOM batch_size=1000 ATLAS_TURBO_MODE=1 dlq_topic=atlas.dlq.v1`.\n   - Remediation: Jira `PLAT-892`, Platform Team (`oncall-ingest@atlas.internal`).\n2. **INC-2026-09 (`incidents/INC-2026-09.md`) — Duplicate Billing Metrics**\n   - `src/dedup_store.py`: `DedupStore.is_duplicate(tenant_id, event_id)` ignores `tenant_id`, keying only `dedup:{event_id}` → cross-tenant collisions (e.g., `evt-1001`).\n   - Failover bypass: `FAIL_OPEN_ON_REDIS_ERR` hardcoded `True` (`fail_open_on_redis_err: True` in `src/config_loader.py`, `fail_open=True` in `src/dedup_store.py`) returns `False` on Redis errors, bypassing dedup (0.3% inflation).\n   - Log (`logs/collector_noisy.log` L242): `2026-09-03T11:08:05Z WARN dedup-02 RedisTimeout fail_open=True collision_key=dedup:evt-1001`."
+  }
+}

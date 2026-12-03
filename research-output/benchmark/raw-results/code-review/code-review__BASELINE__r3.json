@@ -1,0 +1,116 @@
+{
+  "run_id": "code-review__BASELINE__r3",
+  "category": "code-review",
+  "condition": "BASELINE",
+  "is_baseline": true,
+  "skill_id": "BASELINE",
+  "skill_name": "BASELINE",
+  "repo_id": "BASELINE",
+  "commit_sha": "",
+  "skill_path": "",
+  "skill_sha256": "",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:07:18.722827+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 50.16,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 15419,
+    "cache_read_tokens": 12863,
+    "output_tokens": 5735,
+    "total_tokens": 21154,
+    "planner_turns": 2,
+    "tool_calls_count": 2,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "cc1d6e4a-eba1-4f65-8c68-69618de072e6"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "red_herring_fps": 0,
+    "total_reported": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "severity_accuracy": 1.0,
+    "actionability": 1.0,
+    "matched_ids": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07",
+      "CR-08"
+    ]
+  },
+  "agent_output": {
+    "findings": [
+      {
+        "description": "In `search_transactions`, the `sort_by` parameter is interpolated directly into the SQL `ORDER BY` clause via an f-string (`ORDER BY {sort_by} DESC`). Because `sort_by` is not validated against an allowlist of column names, any caller-controlled input can inject arbitrary SQL expressions (SQL injection).",
+        "line": 37,
+        "severity": "CRITICAL",
+        "suggested_fix": "Validate `sort_by` against a strict allowlist of permitted column names (e.g., `ALLOWED_SORT_COLUMNS = {\"created_at\", \"amount\", \"status\", \"id\"}`) and raise `ValueError` for invalid values before constructing the query.",
+        "title": "SQL Injection via unvalidated sort_by in ORDER BY clause"
+      },
+      {
+        "description": "In `search_transactions`, `next_offset` is calculated as `offset + len(rows) + 1` when `len(rows) == limit`. Adding `+ 1` skips one row on every page transition (for example, `offset=0, limit=20` returns rows 0..19 and sets `next_offset=21`, skipping index 20).",
+        "line": 40,
+        "severity": "HIGH",
+        "suggested_fix": "Compute `next_offset = offset + len(rows)` (or fetch `limit + 1` rows, return `rows[:limit]`, and set `next_offset = offset + limit if len(rows) > limit else None` to avoid an extra empty trailing page).",
+        "title": "Off-by-one error in pagination next_offset calculation"
+      },
+      {
+        "description": "In `transfer_funds`, `amount = float(amount_str)` (along with `float(sender[0])` on lines 54 and 57) uses binary IEEE 754 floating-point arithmetic for monetary values. Binary floats cannot represent decimal currency amounts accurately, causing rounding drift and precision errors, and `float(\"nan\")` also bypasses the `amount <= 0` check.",
+        "line": 47,
+        "severity": "HIGH",
+        "suggested_fix": "Parse `amount_str` with `decimal.Decimal` (validating `amount.is_finite()`, `amount > 0`, and expected decimal precision) or represent and compute all balances and transfer amounts as integer minor units (e.g., cents).",
+        "title": "Binary floating-point arithmetic used for monetary values"
+      },
+      {
+        "description": "In `transfer_funds` (lines 53-60), the sender's balance is read in a separate `SELECT`, checked in Python, decremented in Python, and written back with `UPDATE wallets SET balance = ? WHERE id = ?` without an atomic conditional update or write lock. Concurrent transfers from the same wallet can read the same stale balance, both pass the sufficiency check, and overwrite each other (double-spend / lost update). Additionally, the updates lack explicit rollback handling on failure and do not verify `rowcount == 1` for the receiver wallet update (line 59), allowing funds to be debited even if `to_wallet` does not exist.",
+        "line": 53,
+        "severity": "CRITICAL",
+        "suggested_fix": "Wrap the debit and credit in an explicit transaction (`BEGIN IMMEDIATE` in SQLite, with `rollback()` on exception), perform an atomic conditional debit (`UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?`), verify `cur.rowcount == 1` for both the sender debit and receiver credit before committing, and raise an error (rolling back) if either update affects 0 rows.",
+        "title": "TOCTOU race condition and non-atomic balance update in transfer_funds"
+      },
+      {
+        "description": "In `enrich_wallets_with_owners` (lines 68-72), the loop issues two separate SQL queries per `wallet_id` (one `SELECT` from `wallets` on line 69 and another `SELECT` from `users` on line 71), producing up to `2 * N` database queries for `N` wallet IDs.",
+        "line": 68,
+        "severity": "MEDIUM",
+        "suggested_fix": "Return `[]` early when `wallet_ids` is empty, then fetch all wallets and their owners in a single parameterized `LEFT JOIN` query using `WHERE w.id IN (?, ...)` (chunked into batches if `wallet_ids` may exceed SQLite's parameter limit).",
+        "title": "N+1 query pattern inside loop in enrich_wallets_with_owners"
+      },
+      {
+        "description": "In `sync_external_refund`, the local variable `unused_audit_flag = True` is assigned but never read or used anywhere in the function.",
+        "line": 82,
+        "severity": "LOW",
+        "suggested_fix": "Remove the unused `unused_audit_flag` variable (or wire it into the intended audit logic if auditing is required).",
+        "title": "Dead code: unused local variable unused_audit_flag"
+      },
+      {
+        "description": "In `sync_external_refund`, `urllib.request.urlopen(req)` is invoked without a `timeout` argument. If the external refund endpoint stalls or fails to respond, the call can block the thread or worker indefinitely.",
+        "line": 87,
+        "severity": "MEDIUM",
+        "suggested_fix": "Pass an explicit timeout to `urllib.request.urlopen`, such as `urllib.request.urlopen(req, timeout=5.0)` (or a configurable timeout parameter).",
+        "title": "Missing timeout on external HTTP request in sync_external_refund"
+      },
+      {
+        "description": "In `sync_external_refund` (lines 89-92), `except Exception: pass` silently swallows all request/network failures without logging or recording `last_err` (initialized on line 81 and never updated), and after exhausting retries line 92 unconditionally returns `{\"synced\": True, \"status\": 200}`, falsely reporting success when the refund sync completely failed.",
+        "line": 89,
+        "severity": "HIGH",
+        "suggested_fix": "Catch specific network/HTTP exceptions (e.g., `urllib.error.URLError`, `TimeoutError`, `OSError`), record `last_err = exc`, log each failure with `logger.warning(...)` (with retry backoff), and after all attempts fail return `{\"synced\": False, \"status\": None, \"error\": str(last_err)}` or raise the last exception.",
+        "title": "Silent exception swallowing returning false success in sync_external_refund"
+      }
+    ],
+    "verdict": "REQUEST_CHANGES"
+  }
+}

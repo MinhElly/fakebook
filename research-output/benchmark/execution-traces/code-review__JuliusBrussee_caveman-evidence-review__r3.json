@@ -1,0 +1,29 @@
+{
+  "transcript_found": true,
+  "conversation_id": "0cb1c69c-7293-4c4f-bb44-de340a5c8882",
+  "transcript_path": "C:\\Users\\admin\\.gemini\\antigravity-cli\\brain\\0cb1c69c-7293-4c4f-bb44-de340a5c8882\\.system_generated\\logs\\transcript.jsonl",
+  "model": "gemini-4-neon-high",
+  "input_tokens": 19685,
+  "cache_read_tokens": 26051,
+  "output_tokens": 6993,
+  "total_tokens": 26678,
+  "planner_turns": 3,
+  "tool_calls_count": 3,
+  "tool_calls_summary": [
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "finish",
+      "path": ""
+    }
+  ],
+  "skill_activated": false,
+  "baseline_clean": true,
+  "activation_evidence": []
+}

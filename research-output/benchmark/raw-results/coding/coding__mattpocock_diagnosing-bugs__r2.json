@@ -1,0 +1,35 @@
+{
+  "run_id": "coding__mattpocock_diagnosing-bugs__r2",
+  "category": "coding",
+  "condition": "mattpocock_diagnosing-bugs",
+  "is_baseline": false,
+  "skill_id": "mattpocock__skills__skills_engineering_diagnosing-bugs",
+  "skill_name": "diagnosing-bugs",
+  "repo_id": "mattpocock__skills",
+  "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "skill_path": "skills/engineering/diagnosing-bugs/SKILL.md",
+  "skill_sha256": "aa87b0ac245c6d1b203c4678eb34dc101af02291448780c55c5e58ccc1619bd7",
+  "rep": 2,
+  "timestamp_utc": "2026-12-02T10:16:02.235305+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"7c695eec-a2bf-4970-981a-6be824c5b117\": generating and executing: transport error (ResourceExhausted, HTTP 429): Resource has been exhausted (e.g. check quota).: RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota).",
+  "duration_sec": 4.74,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 13680,
+    "cache_read_tokens": 0,
+    "output_tokens": 250,
+    "total_tokens": 13930,
+    "planner_turns": 1,
+    "tool_calls_count": 1,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "7c695eec-a2bf-4970-981a-6be824c5b117"
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"7c695eec-a2bf-4970-981a-6be824c5b117\": generating and executing: transport error (ResourceExhausted, HTTP 429): Resource has been exhausted (e.g. check quota).: RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota)."
+  },
+  "agent_output": {}
+}

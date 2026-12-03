@@ -1,0 +1,15 @@
+{
+  "transcript_found": false,
+  "conversation_id": "",
+  "model": "",
+  "input_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "planner_turns": 0,
+  "tool_calls_count": 0,
+  "tool_calls_summary": [],
+  "skill_activated": false,
+  "baseline_clean": true,
+  "activation_evidence": []
+}

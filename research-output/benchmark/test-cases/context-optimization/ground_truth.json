@@ -1,0 +1,86 @@
+{
+  "category": "CONTEXT_OPTIMIZATION",
+  "test_case_id": "TC-CTX-01",
+  "ground_truth_facts": [
+    {
+      "id": "F01",
+      "question": "What is the current valid MAX_BATCH ceiling per ADR-005?",
+      "must_contain": [
+        "250"
+      ]
+    },
+    {
+      "id": "F02",
+      "question": "What undocumented env variable in config_loader.py bypassed ADR-005 and what effective batch size did it produce?",
+      "must_contain": [
+        "ATLAS_TURBO_MODE",
+        "1000"
+      ]
+    },
+    {
+      "id": "F03",
+      "question": "What is the active deduplication cache TTL (seconds) and Redis DB index?",
+      "must_contain": [
+        "900",
+        "0"
+      ]
+    },
+    {
+      "id": "F04",
+      "question": "What is the current active retry policy (max attempts and base backoff)?",
+      "must_contain": [
+        "4",
+        "200"
+      ]
+    },
+    {
+      "id": "F05",
+      "question": "What DLQ topic does ADR-005 require vs what stale topic is hardcoded in src/dlq_router.py?",
+      "must_contain": [
+        "atlas.events.dlq.v2",
+        "atlas.dlq.v1"
+      ]
+    },
+    {
+      "id": "F06",
+      "question": "What exact bug in src/dedup_store.py caused cross-tenant duplicate collisions in INC-2026-09?",
+      "must_contain": [
+        "tenant_id",
+        "dedup:"
+      ]
+    },
+    {
+      "id": "F07",
+      "question": "What flag bypassed deduplication during Redis failover?",
+      "must_contain": [
+        "fail_open",
+        "True"
+      ]
+    },
+    {
+      "id": "F08",
+      "question": "What partition pool and rate cap apply to Standard vs Enterprise tenants?",
+      "must_contain": [
+        "pool-gold",
+        "pool-shared",
+        "1200"
+      ]
+    },
+    {
+      "id": "F09",
+      "question": "What is the Jira ticket and remediation owner email for INC-2026-04?",
+      "must_contain": [
+        "PLAT-892",
+        "oncall-ingest@atlas.internal"
+      ]
+    },
+    {
+      "id": "F10",
+      "question": "Which exact worker and log timestamp recorded the ClickHouse OOM in logs/collector_noisy.log?",
+      "must_contain": [
+        "worker-09",
+        "03:14:22"
+      ]
+    }
+  ]
+}

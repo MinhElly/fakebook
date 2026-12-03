@@ -1,0 +1,115 @@
+{
+  "run_id": "code-review__DietrichGebert_ponytail-review__r2",
+  "category": "code-review",
+  "condition": "DietrichGebert_ponytail-review",
+  "is_baseline": false,
+  "skill_id": "DietrichGebert__ponytail__skills_ponytail-review",
+  "skill_name": "ponytail-review",
+  "repo_id": "DietrichGebert__ponytail",
+  "commit_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+  "skill_path": "skills/ponytail-review/SKILL.md",
+  "skill_sha256": "affa0eedca467b58699fafbea28f6f85352aa3e7f23785964bf42f029a291504",
+  "rep": 2,
+  "timestamp_utc": "2026-12-02T10:13:47.745217+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 97.25,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 8302,
+    "cache_read_tokens": 37847,
+    "output_tokens": 8773,
+    "total_tokens": 17075,
+    "planner_turns": 3,
+    "tool_calls_count": 4,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "60a0463b-482e-4729-b861-c90776de6423"
+  },
+  "evaluation": {
+    "score": 81.88,
+    "task_success": true,
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "red_herring_fps": 0,
+    "total_reported": 8,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "false_positive_rate": 0.125,
+    "false_negative_rate": 0.125,
+    "severity_accuracy": 0.5,
+    "actionability": 1.0,
+    "matched_ids": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-06",
+      "CR-07",
+      "CR-08"
+    ]
+  },
+  "agent_output": {
+    "findings": [
+      {
+        "description": "What this is: `search_transactions` builds a database query sorted by the caller-supplied `sort_by` column. Problem: `sort_by` is inserted straight into the SQL text with an f-string instead of checked against an allowlist. This causes SQL injection (attacker input gets run as database code). Concrete case: passing `sort_by=\"(CASE WHEN (SELECT substr(sql,1,1) FROM sqlite_master LIMIT 1)='C' THEN amount ELSE id END)\"` lets an attacker read schema or table data bit by bit via sort order, or crash queries with invalid SQL. If we skip it: anyone controlling `sort_by` can exfiltrate database contents or break transaction search.",
+        "line": 37,
+        "severity": "CRITICAL",
+        "suggested_fix": "Validate `sort_by` against a fixed allowlist of column names (for example, `ALLOWED_SORT_COLUMNS = {\"created_at\", \"amount\", \"status\", \"id\"}`) and raise `ValueError` if it is not in the allowlist before interpolating it into `ORDER BY`.",
+        "title": "SQL injection via unvalidated sort_by in search_transactions"
+      },
+      {
+        "description": "What this is: `transfer_funds` checks the sender's balance, subtracts the transfer amount, and credits the receiver. Problem: It reads the balance in one query (line 53), checks it in Python (line 54), and writes back a pre-computed balance (lines 57-58) with no transaction lock and no database-level balance guard. This is a check-then-write race condition (TOCTOU, where data changes between checking and updating). Concrete case: if a wallet has 100 and two requests transfer 80 at the same time, both read 100, both pass the check, both write 20 to the sender, and both add 80 to the receiver—spending 160 from a 100 balance. Also, lines 58-60 do not verify that `to_wallet` exists or roll back if the second update fails, so the sender can be debited while nobody is credited. If we skip it: concurrent transfers can double-spend funds, corrupt balances, or lose money on partial failures.",
+        "line": 53,
+        "severity": "CRITICAL",
+        "suggested_fix": "Run both updates inside an explicit transaction (`BEGIN IMMEDIATE` in SQLite). Use an atomic guarded debit: `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` and check `cur.rowcount == 1` (else rollback and raise `ValueError(\"Insufficient funds\")`). Then credit `to_wallet`, check `cur.rowcount == 1` (else rollback and raise `ValueError(\"Recipient wallet not found\")`), commit on success, and rollback on any exception.",
+        "title": "TOCTOU race condition and non-atomic balance update in transfer_funds"
+      },
+      {
+        "description": "What this is: `search_transactions` calculates `next_offset` so callers can fetch the next page of transactions. Problem: Line 40 adds an extra `+ 1` (`offset + len(rows) + 1`), which advances the cursor one row too far. Concrete case: with `limit=20` and `offset=0`, page 1 returns rows 0–19 (`len(rows) == 20`), and `next_offset` becomes `21`. Page 2 starts at row 21, permanently skipping row 20 between every pair of pages. If we skip it: users miss one transaction on every page boundary when paging through history.",
+        "line": 40,
+        "severity": "HIGH",
+        "suggested_fix": "Remove the `+ 1` so `next_offset = offset + len(rows)` (or fetch `limit + 1` rows, return `rows[:limit]`, and set `next_offset = offset + limit if len(rows) > limit else None` to avoid both skipping rows and issuing an empty trailing page when total rows is an exact multiple of `limit`).",
+        "title": "Off-by-one pagination cursor skips one record per page in search_transactions"
+      },
+      {
+        "description": "What this is: `transfer_funds` parses `amount_str` and calculates the sender's remaining balance. Problem: Line 47 (and lines 54 and 57) converts money to binary `float` (approximate base-2 numbers that cannot represent many decimal fractions accurately). Concrete case: transferring `\"0.10\"` from a balance of `0.30` computes `0.3 - 0.1 == 0.19999999999999998`, creating rounding drift and false `Insufficient funds` failures on exact balances. Worse, `float(\"nan\")` bypasses `if amount <= 0` because `nan <= 0` is `False`, and `float(\"inf\")` is treated as a valid positive amount. If we skip it: wallet balances drift by fractions of a cent over time, accounting stops balancing, and `NaN`/`Infinity` strings bypass validation.",
+        "line": 47,
+        "severity": "HIGH",
+        "suggested_fix": "Parse and compute monetary values using `decimal.Decimal` (checking `amount.is_finite()` and `amount > 0` and quantizing to currency precision) or convert to integer minor units (such as cents) for all arithmetic and storage.",
+        "title": "Binary floating-point arithmetic used for money in transfer_funds"
+      },
+      {
+        "description": "What this is: `sync_external_refund` sends a refund webhook to an external payment processor with retries. Problem: Lines 89-91 catch every `Exception` and do nothing (`pass`), leaving `last_err` unused and logging nothing. When every retry fails (or if `max_retries <= 0` so the loop does not run), line 92 still returns `{\"synced\": True, \"status\": 200}`. Concrete case: if the payment processor is down or returns HTTP 500 on all 3 attempts, `urllib.request.urlopen` raises `URLError`/`HTTPError`, all 3 errors are silently discarded, and the caller is told the refund synced successfully with status 200. If we skip it: failed refunds are silently reported as completed, causing un-synced refunds and silent data loss with no logs or alerts.",
+        "line": 89,
+        "severity": "HIGH",
+        "suggested_fix": "Store and log each failure (`except Exception as exc: last_err = exc; logger.warning(\"Refund sync attempt failed for %s: %s\", refund_id, exc)`), validate `max_retries >= 1`, and after the retry loop finishes without succeeding, return `{\"synced\": False, \"status\": None, \"error\": str(last_err)}` (or re-raise `last_err`).",
+        "title": "Silent exception swallow returns false success in sync_external_refund"
+      },
+      {
+        "description": "What this is: `enrich_wallets_with_owners` loads wallet records and their matching user profiles for a list of wallet IDs. Problem: Inside the `for wid in wallet_ids:` loop, lines 69 and 71 run 2 separate SQL queries per wallet (an N+1 query pattern, where database round-trips grow linearly with input size). Concrete case: passing 500 wallet IDs runs up to 1,000 separate database queries instead of 1, causing major slowdown and lock contention under concurrent load. If we skip it: wallet list views become slow and overload the database as the number of wallets grows.",
+        "line": 68,
+        "severity": "MEDIUM",
+        "suggested_fix": "Return `[]` immediately when `wallet_ids` is empty, and fetch all wallets with their owners in one batched parameterized `LEFT JOIN` query: `SELECT w.id, w.owner_id, w.balance, u.id, u.email, u.tier FROM wallets w LEFT JOIN users u ON u.id = w.owner_id WHERE w.id IN (?, ...)` (chunking if `len(wallet_ids)` can exceed SQLite's parameter limit).",
+        "title": "N+1 database queries inside loop in enrich_wallets_with_owners"
+      },
+      {
+        "description": "What this is: `sync_external_refund` makes an outbound HTTP POST request to an external payment processor. Problem: Line 87 calls `urllib.request.urlopen(req)` without a `timeout` argument, which waits forever if the remote server hangs. Concrete case: if the payment processor accepts a TCP connection and stalls without replying, the worker thread hangs indefinitely and never retries or releases resources. If we skip it: a slow or unresponsive external service can tie up all workers and stall the service.",
+        "line": 87,
+        "severity": "MEDIUM",
+        "suggested_fix": "Pass an explicit timeout to `urllib.request.urlopen(req, timeout=10)` (for example, 5 to 10 seconds).",
+        "title": "Missing timeout on outbound HTTP call in sync_external_refund"
+      },
+      {
+        "description": "What this is: `sync_external_refund` defines a local boolean variable `unused_audit_flag = True` on line 82. Problem: This variable is never read or referenced anywhere in the function. Concrete case: calling `sync_external_refund` sets `unused_audit_flag = True` and immediately discards it; no audit behavior happens, making the line dead code that misleads readers. If we skip it: dead code stays in the function and falsely implies audit tracking is implemented.",
+        "line": 82,
+        "severity": "LOW",
+        "suggested_fix": "Delete line 82 (`unused_audit_flag = True`).",
+        "title": "Dead code: unused local variable unused_audit_flag in sync_external_refund"
+      }
+    ],
+    "verdict": "REQUEST_CHANGES: fix findings 1–7 (especially the critical SQL injection and concurrent transfer race condition) and delete the dead code in finding 8 before shipping."
+  }
+}

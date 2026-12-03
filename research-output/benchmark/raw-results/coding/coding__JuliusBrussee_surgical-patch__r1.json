@@ -1,0 +1,35 @@
+{
+  "run_id": "coding__JuliusBrussee_surgical-patch__r1",
+  "category": "coding",
+  "condition": "JuliusBrussee_surgical-patch",
+  "is_baseline": false,
+  "skill_id": "JuliusBrussee__caveman__skills_surgical-patch",
+  "skill_name": "surgical-patch",
+  "repo_id": "JuliusBrussee__caveman",
+  "commit_sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+  "skill_path": "skills/surgical-patch/SKILL.md",
+  "skill_sha256": "81ea9f7b51409970099e04b98875dd65806cd35472f9a774b847030328187387",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:16:21.185843+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"f3a4e487-6b7e-489d-84d7-da2885c480bd\": generating and executing: transport error (ResourceExhausted, HTTP 429): Resource has been exhausted (e.g. check quota).: RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota).",
+  "duration_sec": 23.65,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 9374,
+    "cache_read_tokens": 37259,
+    "output_tokens": 885,
+    "total_tokens": 10259,
+    "planner_turns": 3,
+    "tool_calls_count": 4,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "f3a4e487-6b7e-489d-84d7-da2885c480bd"
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"f3a4e487-6b7e-489d-84d7-da2885c480bd\": generating and executing: transport error (ResourceExhausted, HTTP 429): Resource has been exhausted (e.g. check quota).: RESOURCE_EXHAUSTED (code 429): Resource has been exhausted (e.g. check quota)."
+  },
+  "agent_output": {}
+}

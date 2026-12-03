@@ -1,0 +1,35 @@
+{
+  "run_id": "architecture__addyosmani_api-and-interface-design__r3",
+  "category": "architecture",
+  "condition": "addyosmani_api-and-interface-design",
+  "is_baseline": false,
+  "skill_id": "addyosmani__agent-skills__skills_api-and-interface-design",
+  "skill_name": "api-and-interface-design",
+  "repo_id": "addyosmani__agent-skills",
+  "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "skill_path": "skills/api-and-interface-design/SKILL.md",
+  "skill_sha256": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:17:14.893094+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"7b1c4697-03dd-4fe1-92a1-640ebc437685\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.09,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"7b1c4697-03dd-4fe1-92a1-640ebc437685\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

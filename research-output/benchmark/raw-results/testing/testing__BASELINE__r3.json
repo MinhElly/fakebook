@@ -1,0 +1,35 @@
+{
+  "run_id": "testing__BASELINE__r3",
+  "category": "testing",
+  "condition": "BASELINE",
+  "is_baseline": true,
+  "skill_id": "BASELINE",
+  "skill_name": "BASELINE",
+  "repo_id": "BASELINE",
+  "commit_sha": "",
+  "skill_path": "",
+  "skill_sha256": "",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:17:15.040638+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"e51e6126-4204-4742-8658-7f5f8fb16389\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.52,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"e51e6126-4204-4742-8658-7f5f8fb16389\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

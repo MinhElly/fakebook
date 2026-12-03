@@ -1,0 +1,35 @@
+{
+  "run_id": "testing__mattpocock_tdd__r3",
+  "category": "testing",
+  "condition": "mattpocock_tdd",
+  "is_baseline": false,
+  "skill_id": "mattpocock__skills__skills_engineering_tdd",
+  "skill_name": "tdd",
+  "repo_id": "mattpocock__skills",
+  "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "skill_path": "skills/engineering/tdd/SKILL.md",
+  "skill_sha256": "969583080caf842ae86a53501a0091eced13fd89cad65d3aa75c09112318ff33",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:17:16.483292+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"7def2dca-498a-4f98-a67c-e432743d86f9\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.3,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"7def2dca-498a-4f98-a67c-e432743d86f9\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

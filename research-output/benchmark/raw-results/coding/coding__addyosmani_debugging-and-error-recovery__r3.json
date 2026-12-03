@@ -1,0 +1,55 @@
+{
+  "run_id": "coding__addyosmani_debugging-and-error-recovery__r3",
+  "category": "coding",
+  "condition": "addyosmani_debugging-and-error-recovery",
+  "is_baseline": false,
+  "skill_id": "addyosmani__agent-skills__skills_debugging-and-error-recovery",
+  "skill_name": "debugging-and-error-recovery",
+  "repo_id": "addyosmani__agent-skills",
+  "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "skill_path": "skills/debugging-and-error-recovery/SKILL.md",
+  "skill_sha256": "95e393819043b50b3ba6f4d89f0fea620d03e560eb52b592b3eb7a41836aaea1",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:14:20.675776+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 231.33,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 53134,
+    "cache_read_tokens": 405927,
+    "output_tokens": 24755,
+    "total_tokens": 77889,
+    "planner_turns": 12,
+    "tool_calls_count": 13,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "73f9902a-5147-4d50-9fb0-2959267eee9f"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "syntax_ok": true,
+    "public_passed": 12,
+    "public_total": 12,
+    "hidden_passed": 18,
+    "hidden_total": 18,
+    "total_passed": 30,
+    "total_tests": 30,
+    "test_pass_rate": 1.0,
+    "regression_rate": 0.0,
+    "code_lines": 228,
+    "hidden_tail": "loor (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier1_below_floor) ... ok\ntest_volume_discount_tier2_10_percent_multi_line (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier2_10_percent_multi_line) ... ok\ntest_volume_discount_tier3_15_percent (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier3_15_percent) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.001s\n\nOK\n"
+  },
+  "agent_output": {
+    "bugs_fixed": [
+      "calculate_proration: replaced hardcoded 30-day divisor with exact cycle days and clamped [start_date, end_date) to [billing_cycle_start, billing_cycle_end), returning Decimal('0.00') for empty/disjoint/invalid ranges.",
+      "calculate_volume_discount: implemented tiered volume discount (0% <10, 5% 10-49, 10% 50-99, 15% >=100 total quantity across all line items) subject to the Decimal('100.00') minimum subtotal floor.",
+      "calculate_discounts: applied at most one non-stackable coupon (highest dollar discount) plus all stackable coupons and volume discount (non-compounding), capped at min(subtotal * max_discount_ratio, subtotal).",
+      "create_invoice: enforced idempotency via stored immutable payload fingerprints per idempotency_key, returning the original Invoice on identical payload retries and raising ValueError('Idempotency key conflict') on payload mismatch.",
+      "refund_invoice: validated cumulative refund <= remaining refundable balance without mutating state on error, tracked accumulated proportional refunded_tax clamped to invoice.tax_total with exact invoice.tax_total reconciliation on full refund (preventing penny drift), and set status to PARTIALLY_REFUNDED vs REFUNDED accurately."
+    ],
+    "summary": "Diagnosed and fixed all 5 bugs/unimplemented business rules in billing_engine.py using systematic reproduction, root-cause fixes, and regression testing. Wrote test_billing_regression.py which reproduced all failures prior to the fix (13 failures), applied minimal root-cause fixes to billing_engine.py, and verified all 12 tests in test_billing_basic.py and all 16 tests in test_billing_regression.py (28/28 total) pass.",
+    "tests_verified": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "architecture__rrezartprebreza_domain-driven-design__r1",
+  "category": "architecture",
+  "condition": "rrezartprebreza_domain-driven-design",
+  "is_baseline": false,
+  "skill_id": "rrezartprebreza__spring-boot-skills__skills_spring-boot-4_domain-driven-design",
+  "skill_name": "domain-driven-design",
+  "repo_id": "rrezartprebreza__spring-boot-skills",
+  "commit_sha": "b90c3dbd9699c0d0bfb81660c857ef58262168e6",
+  "skill_path": "skills/spring-boot-4/domain-driven-design/SKILL.md",
+  "skill_sha256": "fe724e6c6a906224225d81b44f8a96c5cff6ab9c07ad39503c07c6ad7606d64d",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:17:15.194667+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"4f946dae-c452-425a-aef2-7940f37b1ce5\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.79,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"4f946dae-c452-425a-aef2-7940f37b1ce5\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

@@ -1,0 +1,141 @@
+{
+  "transcript_found": true,
+  "conversation_id": "2a71dbfb-acca-4961-973e-736948b575ac",
+  "transcript_path": "C:\\Users\\admin\\.gemini\\antigravity-cli\\brain\\2a71dbfb-acca-4961-973e-736948b575ac\\.system_generated\\logs\\transcript.jsonl",
+  "model": "gemini-4-neon-high",
+  "input_tokens": 73239,
+  "cache_read_tokens": 761716,
+  "output_tokens": 24508,
+  "total_tokens": 97747,
+  "planner_turns": 20,
+  "tool_calls_count": 31,
+  "tool_calls_summary": [
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "write_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "edit_file",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "read_file",
+      "path": ""
+    },
+    {
+      "tool": "update_steps",
+      "path": ""
+    },
+    {
+      "tool": "run_command",
+      "path": ""
+    },
+    {
+      "tool": "finish",
+      "path": ""
+    }
+  ],
+  "skill_activated": false,
+  "baseline_clean": true,
+  "activation_evidence": []
+}

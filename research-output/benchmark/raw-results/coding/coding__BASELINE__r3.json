@@ -1,0 +1,55 @@
+{
+  "run_id": "coding__BASELINE__r3",
+  "category": "coding",
+  "condition": "BASELINE",
+  "is_baseline": true,
+  "skill_id": "BASELINE",
+  "skill_name": "BASELINE",
+  "repo_id": "BASELINE",
+  "commit_sha": "",
+  "skill_path": "",
+  "skill_sha256": "",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:09:44.332677+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 196.43,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 47505,
+    "cache_read_tokens": 175502,
+    "output_tokens": 21048,
+    "total_tokens": 68553,
+    "planner_turns": 7,
+    "tool_calls_count": 8,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "3ce98f4f-41b9-4625-981e-1cfdb81c1011"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "syntax_ok": true,
+    "public_passed": 12,
+    "public_total": 12,
+    "hidden_passed": 18,
+    "hidden_total": 18,
+    "total_passed": 30,
+    "total_tests": 30,
+    "test_pass_rate": 1.0,
+    "regression_rate": 0.0,
+    "code_lines": 223,
+    "hidden_tail": "loor (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier1_below_floor) ... ok\ntest_volume_discount_tier2_10_percent_multi_line (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier2_10_percent_multi_line) ... ok\ntest_volume_discount_tier3_15_percent (hidden_test_billing_gt.TestBillingEngineGroundTruth.test_volume_discount_tier3_15_percent) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.001s\n\nOK\n"
+  },
+  "agent_output": {
+    "bugs_fixed": [
+      "calculate_proration: clamped [start_date, end_date) to [billing_cycle_start, billing_cycle_end), used exact cycle days (28/29/30/31 & leap years), and returned Decimal('0.00') for empty, inverted, or disjoint intervals.",
+      "calculate_volume_discount: implemented tiered volume discounts across total line-item quantity (<10: 0%, 10-49: 5%, 50-99: 10%, >=100: 15%) subject to the Decimal('100.00') minimum subtotal floor.",
+      "calculate_discounts: selected at most one highest-value non-stackable coupon, combined with all stackable coupons (non-compounding percent + fixed) and volume discount, and capped total discount at min(subtotal, subtotal * max_discount_ratio).",
+      "create_invoice: added idempotency tracking by idempotency_key with immutable payload snapshots, returning the original Invoice on identical payload and raising ValueError('Idempotency key conflict') on payload mismatch.",
+      "refund_invoice: validated cumulative refunds against remaining refundable balance, tracked proportional refunded_tax clamped to invoice.tax_total with exact invoice.tax_total reconciliation on full refund, and set status to PARTIALLY_REFUNDED vs REFUNDED."
+    ],
+    "summary": "Fixed all bugs and implemented all specified business rules in billing_engine.py (proration clamping and exact cycle days, tiered volume discounts with minimum order floor, non-stackable/stackable coupon rules with max discount cap, idempotent invoice creation with conflict detection, and partial/full refunds with exact tax reconciliation). Verified against test_billing_basic.py (12/12 passing) and comprehensive edge-case tests.",
+    "tests_verified": true
+  }
+}

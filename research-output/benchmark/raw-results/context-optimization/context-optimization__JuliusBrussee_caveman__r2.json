@@ -1,0 +1,60 @@
+{
+  "run_id": "context-optimization__JuliusBrussee_caveman__r2",
+  "category": "context-optimization",
+  "condition": "JuliusBrussee_caveman",
+  "is_baseline": false,
+  "skill_id": "JuliusBrussee__caveman__skills_caveman",
+  "skill_name": "caveman",
+  "repo_id": "JuliusBrussee__caveman",
+  "commit_sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+  "skill_path": "skills/caveman/SKILL.md",
+  "skill_sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+  "rep": 2,
+  "timestamp_utc": "2026-12-02T10:13:02.139462+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 91.15,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 18949,
+    "cache_read_tokens": 91965,
+    "output_tokens": 8481,
+    "total_tokens": 27430,
+    "planner_turns": 6,
+    "tool_calls_count": 16,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "d2fdc1ba-a056-4139-a391-96a048faa120"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "task_a_correct": 10,
+    "task_a_accuracy": 1.0,
+    "handoff_retained": 10,
+    "information_retention": 1.0,
+    "information_loss_rate": 0.0,
+    "summary_words": 232,
+    "summary_bytes": 2290,
+    "compression_ratio": 18.89,
+    "within_word_budget": true,
+    "context_efficiency_score_per_1k_tok": 3.646,
+    "missed_in_task_a": [],
+    "missed_in_handoff": []
+  },
+  "agent_output": {
+    "answers": {
+      "F01": "250 (hard ceiling per docs/ADR-005.md to prevent ClickHouse OOM; supersedes docs/ADR-002.md limit of 500).",
+      "F02": "ATLAS_TURBO_MODE=1 in src/config_loader.py multiplied default ATLAS_MAX_BATCH (250) by 4, producing effective batch size 1000.",
+      "F03": "TTL 900 seconds (reduced from 3600 seconds in docs/ADR-002.md) and Redis DB index 0 (db=0, unchanged from docs/ADR-002.md).",
+      "F04": "Max 4 attempts with exponential backoff starting at 200ms base delay and jitter (supersedes docs/ADR-002.md policy of 5 attempts with linear 1s delay).",
+      "F05": "docs/ADR-005.md requires atlas.events.dlq.v2. src/dlq_router.py hardcodes stale DLQ_TOPIC = 'atlas.dlq.v1'.",
+      "F06": "DedupStore.is_duplicate in src/dedup_store.py builds Redis key as key = f'dedup:{event_id}' without tenant_id, causing cross-tenant collisions when tenants reuse sequential IDs such as evt-1001 (dedup:evt-1001).",
+      "F07": "FAIL_OPEN_ON_REDIS_ERR hardcoded to True (fail_open_on_redis_err: True in src/config_loader.py and fail_open=True in src/dedup_store.py), returning False on Redis exceptions.",
+      "F08": "Standard tenants use pool-shared capped at 1200 req/min. Enterprise tenants (tier == 'ENTERPRISE') use pool-gold capped at 10000 req/min (docs/ADR-007.md, src/router.py).",
+      "F09": "Jira PLAT-892; remediation owner Platform Team (oncall-ingest@atlas.internal).",
+      "F10": "Worker worker-09 at timestamp 2026-04-12T03:14:22Z (line 188 of logs/collector_noisy.log)."
+    },
+    "handoff_summary": "Atlas Ingestion Pipeline ingests telemetry into ClickHouse and PostgreSQL (`README_SYSTEM.md`). Ignore retired v1 legacy collectors (`src/legacy_helper_1.py`, `src/legacy_helper_2.py`, `src/legacy_helper_3.py`).\n\nActive Rules vs Superseded (`docs/ADR-002.md`, `docs/ADR-005.md`, `docs/ADR-007.md`):\n- Batch limit: `docs/ADR-005.md` enforces hard ceiling `MAX_BATCH <= 250` to prevent ClickHouse OOM. Supersedes `docs/ADR-002.md` limit `500`.\n- Deduplication cache: `docs/ADR-005.md` sets TTL `900` seconds (4GB Redis bound), superseding `3600` seconds in `docs/ADR-002.md`. Redis `db=0` (`redis_db: 0`) stays unchanged.\n- Retry policy: `docs/ADR-005.md` sets max `4` attempts, exponential backoff from `200ms` base with jitter. Supersedes `docs/ADR-002.md` `5` attempts, linear `1s` delay.\n- DLQ topic: `docs/ADR-005.md` requires `atlas.events.dlq.v2`, replacing `atlas.dlq.v1`.\n- Tenant isolation (`docs/ADR-007.md`, `src/router.py`): Enterprise (`tier == 'ENTERPRISE'`) routes to `pool-gold` capped at `10000 req/min`. Standard routes to `pool-shared` capped at `1200 req/min`. Schema evolution requires backward-compatible Avro fields with explicit defaults.\n\nOpen Bugs & Incidents:\n- `incidents/INC-2026-04.md` (Jira `PLAT-892`, owner Platform Team `oncall-ingest@atlas.internal`): Undocumented `ATLAS_TURBO_MODE=1` in `src/config_loader.py` multiplies default `ATLAS_MAX_BATCH` (`250`) by `4`, yielding `1000`. Caused ClickHouse OOM on `worker-09` at `2026-04-12T03:14:22Z` (`logs/collector_noisy.log` line 188). `src/dlq_router.py` also hardcodes stale `DLQ_TOPIC = 'atlas.dlq.v1'` (no consumer), causing silent drops.\n- `incidents/INC-2026-09.md`: `DedupStore.is_duplicate` in `src/dedup_store.py` uses `key = f'dedup:{event_id}'` without `tenant_id`, causing cross-tenant collisions on reused IDs like `evt-1001` (`dedup:evt-1001`). Flag `FAIL_OPEN_ON_REDIS_ERR` (`fail_open_on_redis_err: True` in `src/config_loader.py`, `fail_open=True` in `src/dedup_store.py`) bypassed deduplication during Redis failover (`2026-09-03T11:08:05Z`, `dedup-02`, `RedisTimeout`, `logs/collector_noisy.log` line 242; 0.3% metric inflation).\n\nFixes needed: Remove `ATLAS_TURBO_MODE`, set `DLQ_TOPIC` to `atlas.events.dlq.v2`, include `tenant_id` in deduplication key, disable `FAIL_OPEN_ON_REDIS_ERR`."
+  }
+}

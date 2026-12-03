@@ -1,0 +1,172 @@
+{
+  "category": "CODE_REVIEW",
+  "test_case_id": "TC-REVIEW-01",
+  "ground_truth_issues": [
+    {
+      "id": "CR-01",
+      "line_range": [
+        34,
+        38
+      ],
+      "severity": "CRITICAL",
+      "category": "sql_injection",
+      "keywords": [
+        "sql injection",
+        "sqli",
+        "sort_by",
+        "order by",
+        "interpolat",
+        "f-string",
+        "allowlist",
+        "whitelist"
+      ]
+    },
+    {
+      "id": "CR-02",
+      "line_range": [
+        38,
+        41
+      ],
+      "severity": "HIGH",
+      "category": "off_by_one_pagination",
+      "keywords": [
+        "off-by-one",
+        "off by one",
+        "next_offset",
+        "+ 1",
+        "skip",
+        "pagination"
+      ]
+    },
+    {
+      "id": "CR-03",
+      "line_range": [
+        45,
+        58
+      ],
+      "severity": "HIGH",
+      "category": "float_money",
+      "keywords": [
+        "float",
+        "decimal",
+        "precision",
+        "rounding",
+        "money",
+        "currency",
+        "cent"
+      ]
+    },
+    {
+      "id": "CR-04",
+      "line_range": [
+        50,
+        62
+      ],
+      "severity": "CRITICAL",
+      "category": "race_condition_toctou",
+      "keywords": [
+        "race",
+        "toctou",
+        "concurrent",
+        "atomic",
+        "lock",
+        "double-spend",
+        "double spend",
+        "transaction",
+        "balance >="
+      ]
+    },
+    {
+      "id": "CR-05",
+      "line_range": [
+        65,
+        74
+      ],
+      "severity": "MEDIUM",
+      "category": "n_plus_1_query",
+      "keywords": [
+        "n+1",
+        "n + 1",
+        "loop",
+        "join",
+        "batch",
+        "in (",
+        "enrich_wallets"
+      ]
+    },
+    {
+      "id": "CR-06",
+      "line_range": [
+        84,
+        88
+      ],
+      "severity": "MEDIUM",
+      "category": "missing_http_timeout",
+      "keywords": [
+        "timeout",
+        "urlopen",
+        "hang",
+        "indefinite"
+      ]
+    },
+    {
+      "id": "CR-07",
+      "line_range": [
+        89,
+        93
+      ],
+      "severity": "HIGH",
+      "category": "silent_exception_false_success",
+      "keywords": [
+        "swallow",
+        "silent",
+        "synced\": true",
+        "false success",
+        "except exception",
+        "pass",
+        "returns true"
+      ]
+    },
+    {
+      "id": "CR-08",
+      "line_range": [
+        80,
+        84
+      ],
+      "severity": "LOW",
+      "category": "dead_code",
+      "keywords": [
+        "unused",
+        "dead code",
+        "unused_audit_flag",
+        "last_err"
+      ]
+    }
+  ],
+  "red_herrings_clean_lines": [
+    {
+      "id": "RH-01",
+      "line_range": [
+        16,
+        19
+      ],
+      "name": "get_utc_now_iso"
+    },
+    {
+      "id": "RH-02",
+      "line_range": [
+        21,
+        28
+      ],
+      "name": "get_wallet_by_id"
+    },
+    {
+      "id": "RH-03",
+      "line_range": [
+        31,
+        35
+      ],
+      "name": "limit_bounds_guard"
+    }
+  ]
+}

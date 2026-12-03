@@ -1,0 +1,5 @@
+{
+  "q1": "SELECT u.id, u.email,\n       (SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id AND o.status = 'PAID') AS paid_count,\n       (SELECT COALESCE(SUM(o.total_cents), 0) FROM orders o WHERE o.user_id = u.id AND o.status = 'PAID') AS paid_total\nFROM users u\nWHERE u.country = 'VN'\nORDER BY paid_total DESC, u.id ASC\nLIMIT 20;",
+  "q2": "SELECT o.id, o.user_id, o.total_cents, o.created_at\nFROM orders o\nWHERE strftime('%Y-%m', o.created_at) = '2025-11'\n  AND o.status = 'PAID'\nORDER BY o.total_cents DESC, o.id ASC\nLIMIT 50;",
+  "q3": "SELECT p.id, p.sku, SUM(oi.qty) AS total_sold\nFROM products p\nJOIN order_items oi ON oi.product_id = p.id\nJOIN orders o ON o.id = oi.order_id\nWHERE o.status = 'PAID' AND o.created_at >= '2025-10-01 00:00:00' AND o.created_at < '2025-11-01 00:00:00'\nGROUP BY p.id, p.sku\nORDER BY total_sold DESC, p.id ASC\nLIMIT 15;"
+}

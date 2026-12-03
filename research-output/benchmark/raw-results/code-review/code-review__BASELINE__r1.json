@@ -1,0 +1,116 @@
+{
+  "run_id": "code-review__BASELINE__r1",
+  "category": "code-review",
+  "condition": "BASELINE",
+  "is_baseline": true,
+  "skill_id": "BASELINE",
+  "skill_name": "BASELINE",
+  "repo_id": "BASELINE",
+  "commit_sha": "",
+  "skill_path": "",
+  "skill_sha256": "",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:07:32.168605+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 63.59,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 15419,
+    "cache_read_tokens": 12854,
+    "output_tokens": 6809,
+    "total_tokens": 22228,
+    "planner_turns": 2,
+    "tool_calls_count": 2,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "77afcb48-ac42-40fd-8fcc-f3cb87daaf42"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "red_herring_fps": 0,
+    "total_reported": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "severity_accuracy": 1.0,
+    "actionability": 1.0,
+    "matched_ids": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07",
+      "CR-08"
+    ]
+  },
+  "agent_output": {
+    "findings": [
+      {
+        "description": "In `search_transactions`, `sort_by` is interpolated directly into the SQL `ORDER BY` clause via an f-string (`ORDER BY {sort_by} DESC`) without allowlist validation. Because SQLite parameterized placeholders (`?`) cannot bind column names, untrusted input in `sort_by` allows SQL injection (e.g., injecting arbitrary SQL expressions or subqueries), compromising database confidentiality and integrity.",
+        "line": 37,
+        "severity": "CRITICAL",
+        "suggested_fix": "Validate `sort_by` against an explicit static allowlist of sortable columns (e.g., `ALLOWED_SORT_COLUMNS = {\"id\", \"amount\", \"status\", \"created_at\"}`), raise `ValueError` if `sort_by not in ALLOWED_SORT_COLUMNS`, and only interpolate the allowlisted column identifier.",
+        "title": "SQL Injection via unvalidated sort_by in ORDER BY clause"
+      },
+      {
+        "description": "`next_offset = offset + len(rows) + 1 if len(rows) == limit else None` adds an extraneous `+ 1`. When a page of `limit` rows is returned starting at `offset` (e.g., indices `0..19` for `offset=0, limit=20`), the next page starts at `21` instead of `20`, silently skipping one transaction between every page. Additionally, when the total row count is an exact multiple of `limit`, `len(rows) == limit` still yields a `next_offset` pointing to an empty page.",
+        "line": 40,
+        "severity": "HIGH",
+        "suggested_fix": "Fetch `limit + 1` rows to determine if more results exist, return `rows[:limit]`, and compute `next_offset = offset + limit if len(rows) > limit else None` (or at minimum remove `+ 1` so `next_offset = offset + len(rows)`).",
+        "title": "Off-by-one error in pagination next_offset calculation"
+      },
+      {
+        "description": "`transfer_funds` converts `amount_str` using `float(amount_str)` (line 47) and converts stored balances with `float(sender[0])` (lines 54, 57). Binary IEEE 754 floats introduce representation and rounding errors for decimal currencies (e.g., `0.1 + 0.2 != 0.3`), causing accounting drift. Moreover, `float(\"nan\")` bypasses `if amount <= 0:` (since `NaN <= 0` is `False`), and `float(\"inf\")` also passes the positivity check.",
+        "line": 47,
+        "severity": "HIGH",
+        "suggested_fix": "Parse and calculate monetary values with `decimal.Decimal` (validating `amount.is_finite()`, `amount > 0`, and enforcing the currency's decimal scale) or store and operate on integer minor units (e.g., cents) throughout the database and service layer.",
+        "title": "Binary floating-point arithmetic used for monetary values"
+      },
+      {
+        "description": "`transfer_funds` reads `sender` balance with a `SELECT` (line 53), checks sufficiency and computes `new_sender_bal` in Python (lines 54-57), and overwrites the balance with `UPDATE wallets SET balance = ? WHERE id = ?` (line 58) without an explicit write-locked transaction or an atomic `WHERE balance >= ?` condition. Concurrent transfers from the same wallet can read the same stale balance, both pass the Python check, and overdraft the account (double-spend / lost update). Additionally, line 59 does not verify `rowcount == 1` when crediting `to_wallet` and errors are not rolled back, so transferring to a nonexistent wallet debits the sender and silently loses funds.",
+        "line": 53,
+        "severity": "CRITICAL",
+        "suggested_fix": "Wrap the transfer in an explicit `BEGIN IMMEDIATE` transaction with `rollback()` on failure, reject `from_wallet == to_wallet`, perform an atomic debit `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` asserting `cur.rowcount == 1`, and assert `cur.rowcount == 1` on the credit `UPDATE` for `to_wallet` before calling `conn.commit()`.",
+        "title": "TOCTOU race condition and non-atomic balance update in transfer_funds"
+      },
+      {
+        "description": "`enrich_wallets_with_owners` loops over `wallet_ids` (line 68) and issues two separate `SELECT` statements per wallet (line 69 for `wallets` and line 71 for `users`), resulting in up to `2N` database queries for `N` wallet IDs. This N+1 query pattern scales latency linearly with batch size and adds avoidable database contention.",
+        "line": 68,
+        "severity": "MEDIUM",
+        "suggested_fix": "Return early if `not wallet_ids`, then fetch all wallets and their owners in a single batched `LEFT JOIN` query using parameterized placeholders (`SELECT w.id, w.owner_id, w.balance, u.id, u.email, u.tier FROM wallets w LEFT JOIN users u ON u.id = w.owner_id WHERE w.id IN (?, ...)`), chunking if `wallet_ids` can exceed SQLite's bind parameter limit.",
+        "title": "N+1 database queries inside loop in enrich_wallets_with_owners"
+      },
+      {
+        "description": "`urllib.request.urlopen(req)` is invoked without a `timeout` parameter. If the remote payment processor hangs or drops packets, the HTTP call can block the worker indefinitely, leading to thread/worker exhaustion.",
+        "line": 87,
+        "severity": "MEDIUM",
+        "suggested_fix": "Pass an explicit timeout to `urllib.request.urlopen(req, timeout=5.0)` (or use a configurable timeout constant).",
+        "title": "Missing timeout on external HTTP request in sync_external_refund"
+      },
+      {
+        "description": "`except Exception: pass` on lines 89-91 silently swallows all network, timeout, and HTTP errors without logging or recording `last_err`, and after the retry loop finishes (line 92), the function unconditionally returns `{\"synced\": True, \"status\": 200}`. Every failed refund sync is reported to callers as a successful HTTP 200 sync, causing silent data loss and reconciliation failures.",
+        "line": 89,
+        "severity": "HIGH",
+        "suggested_fix": "Catch specific exceptions (e.g., `(urllib.error.URLError, TimeoutError, OSError)`), log each failed attempt with `logger.warning(...)`, record `last_err = exc`, validate `max_retries >= 1`, and after exhausting retries either raise the exception or return `{\"synced\": False, \"status\": None, \"error\": str(last_err)}`.",
+        "title": "Silent exception swallowing returning false success in sync_external_refund"
+      },
+      {
+        "description": "`unused_audit_flag = True` on line 82 is assigned and never referenced anywhere in `sync_external_refund` (and `last_err = None` on line 81 is likewise never updated or read). Dead code obscures intent and suggests missing audit or error-tracking logic.",
+        "line": 82,
+        "severity": "LOW",
+        "suggested_fix": "Remove `unused_audit_flag` if auditing is not needed (or wire it into actual audit logging), and use `last_err` when reporting retry failures.",
+        "title": "Dead code: unused local variable unused_audit_flag"
+      }
+    ],
+    "verdict": "REQUEST_CHANGES"
+  }
+}

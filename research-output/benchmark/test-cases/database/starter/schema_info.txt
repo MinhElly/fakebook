@@ -1,0 +1,1 @@
+Tables: users(id, email, country, created_at) [5,000 rows], products(id, sku, price_cents, stock) [500 rows], orders(id, user_id, status, total_cents, created_at) [50,000 rows], order_items(id, order_id, product_id, qty, unit_price_cents) [~100,000 rows]. Currently NO secondary indexes exist.

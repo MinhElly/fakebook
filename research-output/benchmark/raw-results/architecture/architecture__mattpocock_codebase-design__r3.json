@@ -1,0 +1,35 @@
+{
+  "run_id": "architecture__mattpocock_codebase-design__r3",
+  "category": "architecture",
+  "condition": "mattpocock_codebase-design",
+  "is_baseline": false,
+  "skill_id": "mattpocock__skills__skills_engineering_codebase-design",
+  "skill_name": "codebase-design",
+  "repo_id": "mattpocock__skills",
+  "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "skill_path": "skills/engineering/codebase-design/SKILL.md",
+  "skill_sha256": "362b0bec828219d9f4b08ca7c466164e67253bdd817359258e60d2e9c5692a8f",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:17:15.117957+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"f753ca71-347a-426d-bf43-c68d9c57362b\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.74,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"f753ca71-347a-426d-bf43-c68d9c57362b\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

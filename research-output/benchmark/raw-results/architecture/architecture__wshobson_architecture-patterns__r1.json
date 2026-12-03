@@ -1,0 +1,35 @@
+{
+  "run_id": "architecture__wshobson_architecture-patterns__r1",
+  "category": "architecture",
+  "condition": "wshobson_architecture-patterns",
+  "is_baseline": false,
+  "skill_id": "wshobson__agents__plugins_backend-development_skills_architecture-patterns",
+  "skill_name": "architecture-patterns",
+  "repo_id": "wshobson__agents",
+  "commit_sha": "c96b5f6552dba32e4492307493ee613581430715",
+  "skill_path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+  "skill_sha256": "fb3ea9a26405bc82b8bbbfd2250f15fb13995d09ae4ade999058633044a01562",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:17:15.765482+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"d90909e4-fff3-4617-ac77-983bf879f94e\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.32,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"d90909e4-fff3-4617-ac77-983bf879f94e\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}

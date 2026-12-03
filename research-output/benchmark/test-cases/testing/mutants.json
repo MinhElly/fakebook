@@ -1,0 +1,92 @@
+[
+  {
+    "id": "M01",
+    "desc": "Limiter capacity check <= instead of <",
+    "old": "if capacity <= 0 or refill_rate_per_sec <= 0:",
+    "new": "if capacity < 0 or refill_rate_per_sec <= 0:"
+  },
+  {
+    "id": "M02",
+    "desc": "Limiter cost > capacity returns True",
+    "old": "if cost > self.capacity:\n            return False",
+    "new": "if cost > self.capacity:\n            return True"
+  },
+  {
+    "id": "M03",
+    "desc": "Limiter ignores refill cap (unbounded burst)",
+    "old": "tokens = min(self.capacity, tokens + elapsed * self.refill_rate)",
+    "new": "tokens = tokens + elapsed * self.refill_rate"
+  },
+  {
+    "id": "M04",
+    "desc": "Limiter uses > instead of >= (off-by-one empty bucket)",
+    "old": "if tokens >= cost:",
+    "new": "if tokens > cost:"
+  },
+  {
+    "id": "M05",
+    "desc": "Limiter negative clock skew subtracts tokens",
+    "old": "elapsed = max(0.0, now_sec - last_ts)",
+    "new": "elapsed = now_sec - last_ts"
+  },
+  {
+    "id": "M06",
+    "desc": "Ledger allows negative initial balance",
+    "old": "if initial_balance < Decimal(\"0.00\"):",
+    "new": "if initial_balance < Decimal(\"-10.00\"):"
+  },
+  {
+    "id": "M07",
+    "desc": "Fee boundary <= 100 instead of < 100",
+    "old": "if amount < Decimal(\"100.00\"):",
+    "new": "if amount <= Decimal(\"100.00\"):"
+  },
+  {
+    "id": "M08",
+    "desc": "Fee boundary <= 1000 instead of < 1000",
+    "old": "if amount < Decimal(\"1000.00\"):",
+    "new": "if amount <= Decimal(\"1000.00\"):"
+  },
+  {
+    "id": "M09",
+    "desc": "Fee cap of 25.00 removed",
+    "old": "return min(Decimal(\"25.00\"), q2(amount * Decimal(\"0.005\")))",
+    "new": "return q2(amount * Decimal(\"0.005\"))"
+  },
+  {
+    "id": "M10",
+    "desc": "Allows self-transfer",
+    "old": "if from_acct == to_acct:\n            raise ValueError(\"Cannot transfer to same account\")",
+    "new": "if False and from_acct == to_acct:\n            raise ValueError(\"Cannot transfer to same account\")"
+  },
+  {
+    "id": "M11",
+    "desc": "Skips idempotency payload conflict check",
+    "old": "if (existing.from_account, existing.to_account, existing.amount) != (from_acct, to_acct, q2(amount)):\n                raise ValueError(\"Idempotency conflict for transfer_id\")",
+    "new": "if False:\n                raise ValueError(\"Idempotency conflict for transfer_id\")"
+  },
+  {
+    "id": "M12",
+    "desc": "Overdraft checks amt instead of amt + fee",
+    "old": "if self.balances[from_acct] < total_debit:",
+    "new": "if self.balances[from_acct] < amt:"
+  },
+  {
+    "id": "M13",
+    "desc": "Overdraft uses <= instead of < (blocks exact zero balance)",
+    "old": "if self.balances[from_acct] < total_debit:",
+    "new": "if self.balances[from_acct] <= total_debit:"
+  },
+  {
+    "id": "M14",
+    "desc": "Fee vault not credited (breaks double-entry conservation)",
+    "old": "self.balances[self.fee_vault] = q2(self.balances[self.fee_vault] + fee)",
+    "new": "pass"
+  },
+  {
+    "id": "M15",
+    "desc": "Receiver credited total_debit instead of amt",
+    "old": "self.balances[to_acct] = q2(self.balances[to_acct] + amt)",
+    "new": "self.balances[to_acct] = q2(self.balances[to_acct] + total_debit)"
+  }
+]

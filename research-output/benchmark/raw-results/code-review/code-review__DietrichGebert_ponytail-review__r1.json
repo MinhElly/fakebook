@@ -1,0 +1,116 @@
+{
+  "run_id": "code-review__DietrichGebert_ponytail-review__r1",
+  "category": "code-review",
+  "condition": "DietrichGebert_ponytail-review",
+  "is_baseline": false,
+  "skill_id": "DietrichGebert__ponytail__skills_ponytail-review",
+  "skill_name": "ponytail-review",
+  "repo_id": "DietrichGebert__ponytail",
+  "commit_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+  "skill_path": "skills/ponytail-review/SKILL.md",
+  "skill_sha256": "affa0eedca467b58699fafbea28f6f85352aa3e7f23785964bf42f029a291504",
+  "rep": 1,
+  "timestamp_utc": "2026-12-02T10:13:46.842225+00:00",
+  "status": "COMPLETED",
+  "error": "",
+  "duration_sec": 96.34,
+  "metrics": {
+    "model": "gemini-4-neon-high",
+    "input_tokens": 6691,
+    "cache_read_tokens": 39547,
+    "output_tokens": 10073,
+    "total_tokens": 16764,
+    "planner_turns": 3,
+    "tool_calls_count": 4,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": "9ce84fab-a310-495c-9184-e3c738b5cbd5"
+  },
+  "evaluation": {
+    "score": 100.0,
+    "task_success": true,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "red_herring_fps": 0,
+    "total_reported": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "severity_accuracy": 1.0,
+    "actionability": 1.0,
+    "matched_ids": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07",
+      "CR-08"
+    ]
+  },
+  "agent_output": {
+    "findings": [
+      {
+        "description": "What this is: search_transactions (wallet_service.py:L37) builds the SQL ORDER BY clause by inserting sort_by directly into the query string with an f-string. Problem: SQL injection happens when untrusted input becomes part of a database command. If a caller passes sort_by='created_at; DROP TABLE transactions; --' or a crafted SQL expression, SQLite executes it as SQL instead of treating it as a column name. If we skip it: An attacker can read private data, tamper with query logic, or disrupt the database.",
+        "line": 37,
+        "severity": "CRITICAL",
+        "suggested_fix": "Validate sort_by against a fixed allowlist of column names (e.g., ALLOWED_SORT_COLUMNS = {'id', 'amount', 'status', 'created_at'}) and raise ValueError if sort_by is not allowed before interpolating it into the ORDER BY clause.",
+        "title": "SQL injection in transaction sort column"
+      },
+      {
+        "description": "What this is: transfer_funds (wallet_service.py:L53-60) reads the sender's balance in one statement, checks it in Python, writes an absolute new balance, and credits the receiver without a transaction lock or atomic guard. Problem: This is a TOCTOU (time-of-check to time-of-use) race condition, where stored data changes between reading and updating it. Under concurrent traffic, two simultaneous $80 transfers from a $100 wallet both read $100 at line 53, both pass the balance check, both write $20 to the sender, and both add $80 to the receiver—creating $60 out of thin air. It also never verifies that to_wallet exists and never rolls back on error. If we skip it: Concurrent transfers can double-spend funds, corrupt balances, or debit a sender without crediting any receiver.",
+        "line": 53,
+        "severity": "CRITICAL",
+        "suggested_fix": "Wrap the transfer in an explicit BEGIN IMMEDIATE transaction. Debit atomically with 'UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?' and verify cursor.rowcount == 1 (raising ValueError('Insufficient funds') if 0). Credit to_wallet and verify cursor.rowcount == 1. Commit only if both updates succeed and call conn.rollback() on any exception.",
+        "title": "Non-atomic balance check and update allows double-spending"
+      },
+      {
+        "description": "What this is: search_transactions (wallet_service.py:L39-41) computes next_offset for the next page of paginated results. Problem: When offset=0 and limit=20, the query returns 20 rows at indices 0..19, but line 40 sets next_offset = offset + len(rows) + 1 = 21. The next request starts at index 21 and silently skips item 20 on every page boundary. If we skip it: Users and exports silently lose one transaction per page when paginating through history.",
+        "line": 40,
+        "severity": "HIGH",
+        "suggested_fix": "Remove the '+ 1' so next_offset is 'offset + len(rows) if len(rows) == limit else None' (or fetch 'limit + 1' rows, return rows[:limit], and set next_offset = offset + limit only when len(rows) > limit).",
+        "title": "Off-by-one pagination cursor skips one item per page"
+      },
+      {
+        "description": "What this is: transfer_funds (wallet_service.py:L47, L54, L57) converts amount_str and the wallet balance into binary floats for validation and subtraction. Problem: Binary floating-point numbers cannot represent many base-10 decimal amounts accurately (for example, float('0.3') - float('0.1') equals 0.19999999999999998), and float('nan') bypasses the 'amount <= 0' check at line 48. Repeated transfers accumulate rounding errors in balances. If we skip it: Account balances drift away from exact currency totals, reconciliation fails, and NaN inputs can corrupt balances.",
+        "line": 47,
+        "severity": "HIGH",
+        "suggested_fix": "Parse amount_str and balances with decimal.Decimal (validating amount.is_finite() and amount > 0) or convert all monetary amounts to exact integer minor units (such as cents) for arithmetic and storage.",
+        "title": "Binary floating-point arithmetic used for money"
+      },
+      {
+        "description": "What this is: sync_external_refund (wallet_service.py:L89-92) catches every exception in the retry loop with 'pass' and returns {'synced': True, 'status': 200} after the loop finishes. Problem: When the external payment processor is unreachable, times out, or raises any error on every attempt (or if max_retries <= 0), the error is silently swallowed and callers are falsely told the refund synced with status 200. Also, last_err (line 81) is never assigned or logged. If we skip it: Failed refund notifications are silently lost while being recorded as successful, leaving customers unrefunded and books out of sync.",
+        "line": 91,
+        "severity": "HIGH",
+        "suggested_fix": "Capture the error ('except Exception as exc: last_err = exc'), log it with logger.warning/error, and after retries are exhausted return {'synced': False, 'status': None, 'error': str(last_err)} or raise the last exception instead of returning {'synced': True, 'status': 200}.",
+        "title": "Silent exception swallow returns false success on refund sync failure"
+      },
+      {
+        "description": "What this is: enrich_wallets_with_owners (wallet_service.py:L68-72) loops over wallet_ids and executes two separate SELECT queries per wallet—one for the wallet and one for its owner. Problem: This is an N+1 query pattern (here 2N queries) where database round-trips grow linearly with input size. Passing 500 wallet IDs runs up to 1,000 queries instead of 1, creating severe latency and database load. If we skip it: Response times degrade rapidly as wallet lists grow under production traffic.",
+        "line": 69,
+        "severity": "MEDIUM",
+        "suggested_fix": "Return [] early when wallet_ids is empty; otherwise fetch all wallets and their owners in one parameterized LEFT JOIN query using 'WHERE w.id IN (?, ?, ...)' with one placeholder per wallet ID.",
+        "title": "N+1 database queries inside wallet enrichment loop"
+      },
+      {
+        "description": "What this is: sync_external_refund (wallet_service.py:L87) calls urllib.request.urlopen(req) without a timeout argument. Problem: By default urlopen has no timeout and waits indefinitely if the external processor stalls or drops packets without closing the connection. Across up to 5 retry attempts, a hung upstream can pin worker threads indefinitely and exhaust service capacity. If we skip it: A slow or unresponsive third-party endpoint can freeze workers and take down the service.",
+        "line": 87,
+        "severity": "MEDIUM",
+        "suggested_fix": "Pass an explicit timeout to urlopen, e.g., 'with urllib.request.urlopen(req, timeout=10) as resp:'.",
+        "title": "Missing timeout on external HTTP request"
+      },
+      {
+        "description": "What this is: sync_external_refund (wallet_service.py:L82) defines a local variable 'unused_audit_flag = True'. Problem: The variable is never read anywhere in the function. It is dead code that adds clutter and misleads readers into assuming audit logging is enabled. If we skip it: Future maintainers waste time looking for audit behavior that does not exist.",
+        "line": 82,
+        "severity": "LOW",
+        "suggested_fix": "Delete line 82 ('unused_audit_flag = True').",
+        "title": "Dead code: unused local variable unused_audit_flag"
+      }
+    ],
+    "verdict": "Verdict: Do not ship — fix findings 1, 2, 3, 4, 5, 6, 7, and 8 first (critical security/concurrency defects and high-severity correctness/data-loss bugs)."
+  }
+}

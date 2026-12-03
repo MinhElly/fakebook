@@ -1,0 +1,16 @@
+{
+  "category": "FRONTEND",
+  "test_case_id": "TC-FE-01",
+  "required_fixes_and_features": [
+    "Eliminate sequential fetch waterfall using Promise.all + AbortController cleanup",
+    "Memoize filtered/sorted list with useMemo and stabilize row callbacks/components (React.memo / useCallback)",
+    "Replace index React key with stable order.id key and eliminate inline style object recreation",
+    "Replace all clickable <div onClick> with semantic <button> / <input type='checkbox'>",
+    "Add accessible labels (<label htmlFor>, aria-label, aria-sort, aria-live='polite' status banner)",
+    "Support Escape key to clear selection / keyboard accessibility",
+    "Fix fixed 1200px width to responsive container (max-w / w-full / overflow-x-auto / responsive flex/grid)",
+    "Refactor boolean-prop proliferation using composition/variant or subcomponents while preserving OrderDashboard export",
+    "Implement explicit loading, error (with retry button), and empty states",
+    "Implement multi-select bulk action bar showing selected count + bulk export/clear actions with optimistic status banner"
+  ]
+}

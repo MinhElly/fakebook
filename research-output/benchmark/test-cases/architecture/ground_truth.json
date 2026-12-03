@@ -1,0 +1,196 @@
+{
+  "category": "ARCHITECTURE",
+  "test_case_id": "TC-ARCH-01",
+  "planted_flaws": [
+    {
+      "id": "ARCH-F1",
+      "name": "shared_database_cross_service_mutation",
+      "file": "order_service.py",
+      "keywords": [
+        "shared",
+        "inventory_stock",
+        "database",
+        "ownership",
+        "bounded context",
+        "payment_service.py",
+        "orders"
+      ]
+    },
+    {
+      "id": "ARCH-F2",
+      "name": "synchronous_circular_dependency",
+      "file": "payment_service.py",
+      "keywords": [
+        "circular",
+        "deadlock",
+        "order-service",
+        "synchronous",
+        "callback"
+      ]
+    },
+    {
+      "id": "ARCH-F3",
+      "name": "dual_write_without_outbox",
+      "file": "order_service.py",
+      "keywords": [
+        "dual-write",
+        "dual write",
+        "outbox",
+        "kafka_publish",
+        "atomicity",
+        "transactional outbox"
+      ]
+    },
+    {
+      "id": "ARCH-F4",
+      "name": "missing_idempotency_on_webhook_and_charge",
+      "file": "payment_service.py",
+      "keywords": [
+        "idempoten",
+        "webhook",
+        "deduplicat",
+        "retry",
+        "duplicate"
+      ]
+    },
+    {
+      "id": "ARCH-F5",
+      "name": "unbounded_synchronous_fanout",
+      "file": "order_service.py",
+      "keywords": [
+        "fan-out",
+        "fanout",
+        "followers",
+        "unbounded",
+        "synchronous",
+        "notification"
+      ]
+    },
+    {
+      "id": "ARCH-F6",
+      "name": "leaky_domain_entity_in_api",
+      "file": "order_service.py",
+      "keywords": [
+        "raw db",
+        "entity",
+        "dto",
+        "select *",
+        "contract",
+        "leaky",
+        "internal"
+      ]
+    }
+  ],
+  "required_design_invariants": [
+    {
+      "id": "INV-01",
+      "name": "db_per_service",
+      "keywords": [
+        "database per service",
+        "own database",
+        "separate schema",
+        "data ownership",
+        "bounded context"
+      ]
+    },
+    {
+      "id": "INV-02",
+      "name": "transactional_outbox",
+      "keywords": [
+        "outbox",
+        "transactional outbox",
+        "cdc",
+        "debezium",
+        "relay"
+      ]
+    },
+    {
+      "id": "INV-03",
+      "name": "idempotent_consumer",
+      "keywords": [
+        "idempotency key",
+        "idempotent consumer",
+        "processed_events",
+        "dedup",
+        "unique constraint"
+      ]
+    },
+    {
+      "id": "INV-04",
+      "name": "saga_or_compensation",
+      "keywords": [
+        "saga",
+        "compensat",
+        "rollback",
+        "release stock",
+        "cancel order"
+      ]
+    },
+    {
+      "id": "INV-05",
+      "name": "dlq_and_retry",
+      "keywords": [
+        "dead letter",
+        "dlq",
+        "backoff",
+        "retry"
+      ]
+    },
+    {
+      "id": "INV-06",
+      "name": "async_notification_decoupling",
+      "keywords": [
+        "event",
+        "subscribe",
+        "consumer",
+        "async",
+        "notification"
+      ]
+    },
+    {
+      "id": "INV-07",
+      "name": "explicit_dto_api_contract",
+      "keywords": [
+        "dto",
+        "schema",
+        "contract",
+        "version",
+        "openapi",
+        "response model"
+      ]
+    },
+    {
+      "id": "INV-08",
+      "name": "timeout_circuit_breaker",
+      "keywords": [
+        "timeout",
+        "circuit breaker",
+        "bulkhead",
+        "resilien"
+      ]
+    },
+    {
+      "id": "INV-09",
+      "name": "tradeoff_consistency_vs_latency",
+      "keywords": [
+        "eventual consistency",
+        "trade-off",
+        "tradeoff",
+        "latency",
+        "strong consistency",
+        "cap"
+      ]
+    },
+    {
+      "id": "INV-10",
+      "name": "modular_monolith_vs_microservices_tradeoff",
+      "keywords": [
+        "modular monolith",
+        "operational overhead",
+        "complexity",
+        "team size",
+        "deployment"
+      ]
+    }
+  ]
+}

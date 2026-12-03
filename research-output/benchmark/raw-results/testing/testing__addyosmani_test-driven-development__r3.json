@@ -1,0 +1,35 @@
+{
+  "run_id": "testing__addyosmani_test-driven-development__r3",
+  "category": "testing",
+  "condition": "addyosmani_test-driven-development",
+  "is_baseline": false,
+  "skill_id": "addyosmani__agent-skills__skills_test-driven-development",
+  "skill_name": "test-driven-development",
+  "repo_id": "addyosmani__agent-skills",
+  "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "skill_path": "skills/test-driven-development/SKILL.md",
+  "skill_sha256": "e091e4569a448c03bce50e2eef565f10c04a24d58392b454ae625804132f2ac0",
+  "rep": 3,
+  "timestamp_utc": "2026-12-02T10:17:15.439695+00:00",
+  "status": "FAILED",
+  "error": "failed to run agent \"c19a354e-7b4b-41d1-af84-914f47022b27\": unknown model key MODEL_PLACEHOLDER_M532: model not found",
+  "duration_sec": 0.14,
+  "metrics": {
+    "model": "",
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planner_turns": 0,
+    "tool_calls_count": 0,
+    "skill_activated": false,
+    "baseline_clean": true,
+    "conversation_id": ""
+  },
+  "evaluation": {
+    "score": 0.0,
+    "task_success": false,
+    "error": "failed to run agent \"c19a354e-7b4b-41d1-af84-914f47022b27\": unknown model key MODEL_PLACEHOLDER_M532: model not found"
+  },
+  "agent_output": {}
+}
