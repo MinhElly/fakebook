@@ -96,27 +96,41 @@ export default function RightSidebar() {
   }, [status, user?.id, attempt]);
 
   return (
-    <aside className="fixed bottom-0 right-0 top-14 hidden w-[360px] flex-col px-4 py-4 xl:flex">
-      <h2 className="px-2 text-lg font-bold text-[#1C1E21] mb-2">Người liên hệ</h2>
-      {!connected && contacts.length > 0 && <p role="status" className="px-2 mb-2 text-xs text-[#65676B]">Đang kết nối trạng thái hoạt động…</p>}
+    <aside className="fixed bottom-4 right-3 top-20 hidden w-[296px] flex-col glass-panel rounded-2xl p-3.5 xl:flex animate-glass-sidebar-right">
+      <div className="flex items-center justify-between px-1.5 pb-2.5 mb-2 border-b glass-divider">
+        <h2 className="text-[15px] font-bold tracking-[-0.015em] text-[#0F172A]">Người liên hệ</h2>
+        {contacts.length > 0 && (
+          <span className="text-[12px] font-medium text-[#526075] bg-slate-900/[0.05] px-2 py-0.5 rounded-full">
+            {contacts.length}
+          </span>
+        )}
+      </div>
+      {!connected && contacts.length > 0 && (
+        <p role="status" className="px-1.5 mb-2 text-xs text-[#526075]">Đang kết nối trạng thái hoạt động…</p>
+      )}
       {error && <LoadError message="Không tải được người liên hệ." onRetry={() => setAttempt(n => n + 1)} />}
-      {loading && contacts.length === 0 ? <UserRowsSkeleton /> : contacts.length > 0 ? (
-        <div className="flex flex-col space-y-1 overflow-y-auto">
+      {loading && contacts.length === 0 ? (
+        <UserRowsSkeleton />
+      ) : contacts.length > 0 ? (
+        <div className="flex flex-col space-y-1 overflow-y-auto custom-scrollbar pr-0.5">
           {contacts.map((contact) => (
             <Link
               key={contact.id}
               to={`/profile/${contact.id}`}
-              className="flex items-center gap-3 rounded-lg p-2 hover:bg-gray-100 transition-colors"
+              className="flex items-center gap-3 rounded-xl p-2 hover:bg-white/75 glass-sidebar-row group"
             >
-              <div className="relative">
+              <div className="relative flex-shrink-0">
                 <MediaImage
                   src={contact.avatar}
                   alt={contact.name}
-                  className="h-9 w-9 rounded-full object-cover border border-gray-200"
+                  className="h-9 w-9 rounded-full object-cover ring-2 ring-white shadow-xs transition-all duration-200 group-hover:scale-105 group-hover:ring-[#0F62FE]/40"
                 />
-                  <PresenceBadge status={entries[contact.id]?.status} />
+                <PresenceBadge status={entries[contact.id]?.status} />
               </div>
-              <span className="min-w-0 text-[15px] font-medium text-gray-900"><span className="block truncate">{contact.name}</span><PresenceText presence={entries[contact.id] || UNKNOWN_PRESENCE} /></span>
+              <span className="min-w-0 text-[14px] font-medium text-[#0F172A]">
+                <span className="block truncate transition-colors group-hover:text-[#0F62FE]">{contact.name}</span>
+                <PresenceText presence={entries[contact.id] || UNKNOWN_PRESENCE} />
+              </span>
             </Link>
           ))}
         </div>
