@@ -1,7 +1,7 @@
 import Toast from "@/components/ui/Toast";
 import useRequireLogin from "@/hooks/useRequireLogin";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { FriendContext } from "@/stores/friendStore";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { FriendActionsContext, FriendContext, FriendStatusStoreContext, type FriendActions, type FriendStatusStore } from "@/stores/friendStore";
 import type { FriendUser, FriendStatus } from "@/types";
 import {
   getMyFriends,
@@ -122,18 +122,44 @@ export default function FriendProvider({ children }: { children: React.ReactNode
     return () => { generation.current++; };
   }, [status, loadInitialData]);
 
-  function getStatus(userId: string | number): FriendStatus {
-    const idStr = String(userId);
-    if (friends.some((f) => String(f.id) === idStr)) return "friends";
-    if (pendingSent.some((id) => String(id) === idStr)) return "pending_sent";
-    if (pendingReceived.some((f) => String(f.id) === idStr)) return "pending_received";
-    return "none";
-  }
+  const statusMap = useMemo(() => {
+    const map = new Map<string, FriendStatus>();
+    for (const f of pendingReceived) map.set(String(f.id), "pending_received");
+    for (const id of pendingSent) map.set(String(id), "pending_sent");
+    for (const f of friends) map.set(String(f.id), "friends");
+    return map;
+  }, [friends, pendingSent, pendingReceived]);
 
-  function isFollowing(userId: string | number): boolean {
-    const idStr = String(userId);
-    return following.some((f) => String(f.id) === idStr);
-  }
+  const followingSet = useMemo(() => new Set(following.map((f) => String(f.id))), [following]);
+
+  const statusMapRef = useRef(statusMap);
+  statusMapRef.current = statusMap;
+  const statusListenersRef = useRef(new Set<() => void>());
+
+  useEffect(() => {
+    statusListenersRef.current.forEach((listener) => listener());
+  }, [statusMap]);
+
+  const friendStatusStore = useMemo<FriendStatusStore>(
+    () => ({
+      subscribe: (listener) => {
+        statusListenersRef.current.add(listener);
+        return () => {
+          statusListenersRef.current.delete(listener);
+        };
+      },
+      getStatus: (userId) => statusMapRef.current.get(String(userId)) ?? "none",
+    }),
+    [],
+  );
+
+  const getStatus = useCallback((userId: string | number): FriendStatus => {
+    return statusMap.get(String(userId)) ?? "none";
+  }, [statusMap]);
+
+  const isFollowing = useCallback((userId: string | number): boolean => {
+    return followingSet.has(String(userId));
+  }, [followingSet]);
 
   async function sendRequest(user: FriendUser) {
     if (!requireLogin()) return;
@@ -239,27 +265,65 @@ export default function FriendProvider({ children }: { children: React.ReactNode
     }
   }
 
+  const latestHandlersRef = useRef({
+    sendRequest,
+    cancelRequest,
+    acceptRequest,
+    rejectRequest,
+    removeFriend,
+    follow,
+    unfollow,
+    withPending,
+  });
+  latestHandlersRef.current = {
+    sendRequest,
+    cancelRequest,
+    acceptRequest,
+    rejectRequest,
+    removeFriend,
+    follow,
+    unfollow,
+    withPending,
+  };
+
+  const friendActions = useMemo<FriendActions>(
+    () => ({
+      sendRequest: (user) => latestHandlersRef.current.withPending(user.id, () => latestHandlersRef.current.sendRequest(user)),
+      cancelRequest: (userId) => latestHandlersRef.current.withPending(userId, () => latestHandlersRef.current.cancelRequest(userId)),
+      acceptRequest: (userId) => latestHandlersRef.current.withPending(userId, () => latestHandlersRef.current.acceptRequest(userId)),
+      rejectRequest: (userId) => latestHandlersRef.current.withPending(userId, () => latestHandlersRef.current.rejectRequest(userId)),
+      removeFriend: (userId) => latestHandlersRef.current.withPending(userId, () => latestHandlersRef.current.removeFriend(userId)),
+      follow: (user) => latestHandlersRef.current.withPending(user.id, () => latestHandlersRef.current.follow(user)),
+      unfollow: (userId) => latestHandlersRef.current.withPending(userId, () => latestHandlersRef.current.unfollow(userId)),
+    }),
+    [],
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      loading,
+      loadError,
+      retry: loadInitialData,
+      pendingUsers,
+      friends,
+      following,
+      pendingReceived,
+      pendingSent,
+      getStatus,
+      isFollowing,
+      ...friendActions,
+    }),
+    [loading, loadError, loadInitialData, pendingUsers, friends, following, pendingReceived, pendingSent, getStatus, isFollowing, friendActions],
+  );
+
   return (
-    <FriendContext.Provider
-      value={{
-        loading, loadError, retry: loadInitialData, pendingUsers,
-        friends,
-        following,
-        pendingReceived,
-        pendingSent,
-        getStatus,
-        isFollowing,
-        sendRequest: (user) => withPending(user.id, () => sendRequest(user)),
-        cancelRequest: (userId) => withPending(userId, () => cancelRequest(userId)),
-        acceptRequest: (userId) => withPending(userId, () => acceptRequest(userId)),
-        rejectRequest: (userId) => withPending(userId, () => rejectRequest(userId)),
-        removeFriend: (userId) => withPending(userId, () => removeFriend(userId)),
-        follow: (user) => withPending(user.id, () => follow(user)),
-        unfollow: (userId) => withPending(userId, () => unfollow(userId)),
-      }}
-    >
-      {children}
-      {actionError && <Toast message={actionError} type="error" onClose={() => setActionError(null)} />}
-    </FriendContext.Provider>
+    <FriendActionsContext.Provider value={friendActions}>
+      <FriendStatusStoreContext.Provider value={friendStatusStore}>
+        <FriendContext.Provider value={contextValue}>
+          {children}
+          {actionError && <Toast message={actionError} type="error" onClose={() => setActionError(null)} />}
+        </FriendContext.Provider>
+      </FriendStatusStoreContext.Provider>
+    </FriendActionsContext.Provider>
   );
 }

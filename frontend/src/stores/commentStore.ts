@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import type { Comment } from "@/types";
 
 export interface CommentState {
@@ -29,6 +29,27 @@ export const CommentContext = createContext<CommentState>({
   errors: {},
 });
 
+export interface CommentCountStore {
+  subscribe: (listener: () => void) => () => void;
+  getPostCommentCount: (postId: string, fallbackCount: number) => number;
+}
+
+const defaultCommentCountStore: CommentCountStore = {
+  subscribe: () => () => {},
+  getPostCommentCount: (_postId, fallbackCount) => fallbackCount,
+};
+
+export const CommentCountStoreContext = createContext<CommentCountStore>(defaultCommentCountStore);
+
 export function useCommentStore() {
   return useContext(CommentContext);
+}
+
+export function usePostCommentCount(postId: string, fallbackCount: number): number {
+  const store = useContext(CommentCountStoreContext);
+  return useSyncExternalStore(
+    store.subscribe,
+    () => store.getPostCommentCount(postId, fallbackCount),
+    () => fallbackCount,
+  );
 }

@@ -36,6 +36,32 @@ export const PostContext = createContext<PostState>({
   feedMode: "home", changeFeedMode: () => {}, pauseFeed: () => {}, feedError: null, feedExpired: false, retryFeed: () => {},
 });
 
+export interface PostActions {
+  setToastMessage: (msg: string | null) => void;
+  loadMorePosts: () => void;
+  addPost: (content: string, mediaIds: string[], visibility: string, taggedUserIds?: string[], publicationId?: string) => Promise<void>;
+  updatePost: (id: string, content: string, mediaIds: string[] | undefined, visibility: string, taggedUserIds?: string[], version?: number, publicationId?: string) => Promise<void>;
+  deletePost: (id: string) => Promise<void>;
+  changeFeedMode: (mode: "home" | "friends") => void;
+  pauseFeed: () => void;
+  retryFeed: () => void;
+}
+
+export const PostActionsContext = createContext<PostActions>({
+  setToastMessage: () => {},
+  loadMorePosts: () => {},
+  addPost: async () => {},
+  updatePost: async () => {},
+  deletePost: async () => {},
+  changeFeedMode: () => {},
+  pauseFeed: () => {},
+  retryFeed: () => {},
+});
+
 export function usePostStore() {
   return useContext(PostContext);
+}
+
+export function usePostActions() {
+  return useContext(PostActionsContext);
 }

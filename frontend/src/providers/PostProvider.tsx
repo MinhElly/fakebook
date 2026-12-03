@@ -1,14 +1,28 @@
 import { publishPublication } from "@/services/postPublication";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import { PostContext } from "@/stores/postStore";
+import { PostActionsContext, PostContext } from "@/stores/postStore";
 import type { Post } from "@/types";
 import api from "@/services/apis";
 import { useAuth } from "@/providers/AuthProvider";
 import { getFeed } from "@/services/feedService";
 import useRequireLogin from "@/hooks/useRequireLogin";
-import { fetchReactionSummaries } from "@/services/reactionService";
+import { fetchReactionSummaries, type ReactionSummary } from "@/services/reactionService";
 import { hydratePosts } from "@/utils/postHydration";
 import { useRealtime } from "@/providers/RealtimeProvider";
+
+function isSameReactionSummary(a?: ReactionSummary, b?: ReactionSummary): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  if (a.totalCount !== b.totalCount || a.myReaction !== b.myReaction) return false;
+  return (
+    a.counts.LIKE === b.counts.LIKE &&
+    a.counts.LOVE === b.counts.LOVE &&
+    a.counts.HAHA === b.counts.HAHA &&
+    a.counts.WOW === b.counts.WOW &&
+    a.counts.SAD === b.counts.SAD &&
+    a.counts.ANGRY === b.counts.ANGRY
+  );
+}
 
 export default function PostProvider({ children }: { children: React.ReactNode }) {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -28,6 +42,20 @@ export default function PostProvider({ children }: { children: React.ReactNode }
   const [feedError, setFeedError] = useState<string | null>(null);
   const [feedExpired, setFeedExpired] = useState(false);
   const requireLogin = useRequireLogin();
+  const requireLoginRef = useRef(requireLogin);
+  requireLoginRef.current = requireLogin;
+  const userRef = useRef(user);
+  userRef.current = user;
+  const feedModeRef = useRef(feedMode);
+  feedModeRef.current = feedMode;
+  const hasMoreRef = useRef(hasMore);
+  hasMoreRef.current = hasMore;
+  const loadingRef = useRef(loading);
+  loadingRef.current = loading;
+  const feedErrorRef = useRef(feedError);
+  feedErrorRef.current = feedError;
+  const feedExpiredRef = useRef(feedExpired);
+  feedExpiredRef.current = feedExpired;
 
   const postIdsKey = useMemo(() => posts.map(post => post.id).slice(0, 50).join(","), [posts]);
 
@@ -41,12 +69,18 @@ export default function PostProvider({ children }: { children: React.ReactNode }
 
     const summaries = await fetchReactionSummaries(uniquePostIds);
     const summaryMap = new Map(summaries.map(summary => [summary.postId, summary]));
-    setPosts(previous =>
-      previous.map(post => ({
-        ...post,
-        reactionSummary: summaryMap.get(post.id) ?? post.reactionSummary,
-      })),
-    );
+    setPosts(previous => {
+      let changed = false;
+      const next = previous.map(post => {
+        const updated = summaryMap.get(post.id);
+        if (!updated || isSameReactionSummary(post.reactionSummary, updated)) {
+          return post;
+        }
+        changed = true;
+        return { ...post, reactionSummary: updated };
+      });
+      return changed ? next : previous;
+    });
   }, []);
 
   useEffect(() => {
@@ -141,7 +175,7 @@ export default function PostProvider({ children }: { children: React.ReactNode }
     };
   }, [status, refreshReactionPostIds, subscribe]);
 
-  async function fetchPosts(_pageNum: number, reset = false) {
+  const fetchPosts = useCallback(async (_pageNum: number, reset = false) => {
     if (pendingRef.current && !reset) return;
     const generation = generationRef.current;
     pendingRef.current = true;
@@ -149,13 +183,18 @@ export default function PostProvider({ children }: { children: React.ReactNode }
     setFeedError(null);
     setFeedExpired(false);
     try {
-      const result = await getFeed(feedMode, reset ? null : cursorRef.current);
+      const result = await getFeed(feedModeRef.current, reset ? null : cursorRef.current);
       const ids = result.items.map(item => item.postId);
       const response = ids.length ? await api.get(`/services/postservice/api/posts?id.in=${ids.join(",")}&size=50`) : { data: [] };
       const map = new Map<string, any>((response.data || []).map((p: any) => [p.id, p]));
       const hydrated = await hydratePosts(ids.map(id => map.get(id)).filter(Boolean));
       if (generation !== generationRef.current) return;
-      setPosts(previous => reset ? hydrated : [...previous, ...hydrated.filter(p => !previous.some(old => old.id === p.id))]);
+      setPosts(previous => {
+        if (reset) return hydrated;
+        const existingIds = new Set(previous.map(old => old.id));
+        const appended = hydrated.filter(p => !existingIds.has(p.id));
+        return appended.length > 0 ? [...previous, ...appended] : previous;
+      });
       cursorRef.current = result.nextCursor;
       setHasMore(result.hasMore);
     } catch (error) {
@@ -168,39 +207,42 @@ export default function PostProvider({ children }: { children: React.ReactNode }
     } finally {
       if (generation === generationRef.current) { pendingRef.current = false; setLoading(false); }
     }
-  }
+  }, []);
 
-  function retryFeed() {
+  const retryFeed = useCallback(() => {
     if (pendingRef.current) return;
-    if (feedExpired) {
+    if (feedExpiredRef.current) {
       generationRef.current++;
       cursorRef.current = null;
       void fetchPosts(0, true);
     } else void fetchPosts(0);
-  }
+  }, [fetchPosts]);
 
-  function loadMorePosts() { if (hasMore && !loading && !feedError) void fetchPosts(0); }
+  const loadMorePosts = useCallback(() => {
+    if (hasMoreRef.current && !loadingRef.current && !feedErrorRef.current) void fetchPosts(0);
+  }, [fetchPosts]);
+
   const changeFeedMode = useCallback((mode: "home" | "friends") => {
     setFeedMode(mode);
     setFeedActive(true);
   }, []);
   const pauseFeed = useCallback(() => setFeedActive(false), []);
 
-  async function addPost(
+  const addPost = useCallback(async (
     content: string,
     mediaIds: string[],
     visibility: string = "PUBLIC",
     taggedUserIds?: string[],
     publicationId?: string
-  ) {
+  ) => {
     try {
-      if (!requireLogin()) throw new Error("Login is required to publish a post");
+      if (!requireLoginRef.current()) throw new Error("Login is required to publish a post");
       setIsUploading(true);
 
-
+      const currentUser = userRef.current;
       setPendingPost({
         id: "pending",
-        user: user?.firstName || user?.username || "Bạn",
+        user: currentUser?.firstName || currentUser?.username || "Bạn",
         avatar: "/default-avatar.svg",
         time: "Vừa xong",
         content: content,
@@ -229,9 +271,9 @@ export default function PostProvider({ children }: { children: React.ReactNode }
       setIsUploading(false);
       setPendingPost(null);
     }
-  }
+  }, [fetchPosts]);
 
-  async function updatePost(
+  const updatePost = useCallback(async (
     id: string,
     content: string,
     mediaIds: string[] | undefined,
@@ -239,9 +281,9 @@ export default function PostProvider({ children }: { children: React.ReactNode }
     taggedUserIds?: string[],
     version?: number,
     publicationId?: string
-  ) {
+  ) => {
     try {
-      if (!requireLogin()) throw new Error("Login is required to publish a post");
+      if (!requireLoginRef.current()) throw new Error("Login is required to publish a post");
       const response = publicationId ? { data: await publishPublication(publicationId, mediaIds ?? []) } : await api.put(`/services/postservice/api/posts/${id}`, {
         id: id,
         content: content,
@@ -258,11 +300,11 @@ export default function PostProvider({ children }: { children: React.ReactNode }
       setToastMessage("Có lỗi xảy ra khi cập nhật!");
       throw error;
     }
-  }
+  }, []);
 
-  async function deletePost(id: string) {
+  const deletePost = useCallback(async (id: string) => {
     try {
-      if (!requireLogin()) return;
+      if (!requireLoginRef.current()) return;
       await api.delete(`/services/postservice/api/posts/${id}`);
       setPosts(prev => prev.filter(post => post.id !== id));
       window.dispatchEvent(new CustomEvent("fakebook:post-changed", { detail: { deletedId: id } }));
@@ -272,13 +314,43 @@ export default function PostProvider({ children }: { children: React.ReactNode }
       setToastMessage("Có lỗi xảy ra khi xoá bài viết!");
       throw error;
     }
-  }
+  }, []);
+
+  const actionsValue = useMemo(
+    () => ({
+      setToastMessage,
+      loadMorePosts,
+      addPost,
+      updatePost,
+      deletePost,
+      changeFeedMode,
+      pauseFeed,
+      retryFeed,
+    }),
+    [loadMorePosts, addPost, updatePost, deletePost, changeFeedMode, pauseFeed, retryFeed],
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      posts,
+      loading,
+      hasMore,
+      isUploading,
+      pendingPost,
+      toastMessage,
+      feedMode,
+      feedError,
+      feedExpired,
+      ...actionsValue,
+    }),
+    [posts, loading, hasMore, isUploading, pendingPost, toastMessage, feedMode, feedError, feedExpired, actionsValue],
+  );
 
   return (
-    <PostContext.Provider value={{
-      posts, loading, hasMore, isUploading, pendingPost, toastMessage, setToastMessage, loadMorePosts, addPost, updatePost, deletePost, feedMode, changeFeedMode, pauseFeed, feedError, feedExpired, retryFeed
-    }}>
-      {children}
-    </PostContext.Provider>
+    <PostActionsContext.Provider value={actionsValue}>
+      <PostContext.Provider value={contextValue}>
+        {children}
+      </PostContext.Provider>
+    </PostActionsContext.Provider>
   );
 }

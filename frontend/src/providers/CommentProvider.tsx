@@ -1,6 +1,8 @@
-import { useState, useCallback, useLayoutEffect } from "react"
+import { useState, useCallback, useLayoutEffect, useMemo } from "react"
 
-import { CommentContext } from "@/stores/commentStore"
+import { CommentContext, CommentCountStoreContext, type CommentCountStore } from "@/stores/commentStore"
+
+import api from "@/services/apis"
 
 import type { Comment } from "@/types"
 
@@ -115,8 +117,6 @@ export default function CommentProvider({
 
           if (authorIds.length > 0) {
             try {
-              const { default: api } = await import("@/services/apis")
-
               const idQuery = authorIds.map((id) => `id.in=${id}`).join("&")
 
               const profileRes = await api.get(
@@ -410,23 +410,61 @@ export default function CommentProvider({
       .sort((a, b) => a.timestamp - b.timestamp)
   }
 
+  const countMap = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const c of comments) {
+      map.set(c.postId, (map.get(c.postId) || 0) + 1)
+    }
+    return map
+  }, [comments])
+
+  const countSnapshotRef = useRef({ countMap, fetchedPosts })
+  countSnapshotRef.current = { countMap, fetchedPosts }
+  const countListenersRef = useRef(new Set<() => void>())
+
+  useEffect(() => {
+    countListenersRef.current.forEach((listener) => listener())
+  }, [countMap, fetchedPosts])
+
+  const commentCountStore = useMemo<CommentCountStore>(
+    () => ({
+      subscribe: (listener) => {
+        countListenersRef.current.add(listener)
+        return () => {
+          countListenersRef.current.delete(listener)
+        }
+      },
+      getPostCommentCount: (postId, fallbackCount) => {
+        const { countMap: currentCounts, fetchedPosts: currentFetched } = countSnapshotRef.current
+        const localCount = currentCounts.get(postId) ?? 0
+        if (currentFetched.has(postId)) {
+          return localCount
+        }
+        return Math.max(fallbackCount, localCount)
+      },
+    }),
+    [],
+  )
+
   return (
-    <CommentContext.Provider
-      value={{
-        comments,
-        createComment,
-        updateComment,
-        deleteComment,
-        toggleLike,
-        getPostComments,
-        getReplies,
-        fetchComments,
-        fetchedPosts,
-        loadingPosts,
-        errors,
-      }}
-    >
-      {children}
-    </CommentContext.Provider>
+    <CommentCountStoreContext.Provider value={commentCountStore}>
+      <CommentContext.Provider
+        value={{
+          comments,
+          createComment,
+          updateComment,
+          deleteComment,
+          toggleLike,
+          getPostComments,
+          getReplies,
+          fetchComments,
+          fetchedPosts,
+          loadingPosts,
+          errors,
+        }}
+      >
+        {children}
+      </CommentContext.Provider>
+    </CommentCountStoreContext.Provider>
   )
 }
