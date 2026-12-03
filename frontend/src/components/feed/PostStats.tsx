@@ -35,13 +35,13 @@ function StatIcon({ kind }: { kind: "like" | "comment" | "share" }) {
 export default function PostStats({ reactions, comments, shares, topReactions, onShowReactors, onShowComments, reactionAction, onShare }: Props) {
   return (
     <div className="mx-3.5 mt-2 border-t glass-divider flex min-h-12 items-center justify-between gap-2 py-1.5 text-xs text-[#526075]" data-post-stats>
-      <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
+      <div className="flex min-w-0 items-center gap-2">
         {reactionAction}
         <button
           type="button"
           aria-label={`Bình luận${comments > 0 ? ` · ${comments} bình luận` : ""}`}
           onClick={onShowComments}
-          className="flex min-h-9 items-center gap-1.5 rounded-xl px-2.5 font-medium hover:bg-slate-900/[0.05] hover:text-[#0F172A] transition-colors focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
+          className="flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-xl px-3 font-medium hover:bg-slate-900/[0.05] hover:text-[#0F172A] active:scale-[0.95] transition-[background-color,color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
         >
           <StatIcon kind="comment" />
           {comments > 0 && <span>{compactCount.format(comments)}</span>}
@@ -50,7 +50,7 @@ export default function PostStats({ reactions, comments, shares, topReactions, o
           type="button"
           aria-label={`Chia sẻ${shares > 0 ? ` · ${shares} lượt chia sẻ` : ""}`}
           onClick={onShare}
-          className="flex min-h-9 items-center gap-1.5 rounded-xl px-2.5 font-medium hover:bg-slate-900/[0.05] hover:text-[#0F172A] transition-colors focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
+          className="flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-xl px-3 font-medium hover:bg-slate-900/[0.05] hover:text-[#0F172A] active:scale-[0.95] transition-[background-color,color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
         >
           <StatIcon kind="share" />
           {shares > 0 && <span>{compactCount.format(shares)}</span>}
@@ -61,7 +61,7 @@ export default function PostStats({ reactions, comments, shares, topReactions, o
           type="button"
           aria-label="Xem người đã bày tỏ cảm xúc"
           onClick={onShowReactors}
-          className="flex shrink-0 items-center rounded-full bg-slate-900/[0.04] hover:bg-slate-900/[0.075] px-2 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
+          className="flex shrink-0 min-h-8 items-center rounded-full bg-slate-900/[0.04] hover:bg-slate-900/[0.08] active:scale-[0.96] px-2.5 py-1 transition-[background-color,transform] duration-150 hit-target-expand focus-visible:outline-2 focus-visible:outline-[#0F62FE]"
         >
           {(topReactions.length ? topReactions : ["like"]).map((type, index) => (
             <span

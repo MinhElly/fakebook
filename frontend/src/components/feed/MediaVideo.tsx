@@ -50,11 +50,11 @@ export default function MediaVideo({ mediaId, className = "", autoPlayOnVisible 
       aria-label="Video bài viết" className="block h-full max-h-full w-full min-w-0 object-contain" onTimeUpdate={() => { position.current = player.current?.currentTime ?? 0; }}
       onLoadedMetadata={() => { if (player.current && position.current) player.current.currentTime = Math.min(position.current, player.current.duration || 0); }}
       onError={() => setError(true)} />}
-    {onExpand && <button type="button" aria-label="Mở trình xem video" onClick={() => { player.current?.pause(); onExpand(); }}
-      className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg>
+    {onExpand && <button type="button" aria-label="Mở trình xem video" title="Mở trình xem video" onClick={() => { player.current?.pause(); onExpand(); }}
+      className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full glass-icon-dark focus-visible:outline-2 focus-visible:outline-white">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1"><path strokeLinecap="round" strokeLinejoin="round" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg>
     </button>}
     {!source && !error && <span role="status" className="p-8 text-sm text-white">Đang tải video…</span>}
-    {error && <div className="p-6 text-center text-sm text-white"><p>Không phát được video.</p><button type="button" onClick={() => setAttempt(value => value + 1)} className="mt-2 rounded bg-white px-3 py-2 font-semibold text-black">Thử lại</button></div>}
+    {error && <div className="p-6 text-center text-sm text-white"><p>Không phát được video.</p><button type="button" onClick={() => setAttempt(value => value + 1)} className="mt-3 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.97] px-4 py-2 font-semibold text-[#0F172A] transition-[background-color,transform] duration-150">Thử lại</button></div>}
   </div>;
 }

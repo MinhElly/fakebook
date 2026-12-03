@@ -1,5 +1,6 @@
 import MediaImage from "./MediaImage";
 import PostStats from "./PostStats";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 import { lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { usePostActions } from "@/stores/postStore";
@@ -369,17 +370,25 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
 
   return (
     <>
-      {postBusy && <p role="status" className="p-2 text-sm text-[#526075]">Đang xử lý…</p>}
       <div
         data-post-id={post.id}
-        className={
+        className={`relative ${
           presentation === "media"
             ? "bg-transparent"
             : isModal
               ? "bg-transparent"
               : "glass-card rounded-2xl mb-4"
-        }
+        }`}
       >
+        {postBusy && (
+          <p
+            role="status"
+            className="absolute right-14 top-4 z-10 inline-flex items-center gap-1.5 rounded-full glass-dropdown px-2.5 py-1 text-xs font-medium text-[#526075] animate-glass-dropdown"
+          >
+            <span className="h-3 w-3 rounded-full border-2 border-[#0F62FE] border-t-transparent animate-spin" aria-hidden="true" />
+            Đang xử lý…
+          </p>
+        )}
         <div className="flex flex-col">
           <div className="flex items-center gap-3 px-4 pt-4">
             <MediaImage
@@ -398,17 +407,19 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
                   <>
                     <span className="mx-1.5 text-[#94A3B8]">•</span>
                     {friendStatus === "none" && (
-                      <button 
+                      <button
+                        type="button"
                         onClick={() => sendRequest({ id: post.authorId, name: post.user, avatar: post.avatar, cover: "", mutualFriends: 0, location: "", work: "", education: "", bio: "" })}
-                        className="text-[#0F62FE] font-semibold hover:underline"
+                        className="px-1.5 py-0.5 -mx-1 rounded-md text-[#0F62FE] font-semibold hover:bg-[#0F62FE]/10 hover:underline transition-colors"
                       >
                         Thêm bạn bè
                       </button>
                     )}
                     {friendStatus === "pending_sent" && (
-                      <button 
+                      <button
+                        type="button"
                         onClick={() => cancelRequest(post.authorId)}
-                        className="text-[#526075] font-semibold hover:underline"
+                        className="px-1.5 py-0.5 -mx-1 rounded-md text-[#526075] font-semibold hover:bg-slate-900/[0.06] hover:underline transition-colors"
                       >
                         Đã gửi lời mời
                       </button>
@@ -440,29 +451,40 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
             </div>
 
             <div ref={menuRef} className="relative ml-auto">
-              <button
+              <IconButton
+                size="sm"
+                variant="ghost"
                 aria-label="Tùy chọn bài viết"
+                aria-expanded={showMenu}
+                aria-haspopup="menu"
                 onClick={() => setShowMenu(p => !p)}
-                className="w-8 h-8 rounded-full hover:bg-slate-900/[0.06] flex items-center justify-center transition-colors text-[#526075] hover:text-[#0F172A]"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
                 </svg>
-              </button>
+              </IconButton>
 
               {showMenu && (
-                <div className="absolute right-0 top-full mt-1.5 w-60 glass-dropdown rounded-2xl p-1.5 z-20 animate-glass-dropdown">
+                <div
+                  role="menu"
+                  onKeyDown={(e) => { if (e.key === "Escape") setShowMenu(false); }}
+                  className="absolute right-0 top-full mt-1.5 w-60 glass-dropdown rounded-2xl p-1.5 z-20 animate-glass-dropdown"
+                >
                   <button
+                    type="button"
+                    role="menuitem"
                     className="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-[#0F172A] hover:bg-slate-900/[0.05] transition-colors"
                     onClick={() => { setShowHistory(true); setShowMenu(false); }}
                   >
                     Lịch sử chỉnh sửa
                   </button>
                   <button
+                    type="button"
+                    role="menuitem"
                     disabled={postBusy} onClick={handleSavePost}
                     className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-slate-900/[0.05] transition-colors text-sm text-[#0F172A] font-medium"
                   >
-                    <svg className="w-4 h-4 text-[#526075]" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-[#526075]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/>
                     </svg>
                     Lưu bài viết
@@ -472,10 +494,12 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
                     <>
                       <hr className="my-1 glass-divider" />
                       <button
+                        type="button"
+                        role="menuitem"
                         onClick={() => { setShowEditModal(true); setShowMenu(false); }}
                         className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-slate-900/[0.05] transition-colors text-sm text-[#0F172A] font-medium"
                       >
-                        <svg className="w-4 h-4 text-[#526075]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                        <svg className="w-4 h-4 text-[#526075]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                         </svg>
                         Chỉnh sửa bài viết
@@ -484,10 +508,12 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
                   )}
                   {canDelete && (
                     <button
+                      type="button"
+                      role="menuitem"
                       onClick={() => { setShowDeleteModal(true); setShowMenu(false); }}
                       className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-red-500/[0.08] transition-colors text-sm text-[#DC2626] font-medium"
                     >
-                      <svg className="w-4 h-4 text-[#DC2626]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 text-[#DC2626]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                       </svg>
                       Xóa bài viết
@@ -536,18 +562,21 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
               {/* Reaction floating picker */}
               {showReactionPicker && (
                 <div className="absolute bottom-full left-[-10px] w-max pb-1.5 z-20 animate-glass-dropdown">
-                  <div className="glass-modal rounded-full px-2.5 py-1.5 flex gap-1.5">
-                    {REACTIONS.map(r => (
+                  <div className="glass-modal rounded-full px-3 py-1.5 flex gap-2">
+                    {REACTIONS.map((r, idx) => (
                       <button
                         key={r.key}
+                        type="button"
+                        aria-label={r.label}
                         onClick={(e) => { e.stopPropagation(); pickReaction(r.key); }}
                         title={r.label}
-                        className="flex flex-col items-center gap-0.5 group/r hover:bg-transparent"
+                        style={{ ["--stagger-index" as string]: idx }}
+                        className="relative flex flex-col items-center gap-0.5 group/r rounded-full p-0.5 animate-reaction-item"
                       >
-                        <span className="text-2xl transform group-hover/r:scale-125 group-hover/r:-translate-y-2 transition-all duration-150 origin-bottom">
+                        <span className="text-2xl transform group-hover/r:scale-125 group-hover/r:-translate-y-2 group-active/r:scale-95 transition-transform duration-150 origin-bottom">
                           <FacebookEmoji unified={r.unified} size={32} />
                         </span>
-                        <span className="absolute -top-7 text-[10px] font-bold text-white bg-slate-900/85 px-1.5 py-0.5 rounded-full opacity-0 group-hover/r:opacity-100 transition-opacity whitespace-nowrap">
+                        <span className="absolute -top-7 text-[10px] font-bold text-white bg-slate-900/85 px-1.5 py-0.5 rounded-full opacity-0 group-hover/r:opacity-100 group-focus-visible/r:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                           {r.label}
                         </span>
                       </button>
@@ -562,14 +591,16 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
                 aria-pressed={!!myReaction}
                 title={currentReaction?.label ?? "Thích · Di chuột để chọn cảm xúc"}
                 onClick={handleLikeClick}
-                className={`flex min-h-9 items-center gap-1.5 px-2.5 py-1.5 hover:bg-slate-900/[0.05] rounded-xl font-medium transition-colors ${
+                className={`flex min-h-10 sm:min-h-9 items-center gap-1.5 px-3 py-1.5 hover:bg-slate-900/[0.05] active:scale-[0.95] rounded-xl font-medium transition-[background-color,color,transform] duration-150 ${
                   currentReaction ? currentReaction.color : "text-[#526075] hover:text-[#0F172A]"
                 } text-xs focus-visible:outline-2 focus-visible:outline-[#0F62FE]`}
               >
                 {currentReaction ? (
-                  <FacebookEmoji unified={currentReaction.unified} size={20} />
+                  <span key={currentReaction.key} className="inline-flex animate-reaction-pop">
+                    <FacebookEmoji unified={currentReaction.unified} size={20} />
+                  </span>
                 ) : (
-                  <svg className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.85} viewBox="0 0 24 24">
+                  <svg className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.85} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
                   </svg>
                 )}
@@ -603,29 +634,36 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
       )}
 
       {showDeleteModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center glass-scrim p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`delete-post-title-${post.id}`}
+          onKeyDown={(e) => { if (e.key === "Escape") setShowDeleteModal(false); }}
+          onClick={(e) => { if (e.target === e.currentTarget) setShowDeleteModal(false); }}
+          className="fixed inset-0 z-[60] flex items-center justify-center glass-scrim p-4"
+        >
           <div className="w-full max-w-[460px] glass-modal rounded-3xl animate-glass-modal overflow-hidden">
             <div className="flex items-center justify-between border-b glass-divider px-5 py-4">
-              <h3 className="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">Xóa bài viết?</h3>
-              <button
-                onClick={() => setShowDeleteModal(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full glass-icon-orb"
-              >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-              </button>
+              <h3 id={`delete-post-title-${post.id}`} className="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">Xóa bài viết?</h3>
+              <IconButton size="sm" variant="orb" aria-label="Đóng hộp thoại xóa bài viết" onClick={() => setShowDeleteModal(false)}>
+                <CloseIcon className="w-4 h-4" />
+              </IconButton>
             </div>
             <div className="p-5 text-[#526075] text-[14.5px] leading-relaxed">
               Bạn có chắc chắn muốn xóa bài viết này không? Bài viết sẽ bị gỡ vĩnh viễn khỏi trang cá nhân của bạn.
             </div>
             <div className="flex items-center justify-end gap-2.5 border-t glass-divider px-5 py-3.5">
               <button
+                type="button"
                 onClick={() => setShowDeleteModal(false)}
                 className="rounded-xl px-5 py-2 text-sm font-semibold glass-btn-secondary"
               >
                 Hủy
               </button>
               <button
+                type="button"
                 disabled={postBusy}
+                aria-busy={postBusy || undefined}
                 onClick={async () => {
                   if (postAction.current) return;
                   postAction.current = true; setPostBusy(true);
@@ -633,7 +671,7 @@ const Post = memo(function Post({ post, isModal = false, context = "feed", prese
                   catch { /* Provider displays the failure; keep confirmation open for retry. */ }
                   finally { postAction.current = false; setPostBusy(false); }
                 }}
-                className="rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] px-7 py-2 text-sm font-semibold text-white shadow-sm transition-colors disabled:opacity-60"
+                className="rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:scale-[0.97] px-7 py-2 text-sm font-semibold text-white shadow-sm transition-[background-color,transform] duration-150 disabled:opacity-60"
               >
                 {postBusy ? "Đang xóa…" : "Xóa"}
               </button>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Post } from "@/types";
 import { getMediaUrl, uploadPostMedia } from "@/services/mediaService";
 import MediaImage from "./MediaImage";
+import IconButton, { CloseIcon } from "@/components/ui/IconButton";
 
 type Attachment = { key: string; mediaId?: string; file?: File; preview?: string; type: string; name: string;
   status: "queued" | "uploading" | "processing" | "ready" | "error" | "cancelled"; percent: number; error?: string };
@@ -105,8 +106,16 @@ export default function PostAttachments({ manager, disabled }: { manager: Return
     onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); setDragging(true); } }}
     onDragLeave={event => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
     onDrop={event => { event.preventDefault(); event.stopPropagation(); setDragging(false); if (!disabled && event.dataTransfer.files.length) manager.add(event.dataTransfer.files); }}>
-    <div className={`flex items-center gap-2 p-3 text-sm ${manager.items.length && !editing ? "absolute left-0 top-0 z-10" : "justify-between"}`}><button type="button" disabled={disabled} onClick={() => setEditing(!editing)} className="rounded-xl bg-white/90 backdrop-blur-sm border border-slate-900/10 px-3 py-1.5 font-semibold text-[#0F172A] shadow-xs">✎ {editing ? "Xong" : "Chỉnh sửa"}</button>{editing && <span className="text-xs font-semibold text-[#526075]">{manager.items.length}/30</span>}
-      <button type="button" disabled={disabled || manager.items.length === 30} onClick={() => input.current?.click()} className={`rounded-xl glass-btn-soft px-3 py-1.5 font-semibold disabled:opacity-50 ${manager.items.length && !editing ? "hidden" : ""}`}>Thêm tệp</button></div>
+    <div className={`flex items-center gap-2 p-3 text-sm ${manager.items.length && !editing ? "absolute left-0 top-0 z-10" : "justify-between"}`}>
+      <button type="button" disabled={disabled} onClick={() => setEditing(!editing)} className="inline-flex items-center gap-1.5 min-h-9 rounded-xl bg-white/92 hover:bg-white active:scale-[0.97] backdrop-blur-sm border border-slate-900/12 px-3 py-1.5 font-semibold text-[#0F172A] shadow-xs transition-[background-color,transform] duration-150">
+        <svg className="w-3.5 h-3.5 text-[#526075]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        {editing ? "Xong" : "Chỉnh sửa"}
+      </button>
+      {editing && <span className="text-xs font-semibold text-[#526075]">{manager.items.length}/30</span>}
+      <button type="button" disabled={disabled || manager.items.length === 30} onClick={() => input.current?.click()} className={`min-h-9 rounded-xl glass-btn-soft px-3.5 py-1.5 font-semibold disabled:opacity-50 ${manager.items.length && !editing ? "hidden" : ""}`}>Thêm tệp</button>
+    </div>
     <input ref={input} aria-label="Chọn ảnh hoặc video" className="hidden" type="file" multiple accept={[...allowed].join(",")} disabled={disabled}
       onChange={event => { if (event.target.files) manager.add(event.target.files); event.target.value = ""; }} />
     {!manager.items.length && <button type="button" disabled={disabled} onClick={() => input.current?.click()} className="flex min-h-28 w-full flex-col items-center justify-center gap-1 bg-slate-900/[0.03] hover:bg-slate-900/[0.05] transition-colors p-4 text-sm text-[#0F172A]"><strong>Thêm ảnh hoặc video</strong><span className="text-[#526075]">Chọn nhiều tệp hoặc kéo thả vào đây</span></button>}
@@ -118,15 +127,30 @@ export default function PostAttachments({ manager, disabled }: { manager: Return
       <div className={`relative overflow-hidden bg-slate-900/[0.05] ${manager.items.length === 1 ? "" : "aspect-square"}`}>
         {item.type === "VIDEO" ? item.preview ? <video src={item.preview} controls playsInline preload="metadata" draggable={false} className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} /> : <MediaImage src={`${getMediaUrl(item.mediaId!)}?poster=true`} alt="Video đã đăng" className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} />
           : <MediaImage src={item.preview ?? getMediaUrl(item.mediaId!)} alt={item.name} draggable={false} className={manager.items.length === 1 ? "max-h-[470px] w-full object-contain" : "h-full w-full object-cover"} />}
-        <button type="button" aria-label={`Xóa tệp ${index + 1}`} disabled={disabled} onClick={() => manager.remove(item.key)} className="absolute right-1.5 top-1.5 size-7 rounded-full bg-white/90 text-base text-[#0F172A] shadow-sm">×</button>
+        <IconButton
+          size="xs"
+          variant="subtle"
+          aria-label={`Xóa tệp ${index + 1}`}
+          disabled={disabled}
+          onClick={() => manager.remove(item.key)}
+          className="absolute right-2 top-2"
+        >
+          <CloseIcon className="w-3.5 h-3.5" />
+        </IconButton>
         {item.type === "VIDEO" && <span className="absolute bottom-1.5 left-1.5 rounded-md bg-slate-950/70 px-1.5 py-0.5 text-[11px] font-medium text-white">Video</span>}
       </div>
-      <div className="space-y-1 text-xs">{editing && <p className="truncate px-2 text-[#0F172A]" title={item.name}>{item.name}</p>}
+      <div className="space-y-1 text-xs">{editing && <p className="truncate px-2 pt-1 text-[#0F172A]" title={item.name}>{item.name}</p>}
         <p aria-live="polite" className={item.status === "queued" || item.status === "ready" ? "sr-only" : "px-2 py-1 text-[#526075]"}>{item.status === "ready" ? "Sẵn sàng" : item.status === "processing" ? "Đang xử lý…" : item.status === "queued" ? "Đang chờ…" : item.status === "uploading" ? `Đang tải ${item.percent}%` : item.status === "cancelled" ? "Đã hủy" : "Không tải được tệp"}</p>
-        {(item.status === "uploading" || item.status === "processing") && <><progress aria-label={`Tiến độ ${item.name}`} value={item.percent} max={100} className="w-full accent-[#0F62FE]" /><button type="button" onClick={() => manager.cancel(item.key)} className="px-2 text-[#0F62FE] font-semibold">Hủy tải</button></>}
-        {(item.status === "error" || item.status === "cancelled") && <button type="button" onClick={() => manager.retry(item.key)} title={item.error} className="px-2 font-semibold text-[#0F62FE]">Thử lại</button>}
-        {editing && <div className="flex justify-between gap-1"><button type="button" aria-label={`Di chuyển tệp ${index + 1} lên trước`} disabled={disabled || index === 0} onClick={() => manager.move(item.key, index - 1)} className="px-2 py-1 disabled:opacity-30">←</button>
-          <button type="button" aria-label={`Di chuyển tệp ${index + 1} ra sau`} disabled={disabled || index === manager.items.length - 1} onClick={() => manager.move(item.key, index + 1)} className="px-2 py-1 disabled:opacity-30">→</button></div>}
+        {(item.status === "uploading" || item.status === "processing") && <><progress aria-label={`Tiến độ ${item.name}`} value={item.percent} max={100} className="w-full accent-[#0F62FE]" /><button type="button" onClick={() => manager.cancel(item.key)} className="px-2.5 py-1 rounded-lg text-[#0F62FE] font-semibold hover:bg-[#0F62FE]/10 transition-colors">Hủy tải</button></>}
+        {(item.status === "error" || item.status === "cancelled") && <button type="button" onClick={() => manager.retry(item.key)} title={item.error} className="px-2.5 py-1 rounded-lg font-semibold text-[#0F62FE] hover:bg-[#0F62FE]/10 transition-colors">Thử lại</button>}
+        {editing && <div className="flex justify-between gap-2 px-1.5 pb-1.5 pt-0.5">
+          <IconButton size="xs" variant="ghost" aria-label={`Di chuyển tệp ${index + 1} lên trước`} disabled={disabled || index === 0} onClick={() => manager.move(item.key, index - 1)}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          </IconButton>
+          <IconButton size="xs" variant="ghost" aria-label={`Di chuyển tệp ${index + 1} ra sau`} disabled={disabled || index === manager.items.length - 1} onClick={() => manager.move(item.key, index + 1)}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </IconButton>
+        </div>}
       </div>
     </li>)}</ol>
     {manager.error && <p role="alert" className="mt-2 px-3 pb-2 text-sm text-[#B42318]">{manager.error}</p>}

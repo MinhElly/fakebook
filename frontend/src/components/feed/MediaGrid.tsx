@@ -35,8 +35,12 @@ export default function MediaGrid({ mediaIds = [], images = [], media = [], onOp
           {media.find(item => item.id === mediaIds[index])?.mediaType === "VIDEO" ? (
             <>
               <MediaImage src={`${url}?poster=true`} alt={`Video ${index + 1}`} loading="lazy" draggable={false} className="h-full w-full object-cover" />
-              <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-slate-950/25 text-white">
-                <span className="flex size-12 items-center justify-center rounded-full bg-white/85 text-[#0F172A] shadow-lg backdrop-blur-sm">▶</span>
+              <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-slate-950/25 text-white transition-colors duration-150">
+                <span className="flex size-12 items-center justify-center rounded-full bg-white/90 text-[#0F172A] shadow-lg backdrop-blur-sm">
+                  <svg className="size-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
               </span>
             </>
           ) : (
