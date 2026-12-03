@@ -19,5 +19,5 @@ export default function PresenceText({ presence, hideUnknown = false }: { presen
     return () => clearInterval(timer);
   }, []);
   if (hideUnknown && presence.status === "unknown") return null;
-  return <span className="block text-xs font-normal text-[#65676B]">{presenceLabel(presence, Math.max(now, Date.now()))}</span>;
+  return <span className="block text-xs font-normal text-[#526075]">{presenceLabel(presence, Math.max(now, Date.now()))}</span>;
 }

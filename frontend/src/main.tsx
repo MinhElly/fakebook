@@ -16,6 +16,6 @@ loadRuntimeConfig()
     )
   })
   .catch(error => {
-    root.render(<main role="alert" className="p-6"><p>Không thể khởi động ứng dụng. Vui lòng thử lại.</p><button className="mt-3 text-[#1877F2]" onClick={() => window.location.reload()}>Thử lại</button></main>)
+    root.render(<main role="alert" className="p-6 text-[#0F172A]"><p>Không thể khởi động ứng dụng. Vui lòng thử lại.</p><button className="mt-3 font-semibold text-[#0F62FE] hover:underline" onClick={() => window.location.reload()}>Thử lại</button></main>)
     console.error(error)
   })

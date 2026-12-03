@@ -18,12 +18,10 @@ export default function MainLayout() {
     return <SplashScreen />;
   }
 
-
-
   return (
-    <div className="min-h-screen bg-[#F0F2F5]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div className="min-h-screen glass-canvas text-[#0F172A]">
       <NavBar />
-      <div className="pt-14">
+      <div className="pt-16">
         <Outlet />
       </div>
 

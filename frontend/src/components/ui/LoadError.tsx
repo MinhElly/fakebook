@@ -8,13 +8,13 @@ export default function LoadError({
   return (
     <p
       role="alert"
-      className="my-3 rounded-lg bg-white p-3 text-sm text-[#B42318]"
+      className="my-3 rounded-2xl glass-card border-red-200/80 bg-red-50/75 px-4 py-3 text-sm text-[#B42318] flex items-center justify-between gap-3"
     >
-      {message}{" "}
+      <span>{message}</span>
       <button
         type="button"
         onClick={onRetry}
-        className="font-semibold text-[#1877F2] underline focus-visible:outline-2"
+        className="shrink-0 font-semibold text-[#0F62FE] underline hover:no-underline focus-visible:outline-2 focus-visible:outline-[#0F62FE] rounded"
       >
         Thử lại
       </button>
