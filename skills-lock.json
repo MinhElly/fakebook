@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "spec-driven-development": {
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "computedHash": "e560111a2823150a1be6d5a264cd3449dbdb9c67de011eea29204b4dee438e58",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f",
+      "computedHash": "b4f1a766c13496140a75cae913925c22398f393cf068de5aba80c30f526ae327",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
