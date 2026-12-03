@@ -99,29 +99,29 @@ patches:
 images:
   - name: fakebook-gateway
     newName: ghcr.io/minhelly/fakebook-gateway
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:4cbe5d82dc864ab1d494dd1ee3e94f3d55bcdf667a9daa8fa01a9e711c41cba9
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:81961193e9040b30e46c06ad61cc3d5a46bafc6d3d5f59685ad60a9109fbea4c
   - name: fakebook-userservice
     newName: ghcr.io/minhelly/fakebook-userservice
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:940a284527f566e0ac6b3487c2dc27ecb752783cd6b0db3704efca9bea1fd56f
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:ae7a26576f98ce219f582a4e506f7a2db6381d5ab7adb1f43baa462b5e4e0297
   - name: fakebook-postservice
     newName: ghcr.io/minhelly/fakebook-postservice
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:f6b966b9c6501d2a3ec0c8ca0b001d1b87c0fdc009a9177ce9190fb64ff94aac
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:6fede2c61b09aba6b446960028a9c04872146023880547fb7915a414032be4c7
   - name: fakebook-mediaservice
     newName: ghcr.io/minhelly/fakebook-mediaservice
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:1a39223ba9f934bb78b5be9a79475f12244a3d8a9847b89cd4c144a2dd9fe70d
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:2d8bcf295499576b51a48708bb3fa7b14717177b8d92cfd7f9ab4ce3e39436e9
   - name: fakebook-commentservice
     newName: ghcr.io/minhelly/fakebook-commentservice
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:4598ae0263c7eb04b27c586b87de22f24cc97dea7e10125b423554970607856b
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:7454d76def49fa427641544beccfd94399058b32036d5a1940c2f80f394d822c
   - name: fakebook-feedservice
     newName: ghcr.io/minhelly/fakebook-feedservice
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:bc1404d778027f8cdb63bdf6c858c08cabef77a350f5dc436f556e994c56971f
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:338e3623279b34a9a80ee19e27479155e02cf136aa1d0db810efb22325937577
   - name: fakebook-frontend
     newName: ghcr.io/minhelly/fakebook-frontend
-    newTag: sha-78e33e9d080c37e3c69cfa4e82c4621588ee0989
-    digest: sha256:b837afbe5d88c080a70240c947b0494d38db89ea8cf8aa54c0d4c249e13f6ec5
+    newTag: sha-677c6bdc39707d097546febe1563b6b43af6d0b0
+    digest: sha256:b09108c3c25f52ebc07e1250b05e347b9abd197c2c19b102c1b94e83c24bb66e
