@@ -1,0 +1,478 @@
+[
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_api-design",
+    "skill_name": "api-design",
+    "path": "skills/api-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 13,
+      "numbered_steps": 0,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 271,
+      "approx_tokens": 1829
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_devops-scaffold",
+    "skill_name": "devops-scaffold",
+    "path": "skills/devops-scaffold/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 69.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 12,
+      "numbered_steps": 0,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 320,
+      "approx_tokens": 2480
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_http-resilience",
+    "skill_name": "http-resilience",
+    "path": "skills/http-resilience/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 7,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 188,
+      "approx_tokens": 1441
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_kafka-setup",
+    "skill_name": "kafka-setup",
+    "path": "skills/kafka-setup/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 13,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 356,
+      "approx_tokens": 2669
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_legacy-migration",
+    "skill_name": "legacy-migration",
+    "path": "skills/legacy-migration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 88.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 6,
+      "numbered_steps": 12,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 324,
+      "approx_tokens": 4415
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_mcp-server",
+    "skill_name": "mcp-server",
+    "path": "skills/mcp-server/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 84.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 10,
+      "numbered_steps": 2,
+      "bullet_items": 2,
+      "checkboxes": 0,
+      "line_count": 343,
+      "approx_tokens": 3913
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_otel-setup",
+    "skill_name": "otel-setup",
+    "path": "skills/otel-setup/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 69.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 10,
+      "numbered_steps": 0,
+      "bullet_items": 3,
+      "checkboxes": 0,
+      "line_count": 238,
+      "approx_tokens": 2291
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_pentest-audit",
+    "skill_name": "pentest-audit",
+    "path": "skills/pentest-audit/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 7,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 161,
+      "approx_tokens": 1418
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_rabbitmq-setup",
+    "skill_name": "rabbitmq-setup",
+    "path": "skills/rabbitmq-setup/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 12,
+      "numbered_steps": 0,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 341,
+      "approx_tokens": 2433
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_redis-setup",
+    "skill_name": "redis-setup",
+    "path": "skills/redis-setup/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 16,
+      "numbered_steps": 0,
+      "bullet_items": 1,
+      "checkboxes": 0,
+      "line_count": 391,
+      "approx_tokens": 3734
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_security-hardening",
+    "skill_name": "security-hardening",
+    "path": "skills/security-hardening/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 8,
+      "numbered_steps": 0,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 253,
+      "approx_tokens": 1719
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-ai-chat",
+    "skill_name": "spring-ai-chat",
+    "path": "skills/spring-ai-chat/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 8,
+      "numbered_steps": 0,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 196,
+      "approx_tokens": 1436
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-ai-rag",
+    "skill_name": "spring-ai-rag",
+    "path": "skills/spring-ai-rag/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 17,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 424,
+      "approx_tokens": 4096
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-data-jpa",
+    "skill_name": "spring-data-jpa",
+    "path": "skills/spring-data-jpa/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 13,
+      "numbered_steps": 0,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 330,
+      "approx_tokens": 2430
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-scaffold",
+    "skill_name": "spring-scaffold",
+    "path": "skills/spring-scaffold/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 88.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 6,
+      "numbered_steps": 0,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 435,
+      "approx_tokens": 5878
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-security",
+    "skill_name": "spring-security",
+    "path": "skills/spring-security/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 76.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 11,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 315,
+      "approx_tokens": 2563
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "Dancan254__spring-boot-skills__skills_spring-testing",
+    "skill_name": "spring-testing",
+    "path": "skills/spring-testing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 70.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 12.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 9,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 242,
+      "approx_tokens": 2421
+    },
+    "validation_status": "VALID"
+  }
+]

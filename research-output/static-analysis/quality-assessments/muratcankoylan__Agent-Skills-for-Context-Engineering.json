@@ -1,0 +1,730 @@
+[
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_advanced-evaluation",
+    "skill_name": "advanced-evaluation",
+    "path": "skills/advanced-evaluation/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 36,
+      "code_blocks": 13,
+      "numbered_steps": 38,
+      "bullet_items": 38,
+      "checkboxes": 0,
+      "line_count": 409,
+      "approx_tokens": 4347
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_bdi-mental-states",
+    "skill_name": "bdi-mental-states",
+    "path": "skills/bdi-mental-states/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 14,
+      "numbered_steps": 23,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 373,
+      "approx_tokens": 4524
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_compaction-control-profiling",
+    "skill_name": "compaction-control-profiling",
+    "path": "skills/compaction-control-profiling/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 4,
+      "numbered_steps": 35,
+      "bullet_items": 42,
+      "checkboxes": 0,
+      "line_count": 288,
+      "approx_tokens": 6661
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-compression",
+    "skill_name": "context-compression",
+    "path": "skills/context-compression/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 2,
+      "numbered_steps": 38,
+      "bullet_items": 55,
+      "checkboxes": 0,
+      "line_count": 283,
+      "approx_tokens": 4765
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-degradation",
+    "skill_name": "context-degradation",
+    "path": "skills/context-degradation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 4,
+      "numbered_steps": 19,
+      "bullet_items": 34,
+      "checkboxes": 0,
+      "line_count": 236,
+      "approx_tokens": 4843
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-fundamentals",
+    "skill_name": "context-fundamentals",
+    "path": "skills/context-fundamentals/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 1,
+      "numbered_steps": 25,
+      "bullet_items": 27,
+      "checkboxes": 0,
+      "line_count": 210,
+      "approx_tokens": 4295
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-optimization",
+    "skill_name": "context-optimization",
+    "path": "skills/context-optimization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 4,
+      "numbered_steps": 24,
+      "bullet_items": 42,
+      "checkboxes": 0,
+      "line_count": 223,
+      "approx_tokens": 4121
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_evaluation",
+    "skill_name": "evaluation",
+    "path": "skills/evaluation/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 4,
+      "numbered_steps": 25,
+      "bullet_items": 44,
+      "checkboxes": 0,
+      "line_count": 286,
+      "approx_tokens": 4348
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_filesystem-context",
+    "skill_name": "filesystem-context",
+    "path": "skills/filesystem-context/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 10,
+      "numbered_steps": 26,
+      "bullet_items": 50,
+      "checkboxes": 0,
+      "line_count": 298,
+      "approx_tokens": 4107
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_harness-engineering",
+    "skill_name": "harness-engineering",
+    "path": "skills/harness-engineering/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 3,
+      "numbered_steps": 32,
+      "bullet_items": 45,
+      "checkboxes": 0,
+      "line_count": 234,
+      "approx_tokens": 2911
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_hosted-agents",
+    "skill_name": "hosted-agents",
+    "path": "skills/hosted-agents/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 1,
+      "numbered_steps": 27,
+      "bullet_items": 92,
+      "checkboxes": 0,
+      "line_count": 301,
+      "approx_tokens": 4504
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_instruction-surface-security",
+    "skill_name": "instruction-surface-security",
+    "path": "skills/instruction-surface-security/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 0,
+      "numbered_steps": 9,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 63,
+      "approx_tokens": 1970
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_latent-briefing",
+    "skill_name": "latent-briefing",
+    "path": "skills/latent-briefing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 1,
+      "numbered_steps": 16,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 167,
+      "approx_tokens": 3299
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_long-horizon-prompting",
+    "skill_name": "long-horizon-prompting",
+    "path": "skills/long-horizon-prompting/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 3,
+      "numbered_steps": 45,
+      "bullet_items": 63,
+      "checkboxes": 0,
+      "line_count": 335,
+      "approx_tokens": 8456
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_memory-systems",
+    "skill_name": "memory-systems",
+    "path": "skills/memory-systems/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 76.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 3,
+      "numbered_steps": 20,
+      "bullet_items": 33,
+      "checkboxes": 0,
+      "line_count": 229,
+      "approx_tokens": 4185
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_multi-agent-patterns",
+    "skill_name": "multi-agent-patterns",
+    "path": "skills/multi-agent-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 75.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 6,
+      "numbered_steps": 16,
+      "bullet_items": 34,
+      "checkboxes": 0,
+      "line_count": 267,
+      "approx_tokens": 4714
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_project-development",
+    "skill_name": "project-development",
+    "path": "skills/project-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 3,
+      "numbered_steps": 33,
+      "bullet_items": 75,
+      "checkboxes": 0,
+      "line_count": 304,
+      "approx_tokens": 4816
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_self-improvement-loops",
+    "skill_name": "self-improvement-loops",
+    "path": "skills/self-improvement-loops/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 3,
+      "numbered_steps": 34,
+      "bullet_items": 51,
+      "checkboxes": 0,
+      "line_count": 256,
+      "approx_tokens": 5687
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_self-managed-context",
+    "skill_name": "self-managed-context",
+    "path": "skills/self-managed-context/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 12.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 3,
+      "numbered_steps": 32,
+      "bullet_items": 44,
+      "checkboxes": 0,
+      "line_count": 281,
+      "approx_tokens": 6372
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_tool-design",
+    "skill_name": "tool-design",
+    "path": "skills/tool-design/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 4,
+      "numbered_steps": 50,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 296,
+      "approx_tokens": 5096
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__root",
+    "skill_name": "context-engineering-collection",
+    "path": "SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 140,
+      "approx_tokens": 3144
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__examples_book-sft-pipeline",
+    "skill_name": "book-sft-pipeline",
+    "path": "examples/book-sft-pipeline/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 64.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 43,
+      "code_blocks": 11,
+      "numbered_steps": 11,
+      "bullet_items": 37,
+      "checkboxes": 0,
+      "line_count": 380,
+      "approx_tokens": 3419
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__examples_digital-brain-skill",
+    "skill_name": "digital-brain",
+    "path": "examples/digital-brain-skill/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 63.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 4,
+      "numbered_steps": 30,
+      "bullet_items": 43,
+      "checkboxes": 0,
+      "line_count": 203,
+      "approx_tokens": 1793
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__examples_interleaved-thinking",
+    "skill_name": "reasoning-trace-optimizer",
+    "path": "examples/interleaved-thinking/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 69.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 10,
+      "numbered_steps": 12,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 221,
+      "approx_tokens": 1642
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__examples_interleaved-thinking_generated_skills_comprehensive-research-agent",
+    "skill_name": "comprehensive-research-agent",
+    "path": "examples/interleaved-thinking/generated_skills/comprehensive-research-agent/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 72.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 0,
+      "numbered_steps": 10,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 90,
+      "approx_tokens": 2155
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__template",
+    "skill_name": "skill-template",
+    "path": "template/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 3.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 1,
+      "numbered_steps": 5,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 118,
+      "approx_tokens": 1320
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  }
+]

@@ -1,0 +1,730 @@
+[
+  {
+    "skill_id": "addyosmani__agent-skills__skills_accessibility-engineering",
+    "skill_name": "accessibility-engineering",
+    "path": "skills/accessibility-engineering/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 1,
+      "numbered_steps": 18,
+      "bullet_items": 33,
+      "checkboxes": 10,
+      "line_count": 133,
+      "approx_tokens": 1951
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_api-and-interface-design",
+    "skill_name": "api-and-interface-design",
+    "path": "skills/api-and-interface-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 6.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 14,
+      "numbered_steps": 0,
+      "bullet_items": 39,
+      "checkboxes": 12,
+      "line_count": 369,
+      "approx_tokens": 3715
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_browser-testing-with-devtools",
+    "skill_name": "browser-testing-with-devtools",
+    "path": "skills/browser-testing-with-devtools/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 28,
+      "code_blocks": 9,
+      "numbered_steps": 28,
+      "bullet_items": 60,
+      "checkboxes": 12,
+      "line_count": 319,
+      "approx_tokens": 3509
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_ci-cd-and-automation",
+    "skill_name": "ci-cd-and-automation",
+    "path": "skills/ci-cd-and-automation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 90.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 14,
+      "numbered_steps": 0,
+      "bullet_items": 64,
+      "checkboxes": 7,
+      "line_count": 395,
+      "approx_tokens": 2838
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_code-review-and-quality",
+    "skill_name": "code-review-and-quality",
+    "path": "skills/code-review-and-quality/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 95.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 38,
+      "code_blocks": 9,
+      "numbered_steps": 22,
+      "bullet_items": 123,
+      "checkboxes": 32,
+      "line_count": 402,
+      "approx_tokens": 5393
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_code-simplification",
+    "skill_name": "code-simplification",
+    "path": "skills/code-simplification/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 10,
+      "numbered_steps": 7,
+      "bullet_items": 45,
+      "checkboxes": 9,
+      "line_count": 331,
+      "approx_tokens": 3417
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_constraint-driven-development",
+    "skill_name": "constraint-driven-development",
+    "path": "skills/constraint-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 92.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 11.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 6,
+      "numbered_steps": 15,
+      "bullet_items": 44,
+      "checkboxes": 10,
+      "line_count": 319,
+      "approx_tokens": 5538
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_context-engineering",
+    "skill_name": "context-engineering",
+    "path": "skills/context-engineering/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 90.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 11.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 38,
+      "code_blocks": 11,
+      "numbered_steps": 15,
+      "bullet_items": 58,
+      "checkboxes": 6,
+      "line_count": 353,
+      "approx_tokens": 3741
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_debugging-and-error-recovery",
+    "skill_name": "debugging-and-error-recovery",
+    "path": "skills/debugging-and-error-recovery/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 92.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 30,
+      "code_blocks": 13,
+      "numbered_steps": 6,
+      "bullet_items": 34,
+      "checkboxes": 6,
+      "line_count": 300,
+      "approx_tokens": 2700
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_deprecation-and-migration",
+    "skill_name": "deprecation-and-migration",
+    "path": "skills/deprecation-and-migration/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 8,
+      "numbered_steps": 23,
+      "bullet_items": 39,
+      "checkboxes": 10,
+      "line_count": 252,
+      "approx_tokens": 3182
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_documentation-and-adrs",
+    "skill_name": "documentation-and-adrs",
+    "path": "skills/documentation-and-adrs/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 94.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 43,
+      "code_blocks": 10,
+      "numbered_steps": 7,
+      "bullet_items": 72,
+      "checkboxes": 9,
+      "line_count": 320,
+      "approx_tokens": 3140
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_doubt-driven-development",
+    "skill_name": "doubt-driven-development",
+    "path": "skills/doubt-driven-development/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 93.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 4,
+      "numbered_steps": 10,
+      "bullet_items": 63,
+      "checkboxes": 14,
+      "line_count": 245,
+      "approx_tokens": 4166
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_frontend-ui-engineering",
+    "skill_name": "frontend-ui-engineering",
+    "path": "skills/frontend-ui-engineering/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 98.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 13.5,
+      "verification_15": 15.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 13,
+      "numbered_steps": 4,
+      "bullet_items": 22,
+      "checkboxes": 8,
+      "line_count": 346,
+      "approx_tokens": 3135
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_git-workflow-and-versioning",
+    "skill_name": "git-workflow-and-versioning",
+    "path": "skills/git-workflow-and-versioning/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 86.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 11.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 50,
+      "code_blocks": 18,
+      "numbered_steps": 0,
+      "bullet_items": 48,
+      "checkboxes": 9,
+      "line_count": 355,
+      "approx_tokens": 3530
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_idea-refine",
+    "skill_name": "idea-refine",
+    "path": "skills/idea-refine/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 7.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 2,
+      "numbered_steps": 9,
+      "bullet_items": 62,
+      "checkboxes": 10,
+      "line_count": 195,
+      "approx_tokens": 2343
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_incremental-implementation",
+    "skill_name": "incremental-implementation",
+    "path": "skills/incremental-implementation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 95.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 9,
+      "numbered_steps": 5,
+      "bullet_items": 41,
+      "checkboxes": 12,
+      "line_count": 249,
+      "approx_tokens": 2332
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_interview-me",
+    "skill_name": "interview-me",
+    "path": "skills/interview-me/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 13.0,
+      "verification_15": 7.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 5,
+      "numbered_steps": 3,
+      "bullet_items": 56,
+      "checkboxes": 9,
+      "line_count": 235,
+      "approx_tokens": 3758
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_observability-and-instrumentation",
+    "skill_name": "observability-and-instrumentation",
+    "path": "skills/observability-and-instrumentation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 93.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 9,
+      "numbered_steps": 7,
+      "bullet_items": 31,
+      "checkboxes": 9,
+      "line_count": 238,
+      "approx_tokens": 3472
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_performance-optimization",
+    "skill_name": "performance-optimization",
+    "path": "skills/performance-optimization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 6,
+      "numbered_steps": 5,
+      "bullet_items": 45,
+      "checkboxes": 13,
+      "line_count": 267,
+      "approx_tokens": 4151
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_planning-and-task-breakdown",
+    "skill_name": "planning-and-task-breakdown",
+    "path": "skills/planning-and-task-breakdown/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 92.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 6,
+      "numbered_steps": 4,
+      "bullet_items": 62,
+      "checkboxes": 27,
+      "line_count": 259,
+      "approx_tokens": 2648
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_security-and-hardening",
+    "skill_name": "security-and-hardening",
+    "path": "skills/security-and-hardening/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 72,
+      "checkboxes": 12,
+      "line_count": 216,
+      "approx_tokens": 4391
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_shipping-and-launch",
+    "skill_name": "shipping-and-launch",
+    "path": "skills/shipping-and-launch/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 94.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 13.5,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 30,
+      "code_blocks": 8,
+      "numbered_steps": 21,
+      "bullet_items": 84,
+      "checkboxes": 49,
+      "line_count": 336,
+      "approx_tokens": 2835
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_source-driven-development",
+    "skill_name": "source-driven-development",
+    "path": "skills/source-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 8,
+      "numbered_steps": 0,
+      "bullet_items": 50,
+      "checkboxes": 9,
+      "line_count": 217,
+      "approx_tokens": 2507
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_spec-driven-development",
+    "skill_name": "spec-driven-development",
+    "path": "skills/spec-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 94.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 34,
+      "code_blocks": 9,
+      "numbered_steps": 18,
+      "bullet_items": 53,
+      "checkboxes": 11,
+      "line_count": 307,
+      "approx_tokens": 4217
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_test-driven-development",
+    "skill_name": "test-driven-development",
+    "path": "skills/test-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 95.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 15,
+      "numbered_steps": 9,
+      "bullet_items": 29,
+      "checkboxes": 6,
+      "line_count": 400,
+      "approx_tokens": 4189
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "addyosmani__agent-skills__skills_using-agent-skills",
+    "skill_name": "using-agent-skills",
+    "path": "skills/using-agent-skills/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 3,
+      "numbered_steps": 37,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 194,
+      "approx_tokens": 2492
+    },
+    "validation_status": "VALID"
+  }
+]

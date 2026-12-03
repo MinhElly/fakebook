@@ -1,0 +1,422 @@
+[
+  {
+    "skill_id": "obra__superpowers__skills_brainstorming",
+    "skill_name": "brainstorming",
+    "path": "skills/brainstorming/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 26,
+      "checkboxes": 0,
+      "line_count": 316,
+      "approx_tokens": 3797
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_diagnosing-superpowers",
+    "skill_name": "diagnosing-superpowers",
+    "path": "skills/diagnosing-superpowers/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 7,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 120,
+      "approx_tokens": 1730
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_dispatching-parallel-agents",
+    "skill_name": "dispatching-parallel-agents",
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 4,
+      "numbered_steps": 13,
+      "bullet_items": 27,
+      "checkboxes": 0,
+      "line_count": 167,
+      "approx_tokens": 1513
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_executing-plans",
+    "skill_name": "executing-plans",
+    "path": "skills/executing-plans/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 323,
+      "approx_tokens": 4564
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_finishing-a-development-branch",
+    "skill_name": "finishing-a-development-branch",
+    "path": "skills/finishing-a-development-branch/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 81.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 13,
+      "numbered_steps": 8,
+      "bullet_items": 3,
+      "checkboxes": 0,
+      "line_count": 225,
+      "approx_tokens": 1932
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_receiving-code-review",
+    "skill_name": "receiving-code-review",
+    "path": "skills/receiving-code-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 12,
+      "numbered_steps": 15,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 205,
+      "approx_tokens": 1541
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_requesting-code-review",
+    "skill_name": "requesting-code-review",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 66.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 95,
+      "approx_tokens": 742
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_subagent-driven-development",
+    "skill_name": "subagent-driven-development",
+    "path": "skills/subagent-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 76.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 27,
+      "checkboxes": 0,
+      "line_count": 339,
+      "approx_tokens": 4906
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_systematic-debugging",
+    "skill_name": "systematic-debugging",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 3,
+      "numbered_steps": 22,
+      "bullet_items": 101,
+      "checkboxes": 0,
+      "line_count": 283,
+      "approx_tokens": 2376
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_test-driven-development",
+    "skill_name": "test-driven-development",
+    "path": "skills/test-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 13,
+      "numbered_steps": 0,
+      "bullet_items": 48,
+      "checkboxes": 8,
+      "line_count": 330,
+      "approx_tokens": 2389
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_using-git-worktrees",
+    "skill_name": "using-git-worktrees",
+    "path": "skills/using-git-worktrees/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 13.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 8,
+      "numbered_steps": 3,
+      "bullet_items": 2,
+      "checkboxes": 0,
+      "line_count": 167,
+      "approx_tokens": 1700
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_using-superpowers",
+    "skill_name": "using-superpowers",
+    "path": "skills/using-superpowers/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 64.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 3.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 65,
+      "approx_tokens": 795
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_verification-before-completion",
+    "skill_name": "verification-before-completion",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 91.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 12.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 7,
+      "numbered_steps": 5,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 120,
+      "approx_tokens": 899
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_writing-plans",
+    "skill_name": "writing-plans",
+    "path": "skills/writing-plans/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 4,
+      "numbered_steps": 0,
+      "bullet_items": 28,
+      "checkboxes": 5,
+      "line_count": 204,
+      "approx_tokens": 2579
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "obra__superpowers__skills_writing-skills",
+    "skill_name": "writing-skills",
+    "path": "skills/writing-skills/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 89.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 39,
+      "code_blocks": 6,
+      "numbered_steps": 13,
+      "bullet_items": 80,
+      "checkboxes": 27,
+      "line_count": 399,
+      "approx_tokens": 4174
+    },
+    "validation_status": "VALID"
+  }
+]

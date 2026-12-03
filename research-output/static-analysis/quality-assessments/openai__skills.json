@@ -1,0 +1,1234 @@
+[
+  {
+    "skill_id": "openai__skills__skills_curated_aspnet-core",
+    "skill_name": "aspnet-core",
+    "path": "skills/.curated/aspnet-core/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 7,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 61,
+      "approx_tokens": 1401
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_chatgpt-apps",
+    "skill_name": "chatgpt-apps",
+    "path": "skills/.curated/chatgpt-apps/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 84.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 0,
+      "numbered_steps": 21,
+      "bullet_items": 138,
+      "checkboxes": 0,
+      "line_count": 320,
+      "approx_tokens": 4983
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_cli-creator",
+    "skill_name": "cli-creator",
+    "path": "skills/.curated/cli-creator/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 86.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 10,
+      "bullet_items": 39,
+      "checkboxes": 0,
+      "line_count": 160,
+      "approx_tokens": 2665
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_cloudflare-deploy",
+    "skill_name": "cloudflare-deploy",
+    "path": "skills/.curated/cloudflare-deploy/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 58.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 9,
+      "numbered_steps": 0,
+      "bullet_items": 4,
+      "checkboxes": 0,
+      "line_count": 224,
+      "approx_tokens": 1837
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_define-goal",
+    "skill_name": "define-goal",
+    "path": "skills/.curated/define-goal/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 38,
+      "checkboxes": 0,
+      "line_count": 99,
+      "approx_tokens": 1436
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-code-connect-components",
+    "skill_name": "figma-code-connect-components",
+    "path": "skills/.curated/figma-code-connect-components/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 6,
+      "numbered_steps": 35,
+      "bullet_items": 81,
+      "checkboxes": 0,
+      "line_count": 349,
+      "approx_tokens": 4272
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-create-design-system-rules",
+    "skill_name": "figma-create-design-system-rules",
+    "path": "skills/.curated/figma-create-design-system-rules/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 59,
+      "code_blocks": 20,
+      "numbered_steps": 42,
+      "bullet_items": 147,
+      "checkboxes": 0,
+      "line_count": 537,
+      "approx_tokens": 4689
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-create-new-file",
+    "skill_name": "figma-create-new-file",
+    "path": "skills/.curated/figma-create-new-file/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 1,
+      "numbered_steps": 2,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 68,
+      "approx_tokens": 695
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-generate-design",
+    "skill_name": "figma-generate-design",
+    "path": "skills/.curated/figma-generate-design/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 75.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 8,
+      "numbered_steps": 15,
+      "bullet_items": 40,
+      "checkboxes": 0,
+      "line_count": 341,
+      "approx_tokens": 5112
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-generate-library",
+    "skill_name": "figma-generate-library",
+    "path": "skills/.curated/figma-generate-library/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 82.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 7,
+      "numbered_steps": 16,
+      "bullet_items": 38,
+      "checkboxes": 0,
+      "line_count": 314,
+      "approx_tokens": 4492
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-implement-design",
+    "skill_name": "figma-implement-design",
+    "path": "skills/.curated/figma-implement-design/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 82.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 34,
+      "code_blocks": 2,
+      "numbered_steps": 20,
+      "bullet_items": 56,
+      "checkboxes": 7,
+      "line_count": 258,
+      "approx_tokens": 2969
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma-use",
+    "skill_name": "figma-use",
+    "path": "skills/.curated/figma-use/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 5,
+      "numbered_steps": 31,
+      "bullet_items": 21,
+      "checkboxes": 16,
+      "line_count": 233,
+      "approx_tokens": 4487
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_figma",
+    "skill_name": "figma",
+    "path": "skills/.curated/figma/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 42,
+      "approx_tokens": 802
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_gh-address-comments",
+    "skill_name": "gh-address-comments",
+    "path": "skills/.curated/gh-address-comments/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 43.0,
+    "breakdown": {
+      "instruction_clarity_15": 6.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 25,
+      "approx_tokens": 325
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_gh-fix-ci",
+    "skill_name": "gh-fix-ci",
+    "path": "skills/.curated/gh-fix-ci/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 74.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 69,
+      "approx_tokens": 930
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_hatch-pet",
+    "skill_name": "hatch-pet",
+    "path": "skills/.curated/hatch-pet/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 25,
+      "numbered_steps": 10,
+      "bullet_items": 117,
+      "checkboxes": 0,
+      "line_count": 539,
+      "approx_tokens": 9457
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_jupyter-notebook",
+    "skill_name": "jupyter-notebook",
+    "path": "skills/.curated/jupyter-notebook/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 4,
+      "numbered_steps": 6,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 107,
+      "approx_tokens": 1065
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_linear",
+    "skill_name": "linear",
+    "path": "skills/.curated/linear/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 1,
+      "numbered_steps": 3,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 87,
+      "approx_tokens": 1259
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_migrate-to-codex",
+    "skill_name": "migrate-to-codex",
+    "path": "skills/.curated/migrate-to-codex/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 4,
+      "numbered_steps": 16,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 114,
+      "approx_tokens": 2010
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_netlify-deploy",
+    "skill_name": "netlify-deploy",
+    "path": "skills/.curated/netlify-deploy/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 82.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 36,
+      "code_blocks": 10,
+      "numbered_steps": 14,
+      "bullet_items": 33,
+      "checkboxes": 0,
+      "line_count": 247,
+      "approx_tokens": 1808
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_notion-knowledge-capture",
+    "skill_name": "notion-knowledge-capture",
+    "path": "skills/.curated/notion-knowledge-capture/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 56,
+      "approx_tokens": 841
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_notion-meeting-intelligence",
+    "skill_name": "notion-meeting-intelligence",
+    "path": "skills/.curated/notion-meeting-intelligence/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 23,
+      "checkboxes": 0,
+      "line_count": 60,
+      "approx_tokens": 865
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_notion-research-documentation",
+    "skill_name": "notion-research-documentation",
+    "path": "skills/.curated/notion-research-documentation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 69.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 22,
+      "checkboxes": 0,
+      "line_count": 59,
+      "approx_tokens": 862
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_notion-spec-to-implementation",
+    "skill_name": "notion-spec-to-implementation",
+    "path": "skills/.curated/notion-spec-to-implementation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 58,
+      "approx_tokens": 889
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_openai-docs",
+    "skill_name": "openai-docs",
+    "path": "skills/.curated/openai-docs/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 1,
+      "numbered_steps": 24,
+      "bullet_items": 48,
+      "checkboxes": 0,
+      "line_count": 161,
+      "approx_tokens": 4615
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_pdf",
+    "skill_name": "pdf",
+    "path": "skills/.curated/pdf/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 4,
+      "numbered_steps": 4,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 67,
+      "approx_tokens": 646
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_playwright-interactive",
+    "skill_name": "playwright-interactive",
+    "path": "skills/.curated/playwright-interactive/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 31,
+      "code_blocks": 29,
+      "numbered_steps": 9,
+      "bullet_items": 115,
+      "checkboxes": 0,
+      "line_count": 693,
+      "approx_tokens": 8101
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_playwright",
+    "skill_name": "playwright",
+    "path": "skills/.curated/playwright/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 10,
+      "numbered_steps": 5,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 147,
+      "approx_tokens": 979
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_render-deploy",
+    "skill_name": "render-deploy",
+    "path": "skills/.curated/render-deploy/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 35,
+      "code_blocks": 26,
+      "numbered_steps": 21,
+      "bullet_items": 49,
+      "checkboxes": 0,
+      "line_count": 479,
+      "approx_tokens": 4514
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_screenshot",
+    "skill_name": "screenshot",
+    "path": "skills/.curated/screenshot/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 32,
+      "numbered_steps": 0,
+      "bullet_items": 35,
+      "checkboxes": 0,
+      "line_count": 267,
+      "approx_tokens": 2005
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_security-best-practices",
+    "skill_name": "security-best-practices",
+    "path": "skills/.curated/security-best-practices/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 3,
+      "checkboxes": 0,
+      "line_count": 86,
+      "approx_tokens": 2174
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_security-ownership-map",
+    "skill_name": "security-ownership-map",
+    "path": "skills/.curated/security-ownership-map/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 9,
+      "numbered_steps": 6,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 206,
+      "approx_tokens": 2234
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_security-threat-model",
+    "skill_name": "security-threat-model",
+    "path": "skills/.curated/security-threat-model/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 42,
+      "checkboxes": 0,
+      "line_count": 81,
+      "approx_tokens": 1409
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_sentry",
+    "skill_name": "sentry",
+    "path": "skills/.curated/sentry/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 10,
+      "numbered_steps": 3,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 120,
+      "approx_tokens": 982
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_speech",
+    "skill_name": "speech",
+    "path": "skills/.curated/speech/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 5,
+      "numbered_steps": 11,
+      "bullet_items": 48,
+      "checkboxes": 0,
+      "line_count": 144,
+      "approx_tokens": 1846
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_transcribe",
+    "skill_name": "transcribe",
+    "path": "skills/.curated/transcribe/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 6,
+      "numbered_steps": 5,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 81,
+      "approx_tokens": 728
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_vercel-deploy",
+    "skill_name": "vercel-deploy",
+    "path": "skills/.curated/vercel-deploy/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 68.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 5,
+      "numbered_steps": 3,
+      "bullet_items": 3,
+      "checkboxes": 0,
+      "line_count": 77,
+      "approx_tokens": 682
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_winui-app",
+    "skill_name": "winui-app",
+    "path": "skills/.curated/winui-app/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 93.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 2,
+      "numbered_steps": 20,
+      "bullet_items": 28,
+      "checkboxes": 0,
+      "line_count": 94,
+      "approx_tokens": 2841
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_curated_yeet",
+    "skill_name": "yeet",
+    "path": "skills/.curated/yeet/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 4,
+      "numbered_steps": 0,
+      "bullet_items": 35,
+      "checkboxes": 0,
+      "line_count": 132,
+      "approx_tokens": 1771
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_system_imagegen",
+    "skill_name": "imagegen",
+    "path": "skills/.system/imagegen/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 5,
+      "numbered_steps": 25,
+      "bullet_items": 104,
+      "checkboxes": 0,
+      "line_count": 279,
+      "approx_tokens": 4112
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_system_openai-docs",
+    "skill_name": "openai-docs",
+    "path": "skills/.system/openai-docs/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 1,
+      "numbered_steps": 24,
+      "bullet_items": 48,
+      "checkboxes": 0,
+      "line_count": 167,
+      "approx_tokens": 4728
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_system_plugin-creator",
+    "skill_name": "plugin-creator",
+    "path": "skills/.system/plugin-creator/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 7,
+      "numbered_steps": 4,
+      "bullet_items": 52,
+      "checkboxes": 0,
+      "line_count": 160,
+      "approx_tokens": 1634
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "openai__skills__skills_system_skill-creator",
+    "skill_name": "skill-creator",
+    "path": "skills/.system/skill-creator/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 9,
+      "numbered_steps": 25,
+      "bullet_items": 52,
+      "checkboxes": 0,
+      "line_count": 368,
+      "approx_tokens": 4720
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "openai__skills__skills_system_skill-installer",
+    "skill_name": "skill-installer",
+    "path": "skills/.system/skill-installer/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 58,
+      "approx_tokens": 824
+    },
+    "validation_status": "VALID"
+  }
+]

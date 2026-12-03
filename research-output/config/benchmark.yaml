@@ -1,0 +1,32 @@
+# Functional Benchmark Configuration
+version: "1.0"
+repetitions_per_condition: 3
+runtime: "Antigravity run_workflow (model=inherit)"
+fairness_controls:
+  - "Identical model and model version across Baseline and Skill-Enabled branches"
+  - "Identical disposable workspace copy per run (zero cross-run state leakage)"
+  - "Unmodified source SKILL.md verified by SHA-256 hash against source commit"
+  - "Automated transcript.jsonl verification: Skill-Enabled must read exact SKILL.md; Baseline must read 0 SKILL.md files"
+  - "Zero LLM-as-Judge primary scoring; 100% deterministic automated tests, mutation testing, SQLite execution, or Ground Truth matching"
+categories:
+  coding:
+    test_case_id: TC-CODING-01
+    weights: { public_tests_regression: 0.35, hidden_edge_cases: 0.50, full_task_success_bonus: 0.15 }
+  architecture:
+    test_case_id: TC-ARCH-01
+    weights: { flaw_recall: 0.45, file_evidence_accuracy: 0.15, design_invariant_coverage: 0.40, fp_penalty: "-3 per FP (max -12)" }
+  code-review:
+    test_case_id: TC-REVIEW-01
+    weights: { recall: 0.35, precision: 0.30, severity_accuracy: 0.20, actionability: 0.15 }
+  testing:
+    test_case_id: TC-TEST-01
+    weights: { test_pass_rate: 0.25, line_coverage: 0.20, mutation_score_15_mutants: 0.45, assertion_quality: 0.10 }
+  database:
+    test_case_id: TC-DB-01
+    weights: { query_correctness: 0.30, indexing_and_speedup: 0.20, migration_safety: 0.20, tx_atomicity_consistency: 0.30 }
+  frontend:
+    test_case_id: TC-FE-01
+    weights: { ten_automated_perf_a11y_responsive_state_checks: "10 points each (100 total)" }
+  context-optimization:
+    test_case_id: TC-CTX-01
+    weights: { task_a_cross_file_accuracy: 0.40, task_b_handoff_retention: 0.40, retention_gated_compression_efficiency: 0.20 }

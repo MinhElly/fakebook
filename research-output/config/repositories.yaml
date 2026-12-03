@@ -1,0 +1,61 @@
+# Target repositories for Agent Skill Research & Benchmark
+# Official Specification Reference: https://agentskills.io/specification
+
+specification_url: https://agentskills.io/specification
+repositories:
+  - id: addyosmani__agent-skills
+    owner: addyosmani
+    name: agent-skills
+    url: https://github.com/addyosmani/agent-skills
+  - id: obra__superpowers
+    owner: obra
+    name: superpowers
+    url: https://github.com/obra/superpowers
+  - id: mattpocock__skills
+    owner: mattpocock
+    name: skills
+    url: https://github.com/mattpocock/skills
+  - id: anthropics__skills
+    owner: anthropics
+    name: skills
+    url: https://github.com/anthropics/skills
+  - id: trailofbits__skills
+    owner: trailofbits
+    name: skills
+    url: https://github.com/trailofbits/skills
+  - id: wshobson__agents
+    owner: wshobson
+    name: agents
+    url: https://github.com/wshobson/agents
+  - id: vercel-labs__agent-skills
+    owner: vercel-labs
+    name: agent-skills
+    url: https://github.com/vercel-labs/agent-skills
+  - id: supabase__agent-skills
+    owner: supabase
+    name: agent-skills
+    url: https://github.com/supabase/agent-skills
+  - id: openai__skills
+    owner: openai
+    name: skills
+    url: https://github.com/openai/skills
+  - id: rrezartprebreza__spring-boot-skills
+    owner: rrezartprebreza
+    name: spring-boot-skills
+    url: https://github.com/rrezartprebreza/spring-boot-skills
+  - id: Dancan254__spring-boot-skills
+    owner: Dancan254
+    name: spring-boot-skills
+    url: https://github.com/Dancan254/spring-boot-skills
+  - id: DietrichGebert__ponytail
+    owner: DietrichGebert
+    name: ponytail
+    url: https://github.com/DietrichGebert/ponytail
+  - id: muratcankoylan__Agent-Skills-for-Context-Engineering
+    owner: muratcankoylan
+    name: Agent-Skills-for-Context-Engineering
+    url: https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering
+  - id: JuliusBrussee__caveman
+    owner: JuliusBrussee
+    name: caveman
+    url: https://github.com/JuliusBrussee/caveman

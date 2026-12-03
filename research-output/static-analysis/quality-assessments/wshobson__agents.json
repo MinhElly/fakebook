@@ -1,0 +1,5182 @@
+[
+  {
+    "skill_id": "wshobson__agents__plugins_accessibility-compliance_skills_screen-reader-testing",
+    "skill_name": "screen-reader-testing",
+    "path": "plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 7,
+      "numbered_steps": 3,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 245,
+      "approx_tokens": 1667
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_accessibility-compliance_skills_wcag-audit-patterns",
+    "skill_name": "wcag-audit-patterns",
+    "path": "plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 80,
+      "approx_tokens": 629
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_multi-reviewer-patterns",
+    "skill_name": "multi-reviewer-patterns",
+    "path": "plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 2,
+      "numbered_steps": 10,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 127,
+      "approx_tokens": 1327
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_parallel-debugging",
+    "skill_name": "parallel-debugging",
+    "path": "plugins/agent-teams/skills/parallel-debugging/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 1,
+      "numbered_steps": 4,
+      "bullet_items": 46,
+      "checkboxes": 5,
+      "line_count": 133,
+      "approx_tokens": 1220
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_parallel-feature-development",
+    "skill_name": "parallel-feature-development",
+    "path": "plugins/agent-teams/skills/parallel-feature-development/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 8,
+      "numbered_steps": 4,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 174,
+      "approx_tokens": 1700
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_task-coordination-strategies",
+    "skill_name": "task-coordination-strategies",
+    "path": "plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 5,
+      "numbered_steps": 15,
+      "bullet_items": 32,
+      "checkboxes": 0,
+      "line_count": 163,
+      "approx_tokens": 1191
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_team-communication-protocols",
+    "skill_name": "team-communication-protocols",
+    "path": "plugins/agent-teams/skills/team-communication-protocols/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 68.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 6,
+      "numbered_steps": 9,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 180,
+      "approx_tokens": 1880
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_agent-teams_skills_team-composition-patterns",
+    "skill_name": "team-composition-patterns",
+    "path": "plugins/agent-teams/skills/team-composition-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 1,
+      "numbered_steps": 5,
+      "bullet_items": 33,
+      "checkboxes": 0,
+      "line_count": 141,
+      "approx_tokens": 2073
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_api-scaffolding_skills_fastapi-templates",
+    "skill_name": "fastapi-templates",
+    "path": "plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 55.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 8.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 156,
+      "approx_tokens": 1109
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_avoid-ai-writing_skills_avoid-ai-writing",
+    "skill_name": "avoid-ai-writing",
+    "path": "plugins/avoid-ai-writing/skills/avoid-ai-writing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 1932
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_api-design-principles",
+    "skill_name": "api-design-principles",
+    "path": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 76.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 3,
+      "numbered_steps": 14,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 110,
+      "approx_tokens": 928
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_architecture-patterns",
+    "skill_name": "architecture-patterns",
+    "path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 66.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 33,
+      "checkboxes": 0,
+      "line_count": 164,
+      "approx_tokens": 2022
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_cqrs-implementation",
+    "skill_name": "cqrs-implementation",
+    "path": "plugins/backend-development/skills/cqrs-implementation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 79,
+      "approx_tokens": 738
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_event-store-design",
+    "skill_name": "event-store-design",
+    "path": "plugins/backend-development/skills/event-store-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 80,
+      "approx_tokens": 847
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_microservices-patterns",
+    "skill_name": "microservices-patterns",
+    "path": "plugins/backend-development/skills/microservices-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 56.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 34,
+      "checkboxes": 0,
+      "line_count": 90,
+      "approx_tokens": 553
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_projection-patterns",
+    "skill_name": "projection-patterns",
+    "path": "plugins/backend-development/skills/projection-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 69.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 62,
+      "approx_tokens": 580
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_saga-orchestration",
+    "skill_name": "saga-orchestration",
+    "path": "plugins/backend-development/skills/saga-orchestration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 117,
+      "approx_tokens": 1531
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_temporal-python-testing",
+    "skill_name": "temporal-python-testing",
+    "path": "plugins/backend-development/skills/temporal-python-testing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 2,
+      "numbered_steps": 8,
+      "bullet_items": 40,
+      "checkboxes": 0,
+      "line_count": 158,
+      "approx_tokens": 1272
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_backend-development_skills_workflow-orchestration-patterns",
+    "skill_name": "workflow-orchestration-patterns",
+    "path": "plugins/backend-development/skills/workflow-orchestration-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 0,
+      "numbered_steps": 14,
+      "bullet_items": 32,
+      "checkboxes": 0,
+      "line_count": 98,
+      "approx_tokens": 894
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_before-you-build_skills_before-you-build",
+    "skill_name": "before-you-build",
+    "path": "plugins/before-you-build/skills/before-you-build/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 50,
+      "approx_tokens": 711
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_block-no-verify_skills_block-no-verify-hook",
+    "skill_name": "block-no-verify-hook",
+    "path": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 11.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 7,
+      "numbered_steps": 9,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 206,
+      "approx_tokens": 1927
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_blockchain-web3_skills_defi-protocol-templates",
+    "skill_name": "defi-protocol-templates",
+    "path": "plugins/blockchain-web3/skills/defi-protocol-templates/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 52.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 4,
+      "checkboxes": 0,
+      "line_count": 236,
+      "approx_tokens": 1924
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_blockchain-web3_skills_nft-standards",
+    "skill_name": "nft-standards",
+    "path": "plugins/blockchain-web3/skills/nft-standards/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 52.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 5,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 263,
+      "approx_tokens": 1974
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_blockchain-web3_skills_solidity-security",
+    "skill_name": "solidity-security",
+    "path": "plugins/blockchain-web3/skills/solidity-security/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 53.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 112,
+      "approx_tokens": 919
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_blockchain-web3_skills_web3-testing",
+    "skill_name": "web3-testing",
+    "path": "plugins/blockchain-web3/skills/web3-testing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 6,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 311,
+      "approx_tokens": 2054
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_brand-landingpage_skills_brand-landingpage",
+    "skill_name": "brand-landingpage",
+    "path": "plugins/brand-landingpage/skills/brand-landingpage/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 90.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 3,
+      "numbered_steps": 31,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 258,
+      "approx_tokens": 3971
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_business-analytics_skills_data-storytelling",
+    "skill_name": "data-storytelling",
+    "path": "plugins/business-analytics/skills/data-storytelling/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 3.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 6,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 70,
+      "approx_tokens": 546
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_business-analytics_skills_kpi-dashboard-design",
+    "skill_name": "kpi-dashboard-design",
+    "path": "plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 56.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 6,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 147,
+      "approx_tokens": 1392
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cicd-automation_skills_deployment-pipeline-design",
+    "skill_name": "deployment-pipeline-design",
+    "path": "plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 22,
+      "checkboxes": 0,
+      "line_count": 106,
+      "approx_tokens": 1405
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cicd-automation_skills_github-actions-templates",
+    "skill_name": "github-actions-templates",
+    "path": "plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 8,
+      "numbered_steps": 10,
+      "bullet_items": 38,
+      "checkboxes": 0,
+      "line_count": 322,
+      "approx_tokens": 1849
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cicd-automation_skills_gitlab-ci-patterns",
+    "skill_name": "gitlab-ci-patterns",
+    "path": "plugins/cicd-automation/skills/gitlab-ci-patterns/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 7,
+      "numbered_steps": 10,
+      "bullet_items": 66,
+      "checkboxes": 0,
+      "line_count": 272,
+      "approx_tokens": 1516
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cicd-automation_skills_secrets-management",
+    "skill_name": "secrets-management",
+    "path": "plugins/cicd-automation/skills/secrets-management/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 38,
+      "code_blocks": 13,
+      "numbered_steps": 15,
+      "bullet_items": 44,
+      "checkboxes": 0,
+      "line_count": 350,
+      "approx_tokens": 2003
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_cost-optimization",
+    "skill_name": "cost-optimization",
+    "path": "plugins/cloud-infrastructure/skills/cost-optimization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 62.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 6.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 39,
+      "code_blocks": 9,
+      "numbered_steps": 0,
+      "bullet_items": 82,
+      "checkboxes": 15,
+      "line_count": 313,
+      "approx_tokens": 1789
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_hybrid-cloud-networking",
+    "skill_name": "hybrid-cloud-networking",
+    "path": "plugins/cloud-infrastructure/skills/hybrid-cloud-networking/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 35,
+      "code_blocks": 8,
+      "numbered_steps": 16,
+      "bullet_items": 48,
+      "checkboxes": 0,
+      "line_count": 256,
+      "approx_tokens": 1580
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_istio-traffic-management",
+    "skill_name": "istio-traffic-management",
+    "path": "plugins/cloud-infrastructure/skills/istio-traffic-management/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 10,
+      "numbered_steps": 0,
+      "bullet_items": 46,
+      "checkboxes": 0,
+      "line_count": 321,
+      "approx_tokens": 1781
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_linkerd-patterns",
+    "skill_name": "linkerd-patterns",
+    "path": "plugins/cloud-infrastructure/skills/linkerd-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 42,
+      "code_blocks": 10,
+      "numbered_steps": 0,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 309,
+      "approx_tokens": 1896
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_mtls-configuration",
+    "skill_name": "mtls-configuration",
+    "path": "plugins/cloud-infrastructure/skills/mtls-configuration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 73,
+      "approx_tokens": 606
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_multi-cloud-architecture",
+    "skill_name": "multi-cloud-architecture",
+    "path": "plugins/cloud-infrastructure/skills/multi-cloud-architecture/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 1,
+      "numbered_steps": 18,
+      "bullet_items": 52,
+      "checkboxes": 0,
+      "line_count": 179,
+      "approx_tokens": 1471
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_service-mesh-observability",
+    "skill_name": "service-mesh-observability",
+    "path": "plugins/cloud-infrastructure/skills/service-mesh-observability/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 622
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_cloud-infrastructure_skills_terraform-module-library",
+    "skill_name": "terraform-module-library",
+    "path": "plugins/cloud-infrastructure/skills/terraform-module-library/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 7,
+      "numbered_steps": 10,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 251,
+      "approx_tokens": 1411
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_conductor_skills_context-driven-development",
+    "skill_name": "context-driven-development",
+    "path": "plugins/conductor/skills/context-driven-development/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 41,
+      "approx_tokens": 542
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_conductor_skills_track-management",
+    "skill_name": "track-management",
+    "path": "plugins/conductor/skills/track-management/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 10,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 36,
+      "approx_tokens": 429
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_conductor_skills_workflow-patterns",
+    "skill_name": "workflow-patterns",
+    "path": "plugins/conductor/skills/workflow-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 12,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 38,
+      "approx_tokens": 435
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_content-marketing_skills_social-evidence-research",
+    "skill_name": "social-evidence-research",
+    "path": "plugins/content-marketing/skills/social-evidence-research/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 59,
+      "approx_tokens": 1454
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_data-engineering_skills_airflow-dag-patterns",
+    "skill_name": "airflow-dag-patterns",
+    "path": "plugins/data-engineering/skills/airflow-dag-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 67.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 115,
+      "approx_tokens": 812
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_data-engineering_skills_data-quality-frameworks",
+    "skill_name": "data-quality-frameworks",
+    "path": "plugins/data-engineering/skills/data-quality-frameworks/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 138,
+      "approx_tokens": 1146
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_data-engineering_skills_dbt-transformation-patterns",
+    "skill_name": "dbt-transformation-patterns",
+    "path": "plugins/data-engineering/skills/dbt-transformation-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 114,
+      "approx_tokens": 809
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_data-engineering_skills_spark-optimization",
+    "skill_name": "spark-optimization",
+    "path": "plugins/data-engineering/skills/spark-optimization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 54.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 95,
+      "approx_tokens": 812
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_database-design_skills_postgresql-table-design",
+    "skill_name": "postgresql-table-design",
+    "path": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 47,
+      "checkboxes": 0,
+      "line_count": 129,
+      "approx_tokens": 2008
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_auth-implementation-patterns",
+    "skill_name": "auth-implementation-patterns",
+    "path": "plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 0,
+      "numbered_steps": 10,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 83,
+      "approx_tokens": 690
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_bazel-build-optimization",
+    "skill_name": "bazel-build-optimization",
+    "path": "plugins/developer-essentials/skills/bazel-build-optimization/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 69,
+      "approx_tokens": 518
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_code-review-excellence",
+    "skill_name": "code-review-excellence",
+    "path": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 87.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 8,
+      "numbered_steps": 29,
+      "bullet_items": 73,
+      "checkboxes": 0,
+      "line_count": 266,
+      "approx_tokens": 1758
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_debugging-strategies",
+    "skill_name": "debugging-strategies",
+    "path": "plugins/developer-essentials/skills/debugging-strategies/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 8,
+      "numbered_steps": 32,
+      "bullet_items": 113,
+      "checkboxes": 12,
+      "line_count": 265,
+      "approx_tokens": 1618
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_e2e-testing-patterns",
+    "skill_name": "e2e-testing-patterns",
+    "path": "plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 3,
+      "numbered_steps": 8,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 128,
+      "approx_tokens": 1074
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_error-handling-patterns",
+    "skill_name": "error-handling-patterns",
+    "path": "plugins/developer-essentials/skills/error-handling-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 8,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 121,
+      "approx_tokens": 1052
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_git-advanced-workflows",
+    "skill_name": "git-advanced-workflows",
+    "path": "plugins/developer-essentials/skills/git-advanced-workflows/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 62.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 51,
+      "code_blocks": 8,
+      "numbered_steps": 7,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 203,
+      "approx_tokens": 1443
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_monorepo-management",
+    "skill_name": "monorepo-management",
+    "path": "plugins/developer-essentials/skills/monorepo-management/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 6,
+      "numbered_steps": 8,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 218,
+      "approx_tokens": 1398
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_nx-workspace-patterns",
+    "skill_name": "nx-workspace-patterns",
+    "path": "plugins/developer-essentials/skills/nx-workspace-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 69,
+      "approx_tokens": 564
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_sql-optimization-patterns",
+    "skill_name": "sql-optimization-patterns",
+    "path": "plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 7,
+      "numbered_steps": 8,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 214,
+      "approx_tokens": 1543
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_developer-essentials_skills_turborepo-caching",
+    "skill_name": "turborepo-caching",
+    "path": "plugins/developer-essentials/skills/turborepo-caching/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 38,
+      "code_blocks": 12,
+      "numbered_steps": 0,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 371,
+      "approx_tokens": 2120
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_dgx-spark-ops_skills_spark-environment-setup",
+    "skill_name": "spark-environment-setup",
+    "path": "plugins/dgx-spark-ops/skills/spark-environment-setup/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 81.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 5,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 200,
+      "approx_tokens": 2066
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_dgx-spark-ops_skills_spark-memory-thermal-ops",
+    "skill_name": "spark-memory-thermal-ops",
+    "path": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 3.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 5,
+      "numbered_steps": 7,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 230,
+      "approx_tokens": 2040
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_dgx-spark-ops_skills_spark-training-gotchas",
+    "skill_name": "spark-training-gotchas",
+    "path": "plugins/dgx-spark-ops/skills/spark-training-gotchas/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 46,
+      "checkboxes": 0,
+      "line_count": 200,
+      "approx_tokens": 2032
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_documentation-generation_skills_architecture-decision-records",
+    "skill_name": "architecture-decision-records",
+    "path": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 6.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 5,
+      "numbered_steps": 4,
+      "bullet_items": 38,
+      "checkboxes": 14,
+      "line_count": 166,
+      "approx_tokens": 1288
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_documentation-generation_skills_changelog-automation",
+    "skill_name": "changelog-automation",
+    "path": "plugins/documentation-generation/skills/changelog-automation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 119,
+      "approx_tokens": 865
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_documentation-generation_skills_openapi-spec-generation",
+    "skill_name": "openapi-spec-generation",
+    "path": "plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 66,
+      "approx_tokens": 527
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_documentation-standards_skills_grounded-vault",
+    "skill_name": "grounded-vault",
+    "path": "plugins/documentation-standards/skills/grounded-vault/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 4,
+      "numbered_steps": 5,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 104,
+      "approx_tokens": 1387
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_documentation-standards_skills_hads",
+    "skill_name": "hads",
+    "path": "plugins/documentation-standards/skills/hads/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 4,
+      "numbered_steps": 17,
+      "bullet_items": 23,
+      "checkboxes": 0,
+      "line_count": 189,
+      "approx_tokens": 1563
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_dotnet-contribution_skills_dotnet-backend-patterns",
+    "skill_name": "dotnet-backend-patterns",
+    "path": "plugins/dotnet-contribution/skills/dotnet-backend-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 10,
+      "numbered_steps": 20,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 810,
+      "approx_tokens": 6775
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_file-conversion_skills_file-conversion",
+    "skill_name": "file-conversion",
+    "path": "plugins/file-conversion/skills/file-conversion/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 6,
+      "numbered_steps": 4,
+      "bullet_items": 4,
+      "checkboxes": 0,
+      "line_count": 157,
+      "approx_tokens": 2085
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_framework-migration_skills_angular-migration",
+    "skill_name": "angular-migration",
+    "path": "plugins/framework-migration/skills/angular-migration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 55.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 12,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 313,
+      "approx_tokens": 1859
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_framework-migration_skills_database-migration",
+    "skill_name": "database-migration",
+    "path": "plugins/framework-migration/skills/database-migration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 9,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 333,
+      "approx_tokens": 2122
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_framework-migration_skills_dependency-upgrade",
+    "skill_name": "dependency-upgrade",
+    "path": "plugins/framework-migration/skills/dependency-upgrade/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 60,
+      "code_blocks": 20,
+      "numbered_steps": 5,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 368,
+      "approx_tokens": 1998
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_framework-migration_skills_react-modernization",
+    "skill_name": "react-modernization",
+    "path": "plugins/framework-migration/skills/react-modernization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 7,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 328,
+      "approx_tokens": 1784
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_frontend-mobile-development_skills_nextjs-app-router-patterns",
+    "skill_name": "nextjs-app-router-patterns",
+    "path": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 63.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 114,
+      "approx_tokens": 943
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_frontend-mobile-development_skills_react-native-architecture",
+    "skill_name": "react-native-architecture",
+    "path": "plugins/frontend-mobile-development/skills/react-native-architecture/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 102,
+      "approx_tokens": 905
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_frontend-mobile-development_skills_react-state-management",
+    "skill_name": "react-state-management",
+    "path": "plugins/frontend-mobile-development/skills/react-state-management/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 134,
+      "approx_tokens": 1032
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_frontend-mobile-development_skills_tailwind-design-system",
+    "skill_name": "tailwind-design-system",
+    "path": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 55.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 186,
+      "approx_tokens": 1363
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_game-development_skills_godot-gdscript-patterns",
+    "skill_name": "godot-gdscript-patterns",
+    "path": "plugins/game-development/skills/godot-gdscript-patterns/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 49.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 78,
+      "approx_tokens": 552
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_game-development_skills_unity-ecs-patterns",
+    "skill_name": "unity-ecs-patterns",
+    "path": "plugins/game-development/skills/unity-ecs-patterns/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 54.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 62,
+      "approx_tokens": 532
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_hermes-tweet_skills_hermes-tweet",
+    "skill_name": "hermes-tweet",
+    "path": "plugins/hermes-tweet/skills/hermes-tweet/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 7,
+      "numbered_steps": 6,
+      "bullet_items": 22,
+      "checkboxes": 0,
+      "line_count": 164,
+      "approx_tokens": 1418
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_hr-legal-compliance_skills_employment-contract-templates",
+    "skill_name": "employment-contract-templates",
+    "path": "plugins/hr-legal-compliance/skills/employment-contract-templates/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 607
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_hr-legal-compliance_skills_gdpr-data-handling",
+    "skill_name": "gdpr-data-handling",
+    "path": "plugins/hr-legal-compliance/skills/gdpr-data-handling/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 73,
+      "approx_tokens": 675
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_incident-response_skills_connectivity-triage",
+    "skill_name": "connectivity-triage",
+    "path": "plugins/incident-response/skills/connectivity-triage/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 8,
+      "numbered_steps": 0,
+      "bullet_items": 27,
+      "checkboxes": 0,
+      "line_count": 178,
+      "approx_tokens": 2065
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_incident-response_skills_incident-runbook-templates",
+    "skill_name": "incident-runbook-templates",
+    "path": "plugins/incident-response/skills/incident-runbook-templates/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 6,
+      "numbered_steps": 9,
+      "bullet_items": 28,
+      "checkboxes": 6,
+      "line_count": 135,
+      "approx_tokens": 1398
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_incident-response_skills_on-call-handoff-patterns",
+    "skill_name": "on-call-handoff-patterns",
+    "path": "plugins/incident-response/skills/on-call-handoff-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 6.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 70,
+      "approx_tokens": 934
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_incident-response_skills_postmortem-writing",
+    "skill_name": "postmortem-writing",
+    "path": "plugins/incident-response/skills/postmortem-writing/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 39,
+      "code_blocks": 4,
+      "numbered_steps": 3,
+      "bullet_items": 50,
+      "checkboxes": 0,
+      "line_count": 228,
+      "approx_tokens": 1755
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_javascript-typescript_skills_javascript-testing-patterns",
+    "skill_name": "javascript-testing-patterns",
+    "path": "plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 9,
+      "numbered_steps": 15,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 537,
+      "approx_tokens": 3791
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_javascript-typescript_skills_modern-javascript-patterns",
+    "skill_name": "modern-javascript-patterns",
+    "path": "plugins/javascript-typescript/skills/modern-javascript-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 15,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 43,
+      "approx_tokens": 558
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_javascript-typescript_skills_nodejs-backend-patterns",
+    "skill_name": "nodejs-backend-patterns",
+    "path": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 15,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 45,
+      "approx_tokens": 510
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_javascript-typescript_skills_typescript-advanced-types",
+    "skill_name": "typescript-advanced-types",
+    "path": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 16,
+      "numbered_steps": 17,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 318,
+      "approx_tokens": 2088
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_kubernetes-operations_skills_gitops-workflow",
+    "skill_name": "gitops-workflow",
+    "path": "plugins/kubernetes-operations/skills/gitops-workflow/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 15,
+      "numbered_steps": 14,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 293,
+      "approx_tokens": 1563
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_kubernetes-operations_skills_helm-chart-scaffolding",
+    "skill_name": "helm-chart-scaffolding",
+    "path": "plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 3,
+      "numbered_steps": 10,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 68,
+      "approx_tokens": 543
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_kubernetes-operations_skills_k8s-manifest-generator",
+    "skill_name": "k8s-manifest-generator",
+    "path": "plugins/kubernetes-operations/skills/k8s-manifest-generator/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 0,
+      "numbered_steps": 15,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 77,
+      "approx_tokens": 793
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_kubernetes-operations_skills_k8s-security-policies",
+    "skill_name": "k8s-security-policies",
+    "path": "plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 31,
+      "code_blocks": 16,
+      "numbered_steps": 10,
+      "bullet_items": 39,
+      "checkboxes": 0,
+      "line_count": 347,
+      "approx_tokens": 1884
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_embedding-strategies",
+    "skill_name": "embedding-strategies",
+    "path": "plugins/llm-application-dev/skills/embedding-strategies/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 65,
+      "approx_tokens": 725
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_hybrid-search-implementation",
+    "skill_name": "hybrid-search-implementation",
+    "path": "plugins/llm-application-dev/skills/hybrid-search-implementation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 56,
+      "approx_tokens": 511
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_langchain-architecture",
+    "skill_name": "langchain-architecture",
+    "path": "plugins/llm-application-dev/skills/langchain-architecture/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 72.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 12.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 7,
+      "numbered_steps": 0,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 273,
+      "approx_tokens": 2073
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_llm-evaluation",
+    "skill_name": "llm-evaluation",
+    "path": "plugins/llm-application-dev/skills/llm-evaluation/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 56.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 145,
+      "approx_tokens": 1018
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_prompt-engineering-patterns",
+    "skill_name": "prompt-engineering-patterns",
+    "path": "plugins/llm-application-dev/skills/prompt-engineering-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 72.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 1,
+      "numbered_steps": 8,
+      "bullet_items": 50,
+      "checkboxes": 0,
+      "line_count": 144,
+      "approx_tokens": 1340
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_rag-implementation",
+    "skill_name": "rag-implementation",
+    "path": "plugins/llm-application-dev/skills/rag-implementation/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 49.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 22,
+      "checkboxes": 0,
+      "line_count": 138,
+      "approx_tokens": 1181
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_similarity-search-patterns",
+    "skill_name": "similarity-search-patterns",
+    "path": "plugins/llm-application-dev/skills/similarity-search-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 592
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-application-dev_skills_vector-index-tuning",
+    "skill_name": "vector-index-tuning",
+    "path": "plugins/llm-application-dev/skills/vector-index-tuning/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 62.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 69,
+      "approx_tokens": 574
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_checkpoint-promotion",
+    "skill_name": "checkpoint-promotion",
+    "path": "plugins/llm-finetuning/skills/checkpoint-promotion/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 1,
+      "numbered_steps": 8,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 297,
+      "approx_tokens": 2085
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_dataset-curation",
+    "skill_name": "dataset-curation",
+    "path": "plugins/llm-finetuning/skills/dataset-curation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 3,
+      "numbered_steps": 6,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 203,
+      "approx_tokens": 2030
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_eval-harness-first",
+    "skill_name": "eval-harness-first",
+    "path": "plugins/llm-finetuning/skills/eval-harness-first/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 14,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 209,
+      "approx_tokens": 2009
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_finetuning-method-selection",
+    "skill_name": "finetuning-method-selection",
+    "path": "plugins/llm-finetuning/skills/finetuning-method-selection/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 214,
+      "approx_tokens": 2011
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_grpo-rlvr-training",
+    "skill_name": "grpo-rlvr-training",
+    "path": "plugins/llm-finetuning/skills/grpo-rlvr-training/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 205,
+      "approx_tokens": 1995
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_lora-qlora-recipes",
+    "skill_name": "lora-qlora-recipes",
+    "path": "plugins/llm-finetuning/skills/lora-qlora-recipes/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 3.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 222,
+      "approx_tokens": 1961
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_preference-optimization",
+    "skill_name": "preference-optimization",
+    "path": "plugins/llm-finetuning/skills/preference-optimization/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 4,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 202,
+      "approx_tokens": 2009
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_quantized-export",
+    "skill_name": "quantized-export",
+    "path": "plugins/llm-finetuning/skills/quantized-export/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 13.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 2,
+      "numbered_steps": 3,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 222,
+      "approx_tokens": 2033
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_trace-to-training-data",
+    "skill_name": "trace-to-training-data",
+    "path": "plugins/llm-finetuning/skills/trace-to-training-data/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 54.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 215,
+      "approx_tokens": 1604
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_llm-finetuning_skills_vision-sft",
+    "skill_name": "vision-sft",
+    "path": "plugins/llm-finetuning/skills/vision-sft/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 210,
+      "approx_tokens": 2006
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_machine-learning-ops_skills_ml-pipeline-workflow",
+    "skill_name": "ml-pipeline-workflow",
+    "path": "plugins/machine-learning-ops/skills/ml-pipeline-workflow/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 39,
+      "code_blocks": 4,
+      "numbered_steps": 23,
+      "bullet_items": 91,
+      "checkboxes": 0,
+      "line_count": 248,
+      "approx_tokens": 1831
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_machine-learning-ops_skills_recsys-pipeline-architect",
+    "skill_name": "recsys-pipeline-architect",
+    "path": "plugins/machine-learning-ops/skills/recsys-pipeline-architect/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 0,
+      "numbered_steps": 15,
+      "bullet_items": 28,
+      "checkboxes": 0,
+      "line_count": 125,
+      "approx_tokens": 2055
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_observability-monitoring_skills_distributed-tracing",
+    "skill_name": "distributed-tracing",
+    "path": "plugins/observability-monitoring/skills/distributed-tracing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 10,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 79,
+      "approx_tokens": 546
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_observability-monitoring_skills_grafana-dashboards",
+    "skill_name": "grafana-dashboards",
+    "path": "plugins/observability-monitoring/skills/grafana-dashboards/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 28,
+      "code_blocks": 12,
+      "numbered_steps": 10,
+      "bullet_items": 35,
+      "checkboxes": 0,
+      "line_count": 376,
+      "approx_tokens": 2009
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_observability-monitoring_skills_prometheus-configuration",
+    "skill_name": "prometheus-configuration",
+    "path": "plugins/observability-monitoring/skills/prometheus-configuration/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 3,
+      "numbered_steps": 10,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 464
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_observability-monitoring_skills_slo-implementation",
+    "skill_name": "slo-implementation",
+    "path": "plugins/observability-monitoring/skills/slo-implementation/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 11,
+      "numbered_steps": 0,
+      "bullet_items": 33,
+      "checkboxes": 0,
+      "line_count": 270,
+      "approx_tokens": 1748
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_payment-processing_skills_billing-automation",
+    "skill_name": "billing-automation",
+    "path": "plugins/payment-processing/skills/billing-automation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 52.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 79,
+      "approx_tokens": 492
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_payment-processing_skills_paypal-integration",
+    "skill_name": "paypal-integration",
+    "path": "plugins/payment-processing/skills/paypal-integration/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 156,
+      "approx_tokens": 1041
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_payment-processing_skills_pci-compliance",
+    "skill_name": "pci-compliance",
+    "path": "plugins/payment-processing/skills/pci-compliance/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 5,
+      "numbered_steps": 12,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 273,
+      "approx_tokens": 2029
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_payment-processing_skills_stripe-integration",
+    "skill_name": "stripe-integration",
+    "path": "plugins/payment-processing/skills/stripe-integration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 34,
+      "checkboxes": 0,
+      "line_count": 146,
+      "approx_tokens": 1080
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_plugin-eval_skills_evaluation-methodology",
+    "skill_name": "evaluation-methodology",
+    "path": "plugins/plugin-eval/skills/evaluation-methodology/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 57.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 162,
+      "approx_tokens": 2017
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_pptx-deck-creation_skills_pptx-deck-context",
+    "skill_name": "pptx-deck-context",
+    "path": "plugins/pptx-deck-creation/skills/pptx-deck-context/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 63.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 3,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 26,
+      "approx_tokens": 421
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_pptx-deck-creation_skills_pptx-quality-gates",
+    "skill_name": "pptx-quality-gates",
+    "path": "plugins/pptx-deck-creation/skills/pptx-quality-gates/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 7,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 28,
+      "approx_tokens": 415
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_pptx-deck-creation_skills_pptx-reference-deck-analysis",
+    "skill_name": "pptx-reference-deck-analysis",
+    "path": "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 3.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 43,
+      "approx_tokens": 699
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_pptx-deck-creation_skills_pptx-slide-specification",
+    "skill_name": "pptx-slide-specification",
+    "path": "plugins/pptx-deck-creation/skills/pptx-slide-specification/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 51.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 31,
+      "approx_tokens": 496
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_pptx-deck-creation_skills_pptx-visual-assets",
+    "skill_name": "pptx-visual-assets",
+    "path": "plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 3,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 26,
+      "approx_tokens": 350
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_protect-mcp_skills_protect-mcp-setup",
+    "skill_name": "protect-mcp-setup",
+    "path": "plugins/protect-mcp/skills/protect-mcp-setup/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 5,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 215,
+      "approx_tokens": 2277
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_async-python-patterns",
+    "skill_name": "async-python-patterns",
+    "path": "plugins/python-development/skills/async-python-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 74.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 32,
+      "code_blocks": 12,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 295,
+      "approx_tokens": 1957
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-anti-patterns",
+    "skill_name": "python-anti-patterns",
+    "path": "plugins/python-development/skills/python-anti-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 50,
+      "code_blocks": 26,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 14,
+      "line_count": 349,
+      "approx_tokens": 2127
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-background-jobs",
+    "skill_name": "python-background-jobs",
+    "path": "plugins/python-development/skills/python-background-jobs/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 75.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 5,
+      "numbered_steps": 14,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 241,
+      "approx_tokens": 1887
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-code-style",
+    "skill_name": "python-code-style",
+    "path": "plugins/python-development/skills/python-code-style/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 82.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 45,
+      "code_blocks": 16,
+      "numbered_steps": 10,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 360,
+      "approx_tokens": 2082
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-configuration",
+    "skill_name": "python-configuration",
+    "path": "plugins/python-development/skills/python-configuration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 8,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 215,
+      "approx_tokens": 1650
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-design-patterns",
+    "skill_name": "python-design-patterns",
+    "path": "plugins/python-development/skills/python-design-patterns/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 1,
+      "numbered_steps": 10,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 85,
+      "approx_tokens": 1201
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-error-handling",
+    "skill_name": "python-error-handling",
+    "path": "plugins/python-development/skills/python-error-handling/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 79.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 5,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 193,
+      "approx_tokens": 1589
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-observability",
+    "skill_name": "python-observability",
+    "path": "plugins/python-development/skills/python-observability/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 6,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 229,
+      "approx_tokens": 1831
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-packaging",
+    "skill_name": "python-packaging",
+    "path": "plugins/python-development/skills/python-packaging/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 55.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 6,
+      "numbered_steps": 0,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 166,
+      "approx_tokens": 952
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-performance-optimization",
+    "skill_name": "python-performance-optimization",
+    "path": "plugins/python-development/skills/python-performance-optimization/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 60.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 1,
+      "numbered_steps": 10,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 100,
+      "approx_tokens": 838
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-project-structure",
+    "skill_name": "python-project-structure",
+    "path": "plugins/python-development/skills/python-project-structure/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 35,
+      "code_blocks": 11,
+      "numbered_steps": 8,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 252,
+      "approx_tokens": 1655
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-resilience",
+    "skill_name": "python-resilience",
+    "path": "plugins/python-development/skills/python-resilience/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 5,
+      "numbered_steps": 10,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 195,
+      "approx_tokens": 1556
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-resource-management",
+    "skill_name": "python-resource-management",
+    "path": "plugins/python-development/skills/python-resource-management/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 71.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 5,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 243,
+      "approx_tokens": 1825
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-testing-patterns",
+    "skill_name": "python-testing-patterns",
+    "path": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 42,
+      "code_blocks": 7,
+      "numbered_steps": 0,
+      "bullet_items": 23,
+      "checkboxes": 0,
+      "line_count": 278,
+      "approx_tokens": 1890
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_python-type-safety",
+    "skill_name": "python-type-safety",
+    "path": "plugins/python-development/skills/python-type-safety/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 63.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 5,
+      "numbered_steps": 10,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 200,
+      "approx_tokens": 1490
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_python-development_skills_uv-package-manager",
+    "skill_name": "uv-package-manager",
+    "path": "plugins/python-development/skills/uv-package-manager/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 64.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 89,
+      "code_blocks": 16,
+      "numbered_steps": 0,
+      "bullet_items": 28,
+      "checkboxes": 0,
+      "line_count": 345,
+      "approx_tokens": 1863
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_quantitative-trading_skills_backtesting-frameworks",
+    "skill_name": "backtesting-frameworks",
+    "path": "plugins/quantitative-trading/skills/backtesting-frameworks/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 64.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 85,
+      "approx_tokens": 746
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_quantitative-trading_skills_risk-metrics-calculation",
+    "skill_name": "risk-metrics-calculation",
+    "path": "plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 54.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 60,
+      "approx_tokens": 517
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_reverse-engineering_skills_anti-reversing-techniques",
+    "skill_name": "anti-reversing-techniques",
+    "path": "plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 63.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 63,
+      "approx_tokens": 995
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_reverse-engineering_skills_binary-analysis-patterns",
+    "skill_name": "binary-analysis-patterns",
+    "path": "plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 67.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 30,
+      "code_blocks": 16,
+      "numbered_steps": 7,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 351,
+      "approx_tokens": 2051
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_reverse-engineering_skills_memory-forensics",
+    "skill_name": "memory-forensics",
+    "path": "plugins/reverse-engineering/skills/memory-forensics/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 89,
+      "code_blocks": 15,
+      "numbered_steps": 9,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 347,
+      "approx_tokens": 2193
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_reverse-engineering_skills_protocol-reverse-engineering",
+    "skill_name": "protocol-reverse-engineering",
+    "path": "plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 45,
+      "code_blocks": 10,
+      "numbered_steps": 7,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 242,
+      "approx_tokens": 1566
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_review-agent-governance_skills_review-agent-setup",
+    "skill_name": "review-agent-setup",
+    "path": "plugins/review-agent-governance/skills/review-agent-setup/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 11,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 181,
+      "approx_tokens": 1576
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_security-scanning_skills_attack-tree-construction",
+    "skill_name": "attack-tree-construction",
+    "path": "plugins/security-scanning/skills/attack-tree-construction/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 64.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 74,
+      "approx_tokens": 641
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_security-scanning_skills_sast-configuration",
+    "skill_name": "sast-configuration",
+    "path": "plugins/security-scanning/skills/sast-configuration/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 34,
+      "code_blocks": 6,
+      "numbered_steps": 15,
+      "bullet_items": 53,
+      "checkboxes": 0,
+      "line_count": 197,
+      "approx_tokens": 1498
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_security-scanning_skills_security-requirement-extraction",
+    "skill_name": "security-requirement-extraction",
+    "path": "plugins/security-scanning/skills/security-requirement-extraction/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 6.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 67,
+      "approx_tokens": 648
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_security-scanning_skills_stride-analysis-patterns",
+    "skill_name": "stride-analysis-patterns",
+    "path": "plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 66,
+      "approx_tokens": 626
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_security-scanning_skills_threat-mitigation-mapping",
+    "skill_name": "threat-mitigation-mapping",
+    "path": "plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 82,
+      "approx_tokens": 762
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_shell-scripting_skills_bash-defensive-patterns",
+    "skill_name": "bash-defensive-patterns",
+    "path": "plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 14,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 40,
+      "approx_tokens": 507
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_shell-scripting_skills_bats-testing-patterns",
+    "skill_name": "bats-testing-patterns",
+    "path": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 7,
+      "numbered_steps": 10,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 229,
+      "approx_tokens": 1350
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_shell-scripting_skills_shellcheck-configuration",
+    "skill_name": "shellcheck-configuration",
+    "path": "plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 34,
+      "approx_tokens": 411
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ship-mate_skills_scan",
+    "skill_name": "scan",
+    "path": "plugins/ship-mate/skills/scan/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 5,
+      "numbered_steps": 6,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 151,
+      "approx_tokens": 1639
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_signed-audit-trails_skills_signed-audit-trails-recipe",
+    "skill_name": "signed-audit-trails-recipe",
+    "path": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 7,
+      "numbered_steps": 4,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 256,
+      "approx_tokens": 2674
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_skill-forge-essentials_skills_ai-debt-detector",
+    "skill_name": "ai-debt-detector",
+    "path": "plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 29,
+      "checkboxes": 0,
+      "line_count": 71,
+      "approx_tokens": 867
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_skill-forge-essentials_skills_session-guard",
+    "skill_name": "session-guard",
+    "path": "plugins/skill-forge-essentials/skills/session-guard/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 70.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 0,
+      "numbered_steps": 12,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 85,
+      "approx_tokens": 1013
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_skill-forge-essentials_skills_visual-edit-precision",
+    "skill_name": "visual-edit-precision",
+    "path": "plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 53,
+      "approx_tokens": 560
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_social-publishing_skills_social-publishing",
+    "skill_name": "social-publishing",
+    "path": "plugins/social-publishing/skills/social-publishing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 4,
+      "numbered_steps": 4,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 113,
+      "approx_tokens": 941
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_startup-business-analyst_skills_competitive-landscape",
+    "skill_name": "competitive-landscape",
+    "path": "plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 68.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 3,
+      "numbered_steps": 16,
+      "bullet_items": 122,
+      "checkboxes": 0,
+      "line_count": 352,
+      "approx_tokens": 1974
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_startup-business-analyst_skills_market-sizing-analysis",
+    "skill_name": "market-sizing-analysis",
+    "path": "plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 48.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 66,
+      "approx_tokens": 635
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_startup-business-analyst_skills_startup-financial-modeling",
+    "skill_name": "startup-financial-modeling",
+    "path": "plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 7.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 22,
+      "code_blocks": 6,
+      "numbered_steps": 13,
+      "bullet_items": 110,
+      "checkboxes": 6,
+      "line_count": 328,
+      "approx_tokens": 2013
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_startup-business-analyst_skills_startup-metrics-framework",
+    "skill_name": "startup-metrics-framework",
+    "path": "plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 69.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 9,
+      "numbered_steps": 21,
+      "bullet_items": 71,
+      "checkboxes": 0,
+      "line_count": 348,
+      "approx_tokens": 1852
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_startup-business-analyst_skills_team-composition-analysis",
+    "skill_name": "team-composition-analysis",
+    "path": "plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 28,
+      "code_blocks": 6,
+      "numbered_steps": 8,
+      "bullet_items": 96,
+      "checkboxes": 0,
+      "line_count": 333,
+      "approx_tokens": 1942
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_superself_skills_superself",
+    "skill_name": "superself",
+    "path": "plugins/superself/skills/superself/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 3.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 2,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 92,
+      "approx_tokens": 1343
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_systems-programming_skills_go-concurrency-patterns",
+    "skill_name": "go-concurrency-patterns",
+    "path": "plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 58.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 107,
+      "approx_tokens": 719
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_systems-programming_skills_memory-safety-patterns",
+    "skill_name": "memory-safety-patterns",
+    "path": "plugins/systems-programming/skills/memory-safety-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 55.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 76,
+      "approx_tokens": 664
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_systems-programming_skills_rust-async-patterns",
+    "skill_name": "rust-async-patterns",
+    "path": "plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 95,
+      "approx_tokens": 691
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_accessibility-compliance",
+    "skill_name": "accessibility-compliance",
+    "path": "plugins/ui-design/skills/accessibility-compliance/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 51,
+      "approx_tokens": 613
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_design-system-patterns",
+    "skill_name": "design-system-patterns",
+    "path": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 7,
+      "bullet_items": 34,
+      "checkboxes": 0,
+      "line_count": 115,
+      "approx_tokens": 1029
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_interaction-design",
+    "skill_name": "interaction-design",
+    "path": "plugins/ui-design/skills/interaction-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 12,
+      "numbered_steps": 7,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 320,
+      "approx_tokens": 1973
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_mobile-android-design",
+    "skill_name": "mobile-android-design",
+    "path": "plugins/ui-design/skills/mobile-android-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 61.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 1,
+      "numbered_steps": 8,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 101,
+      "approx_tokens": 974
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_mobile-ios-design",
+    "skill_name": "mobile-ios-design",
+    "path": "plugins/ui-design/skills/mobile-ios-design/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 9,
+      "numbered_steps": 8,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 259,
+      "approx_tokens": 1795
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_react-native-design",
+    "skill_name": "react-native-design",
+    "path": "plugins/ui-design/skills/react-native-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 61.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 1,
+      "numbered_steps": 8,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 129,
+      "approx_tokens": 1019
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_responsive-design",
+    "skill_name": "responsive-design",
+    "path": "plugins/ui-design/skills/responsive-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 44,
+      "approx_tokens": 508
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_visual-design-foundations",
+    "skill_name": "visual-design-foundations",
+    "path": "plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 12,
+      "numbered_steps": 7,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 318,
+      "approx_tokens": 1884
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "wshobson__agents__plugins_ui-design_skills_web-component-design",
+    "skill_name": "web-component-design",
+    "path": "plugins/ui-design/skills/web-component-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 67.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 8,
+      "numbered_steps": 7,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 271,
+      "approx_tokens": 1936
+    },
+    "validation_status": "VALID"
+  }
+]

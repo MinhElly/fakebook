@@ -1,0 +1,57 @@
+{
+  "category": "coding",
+  "completed_at_utc": "2026-12-02T10:16:21.907716+00:00",
+  "total_runs": 15,
+  "summary_by_condition": {
+    "BASELINE": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 68368,
+      "mean_output_tokens": 21287,
+      "all_activated_or_clean": true
+    },
+    "addyosmani_debugging-and-error-recovery": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 84309,
+      "mean_output_tokens": 25151,
+      "all_activated_or_clean": false
+    },
+    "obra_systematic-debugging": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 109447,
+      "mean_output_tokens": 26289,
+      "all_activated_or_clean": false
+    },
+    "mattpocock_diagnosing-bugs": {
+      "n": 3,
+      "mean_score": 33.33,
+      "min_score": 0.0,
+      "max_score": 100.0,
+      "success_rate": 0.3333,
+      "mean_total_tokens": 37571,
+      "mean_output_tokens": 8836,
+      "all_activated_or_clean": false
+    },
+    "JuliusBrussee_surgical-patch": {
+      "n": 3,
+      "mean_score": 0.0,
+      "min_score": 0.0,
+      "max_score": 0.0,
+      "success_rate": 0.0,
+      "mean_total_tokens": 12692,
+      "mean_output_tokens": 446,
+      "all_activated_or_clean": false
+    }
+  }
+}

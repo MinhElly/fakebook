@@ -1,0 +1,77 @@
+{
+  "category": "code-review",
+  "completed_at_utc": "2026-12-02T10:15:20.165477+00:00",
+  "total_runs": 21,
+  "summary_by_condition": {
+    "BASELINE": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 21870,
+      "mean_output_tokens": 6452,
+      "all_activated_or_clean": true
+    },
+    "addyosmani_code-review-and-quality": {
+      "n": 3,
+      "mean_score": 89.11,
+      "min_score": 84.73,
+      "max_score": 95.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 41214,
+      "mean_output_tokens": 9044,
+      "all_activated_or_clean": false
+    },
+    "trailofbits_differential-review": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 57091,
+      "mean_output_tokens": 16167,
+      "all_activated_or_clean": false
+    },
+    "wshobson_code-review-excellence": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 25468,
+      "mean_output_tokens": 7989,
+      "all_activated_or_clean": false
+    },
+    "JuliusBrussee_caveman-evidence-review": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 18553,
+      "mean_output_tokens": 6107,
+      "all_activated_or_clean": false
+    },
+    "DietrichGebert_ponytail-review": {
+      "n": 3,
+      "mean_score": 90.78,
+      "min_score": 81.88,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 21385,
+      "mean_output_tokens": 9740,
+      "all_activated_or_clean": false
+    },
+    "openai_security-best-practices": {
+      "n": 3,
+      "mean_score": 95.0,
+      "min_score": 95.0,
+      "max_score": 95.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 21646,
+      "mean_output_tokens": 10262,
+      "all_activated_or_clean": false
+    }
+  }
+}

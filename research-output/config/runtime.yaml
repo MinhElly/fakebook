@@ -1,0 +1,21 @@
+# Runtime & Environment Specification
+os: Windows (PowerShell 5.1)
+workspace: C:\Code\fakebook
+recorded_at_local: "2026-12-02T16:48:00+07:00"
+tools:
+  git: "2.52.0.windows.1"
+  python: "3.13.0"
+  sqlite3: "3.45.3 (Python stdlib)"
+  node: "v24.16.0"
+  java: "21.0.11 LTS"
+  maven: "3.9.15"
+  agy_cli: "1.5.22"
+  claude_cli: "installed (npm global)"
+  docker: "installed (daemon inaccessible from sandbox)"
+agent_runtime:
+  primary_orchestrator: "Antigravity (agy 1.5.22 / run_workflow)"
+  skill_loading_capability: "Native Agent Skills SKILL.md discovery and explicit content injection with SHA-256 verification"
+  sandbox_isolation: "Disposable workspace copies + Antigravity sandboxed execution + isolated workflow agents"
+  notes:
+    - "Network access (GitHub clone / API) requires elevated non-sandbox execution."
+    - "All static analysis, parsing, test execution, and local benchmarks run inside sandboxed workspace."

@@ -1,0 +1,58 @@
+{
+  "phase": "PHASE_2_CLASSIFICATION_AND_STATIC_ANALYSIS",
+  "status": "COMPLETED",
+  "completed_at_utc": "2026-12-02T09:56:58.489055+00:00",
+  "total_skill_records": 611,
+  "by_classification_status": {
+    "IN_SCOPE": 256,
+    "OUT_OF_SCOPE": 215,
+    "PARTIALLY_IN_SCOPE": 127,
+    "MIRROR_EXCLUDED": 13
+  },
+  "in_scope_by_primary_category": {
+    "FRONTEND": 27,
+    "ARCHITECTURE": 36,
+    "TESTING": 28,
+    "CODE_REVIEW": 27,
+    "CODING": 84,
+    "CONTEXT_OPTIMIZATION": 34,
+    "DATABASE": 20
+  },
+  "partially_in_scope_by_primary_category": {
+    "CODING": 70,
+    "ARCHITECTURE": 12,
+    "FRONTEND": 8,
+    "CODE_REVIEW": 13,
+    "DATABASE": 9,
+    "TESTING": 8,
+    "CONTEXT_OPTIMIZATION": 7
+  },
+  "multi_category_skills_count": 120,
+  "unmatched_low_signal_oos": 104,
+  "duplicate_pairs_detected": 66,
+  "duplicate_by_relation_type": {
+    "FUNCTIONAL_EQUIVALENT_DIFFERENT_IMPL": 7,
+    "INTRA_REPO_MIRROR": 13,
+    "INTRA_REPO_VERSION_VARIANT": 44,
+    "NAME_COLLISION_DISTINCT_PURPOSE": 2
+  },
+  "functional_clusters": {
+    "CLUSTER_ARCHITECTURE_DESIGN": 19,
+    "CLUSTER_CONTEXT_COMPRESSION": 18,
+    "CLUSTER_CODE_REVIEW": 10,
+    "CLUSTER_DEBUGGING": 10,
+    "CLUSTER_SPRING_JPA": 9,
+    "CLUSTER_API_DESIGN": 8,
+    "CLUSTER_BROWSER_E2E": 7,
+    "CLUSTER_REACT_FRONTEND": 7,
+    "CLUSTER_SPEC_PLANNING": 7,
+    "CLUSTER_TDD": 7,
+    "CLUSTER_CONTEXT_ARCHITECTURE": 6,
+    "CLUSTER_REFACTORING": 6,
+    "CLUSTER_POSTGRES_SQL": 4,
+    "CLUSTER_HANDOFF": 3,
+    "CLUSTER_SPRING_TESTING": 3,
+    "CLUSTER_VERIFICATION": 2
+  },
+  "in_scope_mean_static_score": 70.97
+}

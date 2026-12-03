@@ -1,0 +1,2774 @@
+[
+  {
+    "skill_id": "trailofbits__skills__plugins_agentic-actions-auditor_skills_agentic-actions-auditor",
+    "skill_name": "agentic-actions-auditor",
+    "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 27,
+      "code_blocks": 2,
+      "numbered_steps": 23,
+      "bullet_items": 83,
+      "checkboxes": 0,
+      "line_count": 325,
+      "approx_tokens": 5517
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_audit-context-building_skills_audit-context-building",
+    "skill_name": "audit-context-building",
+    "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 4,
+      "checkboxes": 0,
+      "line_count": 72,
+      "approx_tokens": 1013
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_algorand-vulnerability-scanner",
+    "skill_name": "algorand-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/algorand-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 41,
+      "code_blocks": 7,
+      "numbered_steps": 32,
+      "bullet_items": 74,
+      "checkboxes": 29,
+      "line_count": 343,
+      "approx_tokens": 3221
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_audit-prep-assistant",
+    "skill_name": "audit-prep-assistant",
+    "path": "plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 90.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 6,
+      "numbered_steps": 10,
+      "bullet_items": 131,
+      "checkboxes": 12,
+      "line_count": 409,
+      "approx_tokens": 2593
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_cairo-vulnerability-scanner",
+    "skill_name": "cairo-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/cairo-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 88.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 40,
+      "code_blocks": 10,
+      "numbered_steps": 20,
+      "bullet_items": 73,
+      "checkboxes": 34,
+      "line_count": 378,
+      "approx_tokens": 3362
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_code-maturity-assessor",
+    "skill_name": "code-maturity-assessor",
+    "path": "plugins/building-secure-contracts/skills/code-maturity-assessor/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 15,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 94,
+      "checkboxes": 0,
+      "line_count": 218,
+      "approx_tokens": 1876
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_cosmos-vulnerability-scanner",
+    "skill_name": "cosmos-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 1,
+      "numbered_steps": 19,
+      "bullet_items": 45,
+      "checkboxes": 5,
+      "line_count": 188,
+      "approx_tokens": 2766
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_guidelines-advisor",
+    "skill_name": "guidelines-advisor",
+    "path": "plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 82.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 0,
+      "numbered_steps": 24,
+      "bullet_items": 111,
+      "checkboxes": 0,
+      "line_count": 252,
+      "approx_tokens": 2250
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_secure-workflow-guide",
+    "skill_name": "secure-workflow-guide",
+    "path": "plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 0,
+      "numbered_steps": 7,
+      "bullet_items": 50,
+      "checkboxes": 9,
+      "line_count": 161,
+      "approx_tokens": 1726
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_solana-vulnerability-scanner",
+    "skill_name": "solana-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 93.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 15.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 48,
+      "code_blocks": 12,
+      "numbered_steps": 20,
+      "bullet_items": 72,
+      "checkboxes": 35,
+      "line_count": 440,
+      "approx_tokens": 3715
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_substrate-vulnerability-scanner",
+    "skill_name": "substrate-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/substrate-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 82.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 38,
+      "code_blocks": 7,
+      "numbered_steps": 16,
+      "bullet_items": 97,
+      "checkboxes": 40,
+      "line_count": 348,
+      "approx_tokens": 3277
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_token-integration-analyzer",
+    "skill_name": "token-integration-analyzer",
+    "path": "plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 34,
+      "code_blocks": 4,
+      "numbered_steps": 24,
+      "bullet_items": 59,
+      "checkboxes": 0,
+      "line_count": 362,
+      "approx_tokens": 3246
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_building-secure-contracts_skills_ton-vulnerability-scanner",
+    "skill_name": "ton-vulnerability-scanner",
+    "path": "plugins/building-secure-contracts/skills/ton-vulnerability-scanner/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 37,
+      "code_blocks": 11,
+      "numbered_steps": 17,
+      "bullet_items": 69,
+      "checkboxes": 32,
+      "line_count": 439,
+      "approx_tokens": 3877
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_burpsuite-project-parser_skills_burpsuite-project-parser",
+    "skill_name": "burpsuite-project-parser",
+    "path": "plugins/burpsuite-project-parser/skills/burpsuite-project-parser/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 95.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 12.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 41,
+      "code_blocks": 32,
+      "numbered_steps": 14,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 420,
+      "approx_tokens": 4267
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_c-review_skills_c-review",
+    "skill_name": "c-review",
+    "path": "plugins/c-review/skills/c-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 191,
+      "approx_tokens": 3183
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_chrome-mcp-troubleshooting_skills_chrome-mcp-troubleshooting",
+    "skill_name": "chrome-mcp-troubleshooting",
+    "path": "plugins/chrome-mcp-troubleshooting/skills/chrome-mcp-troubleshooting/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 44,
+      "code_blocks": 8,
+      "numbered_steps": 10,
+      "bullet_items": 12,
+      "checkboxes": 0,
+      "line_count": 251,
+      "approx_tokens": 2630
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_code-improver_skills_code-improver",
+    "skill_name": "code-improver",
+    "path": "plugins/code-improver/skills/code-improver/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 2,
+      "numbered_steps": 3,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 121,
+      "approx_tokens": 1642
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_code-improver_skills_pr-improver",
+    "skill_name": "pr-improver",
+    "path": "plugins/code-improver/skills/pr-improver/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 9.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 2,
+      "numbered_steps": 4,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 129,
+      "approx_tokens": 1700
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_code-improver_skills_skill-improver",
+    "skill_name": "skill-improver",
+    "path": "plugins/code-improver/skills/skill-improver/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 12.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 2,
+      "numbered_steps": 3,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 138,
+      "approx_tokens": 1881
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_code-improver_tests_fixtures_pr-review-toolkit_skills_review-pr",
+    "skill_name": "review-pr",
+    "path": "plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 6.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 1,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 22,
+      "approx_tokens": 308
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_code-improver_tests_fixtures_review-panel_skills_panel-review",
+    "skill_name": "panel-review",
+    "path": "plugins/code-improver/tests/fixtures/review-panel/skills/panel-review/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 50.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 1,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 2,
+      "checkboxes": 0,
+      "line_count": 20,
+      "approx_tokens": 240
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_constant-time-analysis_skills_constant-time-analysis",
+    "skill_name": "constant-time-analysis",
+    "path": "plugins/constant-time-analysis/skills/constant-time-analysis/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 4,
+      "numbered_steps": 3,
+      "bullet_items": 14,
+      "checkboxes": 0,
+      "line_count": 185,
+      "approx_tokens": 3331
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_culture-index_skills_interpreting-culture-index",
+    "skill_name": "interpreting-culture-index",
+    "path": "plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 2,
+      "code_blocks": 5,
+      "numbered_steps": 23,
+      "bullet_items": 57,
+      "checkboxes": 0,
+      "line_count": 330,
+      "approx_tokens": 3652
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_cvss-scoring_skills_cvss-scoring",
+    "skill_name": "cvss-scoring",
+    "path": "plugins/cvss-scoring/skills/cvss-scoring/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 93.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 3,
+      "numbered_steps": 8,
+      "bullet_items": 62,
+      "checkboxes": 10,
+      "line_count": 248,
+      "approx_tokens": 3871
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_devcontainer-setup_skills_devcontainer-setup",
+    "skill_name": "devcontainer-setup",
+    "path": "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 18,
+      "numbered_steps": 22,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 303,
+      "approx_tokens": 2085
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_differential-review_skills_differential-review",
+    "skill_name": "differential-review",
+    "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 19,
+      "code_blocks": 5,
+      "numbered_steps": 18,
+      "bullet_items": 36,
+      "checkboxes": 7,
+      "line_count": 225,
+      "approx_tokens": 1891
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_dimensional-analysis_skills_dimensional-analysis",
+    "skill_name": "dimensional-analysis",
+    "path": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 2,
+      "numbered_steps": 4,
+      "bullet_items": 49,
+      "checkboxes": 0,
+      "line_count": 177,
+      "approx_tokens": 2514
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_dwarf-expert_skills_dwarf-expert",
+    "skill_name": "dwarf-expert",
+    "path": "plugins/dwarf-expert/skills/dwarf-expert/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 4.5,
+      "dependencies_10": 6.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 115,
+      "approx_tokens": 1525
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_entry-point-analyzer_skills_entry-point-analyzer",
+    "skill_name": "entry-point-analyzer",
+    "path": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 33,
+      "code_blocks": 3,
+      "numbered_steps": 15,
+      "bullet_items": 39,
+      "checkboxes": 0,
+      "line_count": 264,
+      "approx_tokens": 2712
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_firebase-apk-scanner_skills_firebase-apk-scanner",
+    "skill_name": "firebase-apk-scanner",
+    "path": "plugins/firebase-apk-scanner/skills/firebase-apk-scanner/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 2,
+      "numbered_steps": 14,
+      "bullet_items": 23,
+      "checkboxes": 0,
+      "line_count": 160,
+      "approx_tokens": 1727
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_fp-check_skills_fp-check",
+    "skill_name": "fp-check",
+    "path": "plugins/fp-check/skills/fp-check/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 82.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 0,
+      "numbered_steps": 7,
+      "bullet_items": 35,
+      "checkboxes": 0,
+      "line_count": 112,
+      "approx_tokens": 1708
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_gh-cli_skills_gh-cli",
+    "skill_name": "gh-cli",
+    "path": "plugins/gh-cli/skills/gh-cli/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 53.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 37,
+      "approx_tokens": 319
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_github-triage_skills_github-triage",
+    "skill_name": "github-triage",
+    "path": "plugins/github-triage/skills/github-triage/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 25,
+      "code_blocks": 11,
+      "numbered_steps": 13,
+      "bullet_items": 31,
+      "checkboxes": 0,
+      "line_count": 410,
+      "approx_tokens": 5865
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_goal-prompt_skills_goal-prompt",
+    "skill_name": "goal-prompt",
+    "path": "plugins/goal-prompt/skills/goal-prompt/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 90.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 13.5,
+      "verification_15": 12.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 4,
+      "numbered_steps": 5,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 83,
+      "approx_tokens": 1551
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_let-fate-decide_skills_let-fate-decide",
+    "skill_name": "let-fate-decide",
+    "path": "plugins/let-fate-decide/skills/let-fate-decide/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 90.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 3,
+      "numbered_steps": 11,
+      "bullet_items": 26,
+      "checkboxes": 0,
+      "line_count": 195,
+      "approx_tokens": 2607
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_modern-cpp_skills_modern-cpp",
+    "skill_name": "modern-cpp",
+    "path": "plugins/modern-cpp/skills/modern-cpp/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 6.0,
+      "verification_15": 6.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 4,
+      "numbered_steps": 0,
+      "bullet_items": 34,
+      "checkboxes": 10,
+      "line_count": 187,
+      "approx_tokens": 2204
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_modern-python_skills_modern-python",
+    "skill_name": "modern-python",
+    "path": "plugins/modern-python/skills/modern-python/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 95.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 39,
+      "code_blocks": 11,
+      "numbered_steps": 18,
+      "bullet_items": 30,
+      "checkboxes": 8,
+      "line_count": 333,
+      "approx_tokens": 2565
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_mutation-testing_skills_mutation-testing",
+    "skill_name": "mutation-testing",
+    "path": "plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 109,
+      "approx_tokens": 1575
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_open-sourcing_skills_open-sourcing",
+    "skill_name": "open-sourcing",
+    "path": "plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 12.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 2,
+      "numbered_steps": 10,
+      "bullet_items": 40,
+      "checkboxes": 0,
+      "line_count": 224,
+      "approx_tokens": 2658
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_patching-bugs_skills_implement-patch",
+    "skill_name": "implement-patch",
+    "path": "plugins/patching-bugs/skills/implement-patch/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 12.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 1,
+      "numbered_steps": 5,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 67,
+      "approx_tokens": 783
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_patching-bugs_skills_patching-bugs",
+    "skill_name": "patching-bugs",
+    "path": "plugins/patching-bugs/skills/patching-bugs/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 4,
+      "numbered_steps": 6,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 152,
+      "approx_tokens": 1844
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_patching-bugs_skills_prove-patch",
+    "skill_name": "prove-patch",
+    "path": "plugins/patching-bugs/skills/prove-patch/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 74.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 1,
+      "code_blocks": 1,
+      "numbered_steps": 4,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 84,
+      "approx_tokens": 1140
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_patching-bugs_skills_reproduce-bug",
+    "skill_name": "reproduce-bug",
+    "path": "plugins/patching-bugs/skills/reproduce-bug/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 69.0,
+    "breakdown": {
+      "instruction_clarity_15": 12.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 3.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 1,
+      "numbered_steps": 4,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 740
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_patching-bugs_skills_validate-bug",
+    "skill_name": "validate-bug",
+    "path": "plugins/patching-bugs/skills/validate-bug/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 70.5,
+    "breakdown": {
+      "instruction_clarity_15": 12.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 1,
+      "numbered_steps": 4,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 51,
+      "approx_tokens": 496
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_post-patch-validation_skills_post-patch-validation",
+    "skill_name": "post-patch-validation",
+    "path": "plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 88.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 7,
+      "numbered_steps": 6,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 261,
+      "approx_tokens": 3898
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_property-based-testing_skills_property-based-testing",
+    "skill_name": "property-based-testing",
+    "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 59.5,
+    "breakdown": {
+      "instruction_clarity_15": 4.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 2,
+      "checkboxes": 0,
+      "line_count": 68,
+      "approx_tokens": 1088
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_adjudicate-regression",
+    "skill_name": "adjudicate-regression",
+    "path": "plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 13.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 56,
+      "approx_tokens": 673
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_hunt-regressions",
+    "skill_name": "hunt-regressions",
+    "path": "plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 72.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 47,
+      "approx_tokens": 533
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_prepare-regression",
+    "skill_name": "prepare-regression",
+    "path": "plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 3.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 47,
+      "approx_tokens": 525
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_regression-hunt",
+    "skill_name": "regression-hunt",
+    "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 8,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 87,
+      "approx_tokens": 1201
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_replay-regression",
+    "skill_name": "replay-regression",
+    "path": "plugins/regression-hunt/skills/replay-regression/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 46,
+      "approx_tokens": 511
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_report-regressions",
+    "skill_name": "report-regressions",
+    "path": "plugins/regression-hunt/skills/report-regressions/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 10.0,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 51,
+      "approx_tokens": 607
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_regression-hunt_skills_reproduce-regression",
+    "skill_name": "reproduce-regression",
+    "path": "plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 7.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 5,
+      "checkboxes": 0,
+      "line_count": 48,
+      "approx_tokens": 542
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_review-walkthrough_skills_review-walkthrough",
+    "skill_name": "review-walkthrough",
+    "path": "plugins/review-walkthrough/skills/review-walkthrough/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 10.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 12.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 121,
+      "approx_tokens": 1716
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_rust-review_skills_rust-review",
+    "skill_name": "rust-review",
+    "path": "plugins/rust-review/skills/rust-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 43,
+      "code_blocks": 11,
+      "numbered_steps": 10,
+      "bullet_items": 40,
+      "checkboxes": 0,
+      "line_count": 406,
+      "approx_tokens": 11161
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_second-opinion_skills_second-opinion",
+    "skill_name": "second-opinion",
+    "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 63.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 3.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 101,
+      "approx_tokens": 1286
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_semgrep-rule-creator_skills_semgrep-rule-creator",
+    "skill_name": "semgrep-rule-creator",
+    "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 23,
+      "code_blocks": 7,
+      "numbered_steps": 7,
+      "bullet_items": 37,
+      "checkboxes": 7,
+      "line_count": 165,
+      "approx_tokens": 1864
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_semgrep-rule-variant-creator_skills_semgrep-rule-variant-creator",
+    "skill_name": "semgrep-rule-variant-creator",
+    "path": "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 84.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 4,
+      "numbered_steps": 3,
+      "bullet_items": 4,
+      "checkboxes": 0,
+      "line_count": 223,
+      "approx_tokens": 3498
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_sharp-edges_skills_sharp-edges",
+    "skill_name": "sharp-edges",
+    "path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 93.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 8,
+      "numbered_steps": 10,
+      "bullet_items": 64,
+      "checkboxes": 8,
+      "line_count": 293,
+      "approx_tokens": 3026
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_spec-to-code-compliance_skills_spec-to-code-compliance",
+    "skill_name": "spec-to-code-compliance",
+    "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 68.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 115,
+      "approx_tokens": 1906
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_static-analysis_skills_codeql",
+    "skill_name": "codeql",
+    "path": "plugins/static-analysis/skills/codeql/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 96.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 11.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 28,
+      "code_blocks": 5,
+      "numbered_steps": 6,
+      "bullet_items": 29,
+      "checkboxes": 11,
+      "line_count": 295,
+      "approx_tokens": 4691
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_static-analysis_skills_sarif-parsing",
+    "skill_name": "sarif-parsing",
+    "path": "plugins/static-analysis/skills/sarif-parsing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 49,
+      "code_blocks": 15,
+      "numbered_steps": 11,
+      "bullet_items": 32,
+      "checkboxes": 0,
+      "line_count": 493,
+      "approx_tokens": 4562
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_static-analysis_skills_semgrep",
+    "skill_name": "semgrep",
+    "path": "plugins/static-analysis/skills/semgrep/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 94.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 11.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 20,
+      "code_blocks": 6,
+      "numbered_steps": 8,
+      "bullet_items": 29,
+      "checkboxes": 18,
+      "line_count": 273,
+      "approx_tokens": 3792
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_supply-chain-risk-auditor_skills_supply-chain-risk-auditor",
+    "skill_name": "supply-chain-risk-auditor",
+    "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 1,
+      "numbered_steps": 5,
+      "bullet_items": 23,
+      "checkboxes": 0,
+      "line_count": 122,
+      "approx_tokens": 1771
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_address-sanitizer",
+    "skill_name": "address-sanitizer",
+    "path": "plugins/testing-handbook-skills/skills/address-sanitizer/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 70.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 30,
+      "code_blocks": 17,
+      "numbered_steps": 0,
+      "bullet_items": 53,
+      "checkboxes": 0,
+      "line_count": 339,
+      "approx_tokens": 2970
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_aflpp",
+    "skill_name": "aflpp",
+    "path": "plugins/testing-handbook-skills/skills/aflpp/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 78.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 13.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 69,
+      "code_blocks": 39,
+      "numbered_steps": 2,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 644,
+      "approx_tokens": 5755
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_atheris",
+    "skill_name": "atheris",
+    "path": "plugins/testing-handbook-skills/skills/atheris/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 57,
+      "code_blocks": 24,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 482,
+      "approx_tokens": 3802
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_cargo-fuzz",
+    "skill_name": "cargo-fuzz",
+    "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 77.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 48,
+      "code_blocks": 30,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 452,
+      "approx_tokens": 3055
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_constant-time-testing",
+    "skill_name": "constant-time-testing",
+    "path": "plugins/testing-handbook-skills/skills/constant-time-testing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 40,
+      "code_blocks": 9,
+      "numbered_steps": 16,
+      "bullet_items": 44,
+      "checkboxes": 0,
+      "line_count": 505,
+      "approx_tokens": 5373
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_coverage-analysis",
+    "skill_name": "coverage-analysis",
+    "path": "plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 80.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 55,
+      "code_blocks": 32,
+      "numbered_steps": 5,
+      "bullet_items": 30,
+      "checkboxes": 0,
+      "line_count": 604,
+      "approx_tokens": 5402
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_fuzzing-dictionary",
+    "skill_name": "fuzzing-dictionary",
+    "path": "plugins/testing-handbook-skills/skills/fuzzing-dictionary/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 76.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 45,
+      "code_blocks": 14,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 295,
+      "approx_tokens": 2562
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_fuzzing-obstacles",
+    "skill_name": "fuzzing-obstacles",
+    "path": "plugins/testing-handbook-skills/skills/fuzzing-obstacles/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 41,
+      "code_blocks": 14,
+      "numbered_steps": 15,
+      "bullet_items": 40,
+      "checkboxes": 0,
+      "line_count": 424,
+      "approx_tokens": 4061
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_harness-writing",
+    "skill_name": "harness-writing",
+    "path": "plugins/testing-handbook-skills/skills/harness-writing/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 35,
+      "code_blocks": 28,
+      "numbered_steps": 0,
+      "bullet_items": 50,
+      "checkboxes": 0,
+      "line_count": 612,
+      "approx_tokens": 5458
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_libafl",
+    "skill_name": "libafl",
+    "path": "plugins/testing-handbook-skills/skills/libafl/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 78.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 41,
+      "code_blocks": 47,
+      "numbered_steps": 7,
+      "bullet_items": 16,
+      "checkboxes": 0,
+      "line_count": 623,
+      "approx_tokens": 4441
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_libfuzzer",
+    "skill_name": "libfuzzer",
+    "path": "plugins/testing-handbook-skills/skills/libfuzzer/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 80.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 70,
+      "code_blocks": 58,
+      "numbered_steps": 2,
+      "bullet_items": 47,
+      "checkboxes": 0,
+      "line_count": 793,
+      "approx_tokens": 6256
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_ossfuzz",
+    "skill_name": "ossfuzz",
+    "path": "plugins/testing-handbook-skills/skills/ossfuzz/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 43,
+      "code_blocks": 17,
+      "numbered_steps": 4,
+      "bullet_items": 48,
+      "checkboxes": 0,
+      "line_count": 425,
+      "approx_tokens": 4291
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_ruzzy",
+    "skill_name": "ruzzy",
+    "path": "plugins/testing-handbook-skills/skills/ruzzy/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 81.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 42,
+      "code_blocks": 23,
+      "numbered_steps": 3,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 441,
+      "approx_tokens": 3151
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_testing-handbook-generator",
+    "skill_name": "testing-handbook-generator",
+    "path": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 85.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 15.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 4.0
+    },
+    "metrics": {
+      "headings": 29,
+      "code_blocks": 10,
+      "numbered_steps": 34,
+      "bullet_items": 48,
+      "checkboxes": 10,
+      "line_count": 369,
+      "approx_tokens": 3566
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_testing-handbook-skills_skills_wycheproof",
+    "skill_name": "wycheproof",
+    "path": "plugins/testing-handbook-skills/skills/wycheproof/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 81.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 3.5
+    },
+    "metrics": {
+      "headings": 42,
+      "code_blocks": 12,
+      "numbered_steps": 15,
+      "bullet_items": 42,
+      "checkboxes": 0,
+      "line_count": 531,
+      "approx_tokens": 5041
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_audit-augmentation",
+    "skill_name": "audit-augmentation",
+    "path": "plugins/trailmark/skills/audit-augmentation/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 83.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 2.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 24,
+      "code_blocks": 7,
+      "numbered_steps": 4,
+      "bullet_items": 25,
+      "checkboxes": 5,
+      "line_count": 235,
+      "approx_tokens": 2391
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_crypto-protocol-diagram",
+    "skill_name": "crypto-protocol-diagram",
+    "path": "plugins/trailmark/skills/crypto-protocol-diagram/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 6,
+      "numbered_steps": 0,
+      "bullet_items": 79,
+      "checkboxes": 11,
+      "line_count": 440,
+      "approx_tokens": 4736
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_diagramming-code",
+    "skill_name": "diagramming-code",
+    "path": "plugins/trailmark/skills/diagramming-code/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 83.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 21,
+      "code_blocks": 10,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 6,
+      "line_count": 205,
+      "approx_tokens": 1745
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_genotoxic",
+    "skill_name": "genotoxic",
+    "path": "plugins/trailmark/skills/genotoxic/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 93.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 13.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 34,
+      "code_blocks": 7,
+      "numbered_steps": 3,
+      "bullet_items": 39,
+      "checkboxes": 11,
+      "line_count": 340,
+      "approx_tokens": 3310
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_graph-evolution",
+    "skill_name": "graph-evolution",
+    "path": "plugins/trailmark/skills/graph-evolution/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 91.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 10.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 9,
+      "numbered_steps": 9,
+      "bullet_items": 32,
+      "checkboxes": 15,
+      "line_count": 352,
+      "approx_tokens": 3447
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_mermaid-to-proverif",
+    "skill_name": "mermaid-to-proverif",
+    "path": "plugins/trailmark/skills/mermaid-to-proverif/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 89.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 16,
+      "code_blocks": 16,
+      "numbered_steps": 11,
+      "bullet_items": 46,
+      "checkboxes": 18,
+      "line_count": 465,
+      "approx_tokens": 4716
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_slicing-code-context",
+    "skill_name": "slicing-code-context",
+    "path": "plugins/trailmark/skills/slicing-code-context/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 2,
+      "numbered_steps": 7,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 179,
+      "approx_tokens": 2184
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_taint-trace",
+    "skill_name": "taint-trace",
+    "path": "plugins/trailmark/skills/taint-trace/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 12.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 147,
+      "approx_tokens": 2441
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark-finding-triage",
+    "skill_name": "trailmark-finding-triage",
+    "path": "plugins/trailmark/skills/trailmark-finding-triage/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 89.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 30,
+      "checkboxes": 5,
+      "line_count": 169,
+      "approx_tokens": 1992
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark-review-gate",
+    "skill_name": "trailmark-review-gate",
+    "path": "plugins/trailmark/skills/trailmark-review-gate/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 88.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 10.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 29,
+      "checkboxes": 5,
+      "line_count": 112,
+      "approx_tokens": 1140
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark-structural",
+    "skill_name": "trailmark-structural",
+    "path": "plugins/trailmark/skills/trailmark-structural/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 77.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 4,
+      "numbered_steps": 0,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 167,
+      "approx_tokens": 1589
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark-summary",
+    "skill_name": "trailmark-summary",
+    "path": "plugins/trailmark/skills/trailmark-summary/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 79.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 4,
+      "numbered_steps": 3,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 99,
+      "approx_tokens": 950
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark-variant-neighborhood",
+    "skill_name": "trailmark-variant-neighborhood",
+    "path": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 7.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 29,
+      "checkboxes": 5,
+      "line_count": 109,
+      "approx_tokens": 1100
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_trailmark",
+    "skill_name": "trailmark",
+    "path": "plugins/trailmark/skills/trailmark/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 37,
+      "code_blocks": 9,
+      "numbered_steps": 4,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 387,
+      "approx_tokens": 4452
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_trailmark_skills_vector-forge",
+    "skill_name": "vector-forge",
+    "path": "plugins/trailmark/skills/vector-forge/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 94.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 43,
+      "code_blocks": 6,
+      "numbered_steps": 18,
+      "bullet_items": 52,
+      "checkboxes": 11,
+      "line_count": 478,
+      "approx_tokens": 4940
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_variant-analysis_skills_variant-analysis",
+    "skill_name": "variant-analysis",
+    "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 9.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 8,
+      "checkboxes": 0,
+      "line_count": 76,
+      "approx_tokens": 985
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_vulnerability-triage-brocards_skills_vulnerability-triage-brocards",
+    "skill_name": "vulnerability-triage-brocards",
+    "path": "plugins/vulnerability-triage-brocards/skills/vulnerability-triage-brocards/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 87.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 18,
+      "code_blocks": 2,
+      "numbered_steps": 0,
+      "bullet_items": 21,
+      "checkboxes": 0,
+      "line_count": 208,
+      "approx_tokens": 2232
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_writing-lean-proofs_skills_writing-lean-proofs",
+    "skill_name": "writing-lean-proofs",
+    "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 93.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 12.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 13,
+      "code_blocks": 2,
+      "numbered_steps": 4,
+      "bullet_items": 41,
+      "checkboxes": 0,
+      "line_count": 259,
+      "approx_tokens": 4042
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_yara-authoring_skills_yara-rule-authoring",
+    "skill_name": "yara-rule-authoring",
+    "path": "plugins/yara-authoring/skills/yara-rule-authoring/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 94.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 30,
+      "code_blocks": 10,
+      "numbered_steps": 17,
+      "bullet_items": 40,
+      "checkboxes": 14,
+      "line_count": 451,
+      "approx_tokens": 6282
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "trailofbits__skills__plugins_zeroize-audit_skills_zeroize-audit",
+    "skill_name": "zeroize-audit",
+    "path": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 88.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 8.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 26,
+      "code_blocks": 2,
+      "numbered_steps": 10,
+      "bullet_items": 49,
+      "checkboxes": 0,
+      "line_count": 387,
+      "approx_tokens": 6738
+    },
+    "validation_status": "VALID"
+  }
+]

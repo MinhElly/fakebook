@@ -1,0 +1,351 @@
+{
+  "created_at_utc": "2026-12-02T10:03:36.373847+00:00",
+  "repetitions_per_condition": 3,
+  "total_categories": 7,
+  "total_skills_benchmarked": 31,
+  "total_baselines": 7,
+  "total_runs_planned": 114,
+  "repositories_covered_count": 14,
+  "repositories_covered": [
+    "Dancan254__spring-boot-skills",
+    "DietrichGebert__ponytail",
+    "JuliusBrussee__caveman",
+    "addyosmani__agent-skills",
+    "anthropics__skills",
+    "mattpocock__skills",
+    "muratcankoylan__Agent-Skills-for-Context-Engineering",
+    "obra__superpowers",
+    "openai__skills",
+    "rrezartprebreza__spring-boot-skills",
+    "supabase__agent-skills",
+    "trailofbits__skills",
+    "vercel-labs__agent-skills",
+    "wshobson__agents"
+  ],
+  "categories": {
+    "coding": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_debugging-and-error-recovery",
+        "skill_name": "debugging-and-error-recovery",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/debugging-and-error-recovery/SKILL.md",
+        "content_sha256": "95e393819043b50b3ba6f4d89f0fea620d03e560eb52b592b3eb7a41836aaea1",
+        "static_quality_score": 92.5,
+        "approx_tokens": 2700
+      },
+      {
+        "skill_id": "obra__superpowers__skills_systematic-debugging",
+        "skill_name": "systematic-debugging",
+        "repo_id": "obra__superpowers",
+        "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "original_file_path": "skills/systematic-debugging/SKILL.md",
+        "content_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+        "static_quality_score": 79.5,
+        "approx_tokens": 2376
+      },
+      {
+        "skill_id": "mattpocock__skills__skills_engineering_diagnosing-bugs",
+        "skill_name": "diagnosing-bugs",
+        "repo_id": "mattpocock__skills",
+        "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "original_file_path": "skills/engineering/diagnosing-bugs/SKILL.md",
+        "content_sha256": "aa87b0ac245c6d1b203c4678eb34dc101af02291448780c55c5e58ccc1619bd7",
+        "static_quality_score": 91.5,
+        "approx_tokens": 2199
+      },
+      {
+        "skill_id": "JuliusBrussee__caveman__skills_surgical-patch",
+        "skill_name": "surgical-patch",
+        "repo_id": "JuliusBrussee__caveman",
+        "commit_sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+        "original_file_path": "skills/surgical-patch/SKILL.md",
+        "content_sha256": "81ea9f7b51409970099e04b98875dd65806cd35472f9a774b847030328187387",
+        "static_quality_score": 50.0,
+        "approx_tokens": 166
+      }
+    ],
+    "architecture": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_api-and-interface-design",
+        "skill_name": "api-and-interface-design",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/api-and-interface-design/SKILL.md",
+        "content_sha256": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0",
+        "static_quality_score": 83.0,
+        "approx_tokens": 3715
+      },
+      {
+        "skill_id": "mattpocock__skills__skills_engineering_codebase-design",
+        "skill_name": "codebase-design",
+        "repo_id": "mattpocock__skills",
+        "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "original_file_path": "skills/engineering/codebase-design/SKILL.md",
+        "content_sha256": "362b0bec828219d9f4b08ca7c466164e67253bdd817359258e60d2e9c5692a8f",
+        "static_quality_score": 74.5,
+        "approx_tokens": 1545
+      },
+      {
+        "skill_id": "rrezartprebreza__spring-boot-skills__skills_spring-boot-4_domain-driven-design",
+        "skill_name": "domain-driven-design",
+        "repo_id": "rrezartprebreza__spring-boot-skills",
+        "commit_sha": "b90c3dbd9699c0d0bfb81660c857ef58262168e6",
+        "original_file_path": "skills/spring-boot-4/domain-driven-design/SKILL.md",
+        "content_sha256": "fe724e6c6a906224225d81b44f8a96c5cff6ab9c07ad39503c07c6ad7606d64d",
+        "static_quality_score": 63.5,
+        "approx_tokens": 2194
+      },
+      {
+        "skill_id": "wshobson__agents__plugins_backend-development_skills_architecture-patterns",
+        "skill_name": "architecture-patterns",
+        "repo_id": "wshobson__agents",
+        "commit_sha": "c96b5f6552dba32e4492307493ee613581430715",
+        "original_file_path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+        "content_sha256": "fb3ea9a26405bc82b8bbbfd2250f15fb13995d09ae4ade999058633044a01562",
+        "static_quality_score": 66.0,
+        "approx_tokens": 2022
+      }
+    ],
+    "code-review": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_code-review-and-quality",
+        "skill_name": "code-review-and-quality",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/code-review-and-quality/SKILL.md",
+        "content_sha256": "bf8aed920c98c5636a6d3417a09ab23cc33b0e5fc05853fc9744e12f36183366",
+        "static_quality_score": 95.5,
+        "approx_tokens": 5393
+      },
+      {
+        "skill_id": "trailofbits__skills__plugins_differential-review_skills_differential-review",
+        "skill_name": "differential-review",
+        "repo_id": "trailofbits__skills",
+        "commit_sha": "149d7b21f4067765b82e67029730b42d228ef4b4",
+        "original_file_path": "plugins/differential-review/skills/differential-review/SKILL.md",
+        "content_sha256": "dfdfebb578c6faae1086ec3183fd737e02a225d413185eb705b2e31fd5db9efe",
+        "static_quality_score": 89.5,
+        "approx_tokens": 1891
+      },
+      {
+        "skill_id": "wshobson__agents__plugins_developer-essentials_skills_code-review-excellence",
+        "skill_name": "code-review-excellence",
+        "repo_id": "wshobson__agents",
+        "commit_sha": "c96b5f6552dba32e4492307493ee613581430715",
+        "original_file_path": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+        "content_sha256": "8846cd288ae95524d9dbb97a253c144398e82b5a4cd1c1f2ff984c07522be234",
+        "static_quality_score": 87.5,
+        "approx_tokens": 1758
+      },
+      {
+        "skill_id": "JuliusBrussee__caveman__skills_caveman-evidence-review",
+        "skill_name": "caveman-evidence-review",
+        "repo_id": "JuliusBrussee__caveman",
+        "commit_sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+        "original_file_path": "skills/caveman-evidence-review/SKILL.md",
+        "content_sha256": "05bd896c76a41918fe7b87113dabe852117727a579a7e445891aa41391ed57c2",
+        "static_quality_score": 82.5,
+        "approx_tokens": 926
+      },
+      {
+        "skill_id": "DietrichGebert__ponytail__skills_ponytail-review",
+        "skill_name": "ponytail-review",
+        "repo_id": "DietrichGebert__ponytail",
+        "commit_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "original_file_path": "skills/ponytail-review/SKILL.md",
+        "content_sha256": "affa0eedca467b58699fafbea28f6f85352aa3e7f23785964bf42f029a291504",
+        "static_quality_score": 72.5,
+        "approx_tokens": 1311
+      },
+      {
+        "skill_id": "openai__skills__skills_curated_security-best-practices",
+        "skill_name": "security-best-practices",
+        "repo_id": "openai__skills",
+        "commit_sha": "49f948faa9258a0c61caceaf225e179651397431",
+        "original_file_path": "skills/.curated/security-best-practices/SKILL.md",
+        "content_sha256": "7a889544c0ae67982a918a4b28569cc93f7426ae39306a0cb786603445714162",
+        "static_quality_score": 75.0,
+        "approx_tokens": 2174
+      }
+    ],
+    "testing": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_test-driven-development",
+        "skill_name": "test-driven-development",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/test-driven-development/SKILL.md",
+        "content_sha256": "e091e4569a448c03bce50e2eef565f10c04a24d58392b454ae625804132f2ac0",
+        "static_quality_score": 95.5,
+        "approx_tokens": 4189
+      },
+      {
+        "skill_id": "obra__superpowers__skills_test-driven-development",
+        "skill_name": "test-driven-development",
+        "repo_id": "obra__superpowers",
+        "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "original_file_path": "skills/test-driven-development/SKILL.md",
+        "content_sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "static_quality_score": 79.5,
+        "approx_tokens": 2389
+      },
+      {
+        "skill_id": "mattpocock__skills__skills_engineering_tdd",
+        "skill_name": "tdd",
+        "repo_id": "mattpocock__skills",
+        "commit_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "original_file_path": "skills/engineering/tdd/SKILL.md",
+        "content_sha256": "969583080caf842ae86a53501a0091eced13fd89cad65d3aa75c09112318ff33",
+        "static_quality_score": 58.5,
+        "approx_tokens": 914
+      },
+      {
+        "skill_id": "rrezartprebreza__spring-boot-skills__skills_spring-boot-4_testing-pyramid",
+        "skill_name": "testing-pyramid",
+        "repo_id": "rrezartprebreza__spring-boot-skills",
+        "commit_sha": "b90c3dbd9699c0d0bfb81660c857ef58262168e6",
+        "original_file_path": "skills/spring-boot-4/testing-pyramid/SKILL.md",
+        "content_sha256": "e0516b81464063142b557aef2eff147ef92822c6909754977e23e29617efa870",
+        "static_quality_score": 87.5,
+        "approx_tokens": 3051
+      }
+    ],
+    "database": [
+      {
+        "skill_id": "supabase__agent-skills__skills_supabase-postgres-best-practices",
+        "skill_name": "supabase-postgres-best-practices",
+        "repo_id": "supabase__agent-skills",
+        "commit_sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "original_file_path": "skills/supabase-postgres-best-practices/SKILL.md",
+        "content_sha256": "4d7d1bd60f2ad7fd0d510269279519059dcc630d832f4c241d90735244c70525",
+        "static_quality_score": 49.5,
+        "approx_tokens": 823
+      },
+      {
+        "skill_id": "wshobson__agents__plugins_developer-essentials_skills_sql-optimization-patterns",
+        "skill_name": "sql-optimization-patterns",
+        "repo_id": "wshobson__agents",
+        "commit_sha": "c96b5f6552dba32e4492307493ee613581430715",
+        "original_file_path": "plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+        "content_sha256": "a91fcbf60a2750518183e71302cdd872f1a84551bd0d384316b65fc3c0aa702c",
+        "static_quality_score": 65.5,
+        "approx_tokens": 1543
+      },
+      {
+        "skill_id": "Dancan254__spring-boot-skills__skills_spring-data-jpa",
+        "skill_name": "spring-data-jpa",
+        "repo_id": "Dancan254__spring-boot-skills",
+        "commit_sha": "b9857f69c5d3237bfce8e2ca1a9cad7257139e1a",
+        "original_file_path": "skills/spring-data-jpa/SKILL.md",
+        "content_sha256": "a552e91e97ad5e18ea97451df2d8ad4130ba5db966e091694b3f84cdb01449bc",
+        "static_quality_score": 83.0,
+        "approx_tokens": 2430
+      },
+      {
+        "skill_id": "rrezartprebreza__spring-boot-skills__skills_spring-boot-4_transactional-patterns",
+        "skill_name": "transactional-patterns",
+        "repo_id": "rrezartprebreza__spring-boot-skills",
+        "commit_sha": "b90c3dbd9699c0d0bfb81660c857ef58262168e6",
+        "original_file_path": "skills/spring-boot-4/transactional-patterns/SKILL.md",
+        "content_sha256": "a9689f9b41384214d273ad2963a1e4f556d2802eb8500a448155997884a688fb",
+        "static_quality_score": 79.5,
+        "approx_tokens": 2875
+      }
+    ],
+    "frontend": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_frontend-ui-engineering",
+        "skill_name": "frontend-ui-engineering",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/frontend-ui-engineering/SKILL.md",
+        "content_sha256": "f433fd2f53ed5310855e6c4135a0ba073818f2266e92f64b4ad561da046ff21a",
+        "static_quality_score": 98.5,
+        "approx_tokens": 3135
+      },
+      {
+        "skill_id": "vercel-labs__agent-skills__skills_react-best-practices",
+        "skill_name": "vercel-react-best-practices",
+        "repo_id": "vercel-labs__agent-skills",
+        "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "original_file_path": "skills/react-best-practices/SKILL.md",
+        "content_sha256": "3286ace648b4d740317b9c1cb7fbd38600eaacc62a8b57ea5e06fd2992b5582e",
+        "static_quality_score": 51.5,
+        "approx_tokens": 1850
+      },
+      {
+        "skill_id": "vercel-labs__agent-skills__skills_composition-patterns",
+        "skill_name": "vercel-composition-patterns",
+        "repo_id": "vercel-labs__agent-skills",
+        "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "original_file_path": "skills/composition-patterns/SKILL.md",
+        "content_sha256": "fb8f849b4d46c0c4d364ae6fb398a5cb693b54f9a4c31765a1ec0689c7cb93d5",
+        "static_quality_score": 52.5,
+        "approx_tokens": 742
+      },
+      {
+        "skill_id": "anthropics__skills__skills_frontend-design",
+        "skill_name": "frontend-design",
+        "repo_id": "anthropics__skills",
+        "commit_sha": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "original_file_path": "skills/frontend-design/SKILL.md",
+        "content_sha256": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8",
+        "static_quality_score": 63.0,
+        "approx_tokens": 2358
+      }
+    ],
+    "context-optimization": [
+      {
+        "skill_id": "addyosmani__agent-skills__skills_context-engineering",
+        "skill_name": "context-engineering",
+        "repo_id": "addyosmani__agent-skills",
+        "commit_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "original_file_path": "skills/context-engineering/SKILL.md",
+        "content_sha256": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b",
+        "static_quality_score": 90.5,
+        "approx_tokens": 3741
+      },
+      {
+        "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-compression",
+        "skill_name": "context-compression",
+        "repo_id": "muratcankoylan__Agent-Skills-for-Context-Engineering",
+        "commit_sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "original_file_path": "skills/context-compression/SKILL.md",
+        "content_sha256": "44713b4f18c73ee1965d385a1d37ccd3eba3228443531a6dfe750dec4eca5a93",
+        "static_quality_score": 79.0,
+        "approx_tokens": 4765
+      },
+      {
+        "skill_id": "muratcankoylan__Agent-Skills-for-Context-Engineering__skills_context-optimization",
+        "skill_name": "context-optimization",
+        "repo_id": "muratcankoylan__Agent-Skills-for-Context-Engineering",
+        "commit_sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "original_file_path": "skills/context-optimization/SKILL.md",
+        "content_sha256": "73b866e8fbbed8b49a1dafbccbbccd8a96f472bc73e4268f2d75cf4052ac4bd0",
+        "static_quality_score": 80.0,
+        "approx_tokens": 4121
+      },
+      {
+        "skill_id": "JuliusBrussee__caveman__skills_caveman",
+        "skill_name": "caveman",
+        "repo_id": "JuliusBrussee__caveman",
+        "commit_sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+        "original_file_path": "skills/caveman/SKILL.md",
+        "content_sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+        "static_quality_score": 63.5,
+        "approx_tokens": 1169
+      },
+      {
+        "skill_id": "DietrichGebert__ponytail__skills_ponytail",
+        "skill_name": "ponytail",
+        "repo_id": "DietrichGebert__ponytail",
+        "commit_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "original_file_path": "skills/ponytail/SKILL.md",
+        "content_sha256": "f18008471528f0adde90a560d053f85935eed5cee26c447b7177ad24472bcf32",
+        "static_quality_score": 77.0,
+        "approx_tokens": 887
+      }
+    ]
+  }
+}

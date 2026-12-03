@@ -1,0 +1,1122 @@
+[
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_ask-matt",
+    "skill_name": "ask-matt",
+    "path": "skills/engineering/ask-matt/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 27,
+      "checkboxes": 0,
+      "line_count": 97,
+      "approx_tokens": 3169
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_code-review",
+    "skill_name": "code-review",
+    "path": "skills/engineering/code-review/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 89,
+      "approx_tokens": 1695
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_codebase-design",
+    "skill_name": "codebase-design",
+    "path": "skills/engineering/codebase-design/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 74.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 4,
+      "numbered_steps": 3,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 114,
+      "approx_tokens": 1545
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_diagnosing-bugs",
+    "skill_name": "diagnosing-bugs",
+    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 91.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 15.0,
+      "verification_15": 15.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 14,
+      "code_blocks": 0,
+      "numbered_steps": 18,
+      "bullet_items": 15,
+      "checkboxes": 12,
+      "line_count": 138,
+      "approx_tokens": 2199
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_domain-modeling",
+    "skill_name": "domain-modeling",
+    "path": "skills/engineering/domain-modeling/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 62.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 2,
+      "numbered_steps": 3,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 74,
+      "approx_tokens": 824
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_grill-with-docs",
+    "skill_name": "grill-with-docs",
+    "path": "skills/engineering/grill-with-docs/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 26.0,
+    "breakdown": {
+      "instruction_clarity_15": 0.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 7,
+      "approx_tokens": 63
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_implement-spec",
+    "skill_name": "implement-spec",
+    "path": "skills/engineering/implement-spec/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 54.5,
+    "breakdown": {
+      "instruction_clarity_15": 9.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 2.5,
+      "workflow_quality_15": 12.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 1,
+      "code_blocks": 0,
+      "numbered_steps": 9,
+      "bullet_items": 3,
+      "checkboxes": 0,
+      "line_count": 42,
+      "approx_tokens": 719
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_implement",
+    "skill_name": "implement",
+    "path": "skills/engineering/implement/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 29.5,
+    "breakdown": {
+      "instruction_clarity_15": 0.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 17,
+      "approx_tokens": 167
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_improve-codebase-architecture",
+    "skill_name": "improve-codebase-architecture",
+    "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 58.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 19,
+      "checkboxes": 0,
+      "line_count": 71,
+      "approx_tokens": 1524
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_pr",
+    "skill_name": "pr",
+    "path": "skills/engineering/pr/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 66.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 8.5,
+      "workflow_quality_15": 3.5,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 11,
+      "numbered_steps": 0,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 170,
+      "approx_tokens": 1069
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_prototype",
+    "skill_name": "prototype",
+    "path": "skills/engineering/prototype/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 3,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 2,
+      "checkboxes": 0,
+      "line_count": 26,
+      "approx_tokens": 737
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_research",
+    "skill_name": "research",
+    "path": "skills/engineering/research/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 43.0,
+    "breakdown": {
+      "instruction_clarity_15": 2.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 12,
+      "approx_tokens": 211
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_retro",
+    "skill_name": "retro",
+    "path": "skills/engineering/retro/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 59.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 2.5,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 4,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 44,
+      "approx_tokens": 1103
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_setup-matt-pocock-skills",
+    "skill_name": "setup-matt-pocock-skills",
+    "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 54.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 120,
+      "approx_tokens": 1911
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_tdd",
+    "skill_name": "tdd",
+    "path": "skills/engineering/tdd/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "TESTING",
+    "static_quality_score": 58.5,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 38,
+      "approx_tokens": 914
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_to-spec",
+    "skill_name": "to-spec",
+    "path": "skills/engineering/to-spec/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "ARCHITECTURE",
+    "static_quality_score": 67.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 10,
+      "checkboxes": 0,
+      "line_count": 75,
+      "approx_tokens": 779
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_to-tickets",
+    "skill_name": "to-tickets",
+    "path": "skills/engineering/to-tickets/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 65.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 10.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 4,
+      "line_count": 105,
+      "approx_tokens": 1468
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_triage",
+    "skill_name": "triage",
+    "path": "skills/engineering/triage/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 72.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 4.5,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 2,
+      "numbered_steps": 8,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 112,
+      "approx_tokens": 1667
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_wayfinder",
+    "skill_name": "wayfinder",
+    "path": "skills/engineering/wayfinder/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 73.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 3.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 17,
+      "code_blocks": 2,
+      "numbered_steps": 11,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 128,
+      "approx_tokens": 3134
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_engineering_wizard",
+    "skill_name": "wizard",
+    "path": "skills/engineering/wizard/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 58.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 5.0,
+      "verification_15": 4.5,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 44,
+      "approx_tokens": 1039
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_chief-of-staff",
+    "skill_name": "chief-of-staff",
+    "path": "skills/in-progress/chief-of-staff/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 61.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 55,
+      "approx_tokens": 1131
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_claude-handoff",
+    "skill_name": "claude-handoff",
+    "path": "skills/in-progress/claude-handoff/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 29.5,
+    "breakdown": {
+      "instruction_clarity_15": 3.5,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 18,
+      "approx_tokens": 360
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_loop-me",
+    "skill_name": "loop-me",
+    "path": "skills/in-progress/loop-me/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 60.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 8.5,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 6,
+      "checkboxes": 0,
+      "line_count": 32,
+      "approx_tokens": 638
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_perfect-docs",
+    "skill_name": "perfect-docs",
+    "path": "skills/in-progress/perfect-docs/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 7.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 18,
+      "checkboxes": 0,
+      "line_count": 66,
+      "approx_tokens": 1239
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_setup-ts-deep-modules",
+    "skill_name": "setup-ts-deep-modules",
+    "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 66.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 7.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 5.5
+    },
+    "metrics": {
+      "headings": 11,
+      "code_blocks": 1,
+      "numbered_steps": 7,
+      "bullet_items": 13,
+      "checkboxes": 0,
+      "line_count": 102,
+      "approx_tokens": 1908
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_software-factory",
+    "skill_name": "software-factory",
+    "path": "skills/in-progress/software-factory/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 62.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 8.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 6,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 98,
+      "approx_tokens": 1552
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_writing-beats",
+    "skill_name": "writing-beats",
+    "path": "skills/in-progress/writing-beats/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 50.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 11.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 0,
+      "numbered_steps": 5,
+      "bullet_items": 9,
+      "checkboxes": 0,
+      "line_count": 67,
+      "approx_tokens": 1229
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_writing-fragments",
+    "skill_name": "writing-fragments",
+    "path": "skills/in-progress/writing-fragments/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 52.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 2.5,
+      "workflow_quality_15": 3.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 4,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 11,
+      "checkboxes": 0,
+      "line_count": 79,
+      "approx_tokens": 909
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_in-progress_writing-shape",
+    "skill_name": "writing-shape",
+    "path": "skills/in-progress/writing-shape/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 60.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 11.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 6,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 79,
+      "approx_tokens": 1498
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_misc_git-guardrails-claude-code",
+    "skill_name": "git-guardrails-claude-code",
+    "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 61.0,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 4.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 4.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 8,
+      "code_blocks": 3,
+      "numbered_steps": 0,
+      "bullet_items": 7,
+      "checkboxes": 0,
+      "line_count": 95,
+      "approx_tokens": 602
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_misc_migrate-to-shoehorn",
+    "skill_name": "migrate-to-shoehorn",
+    "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODING",
+    "static_quality_score": 75.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 8.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.5,
+      "verification_15": 7.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 7,
+      "numbered_steps": 2,
+      "bullet_items": 12,
+      "checkboxes": 6,
+      "line_count": 118,
+      "approx_tokens": 727
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_misc_scaffold-exercises",
+    "skill_name": "scaffold-exercises",
+    "path": "skills/misc/scaffold-exercises/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 65.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.5,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 9.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 9,
+      "code_blocks": 5,
+      "numbered_steps": 8,
+      "bullet_items": 20,
+      "checkboxes": 0,
+      "line_count": 106,
+      "approx_tokens": 923
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_misc_setup-pre-commit",
+    "skill_name": "setup-pre-commit",
+    "path": "skills/misc/setup-pre-commit/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CODE_REVIEW",
+    "static_quality_score": 64.5,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 2.5,
+      "verification_15": 11.5,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 5,
+      "numbered_steps": 0,
+      "bullet_items": 12,
+      "checkboxes": 5,
+      "line_count": 91,
+      "approx_tokens": 587
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_grill-me",
+    "skill_name": "grill-me",
+    "path": "skills/productivity/grill-me/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 23.5,
+    "breakdown": {
+      "instruction_clarity_15": 0.0,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 2.5,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 7,
+      "approx_tokens": 41
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_grilling",
+    "skill_name": "grilling",
+    "path": "skills/productivity/grilling/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 50.5,
+    "breakdown": {
+      "instruction_clarity_15": 6.0,
+      "task_coverage_15": 3.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 30,
+      "approx_tokens": 523
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_handoff",
+    "skill_name": "handoff",
+    "path": "skills/productivity/handoff/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "CONTEXT_OPTIMIZATION",
+    "static_quality_score": 29.5,
+    "breakdown": {
+      "instruction_clarity_15": 3.5,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 16,
+      "approx_tokens": 239
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_teach",
+    "skill_name": "teach",
+    "path": "skills/productivity/teach/SKILL.md",
+    "classification_status": "PARTIALLY_IN_SCOPE",
+    "primary_category": "FRONTEND",
+    "static_quality_score": 58.5,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 11.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 3.5,
+      "verification_15": 4.5,
+      "dependencies_10": 10.0,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 12,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 25,
+      "checkboxes": 0,
+      "line_count": 140,
+      "approx_tokens": 2468
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_to-questionnaire",
+    "skill_name": "to-questionnaire",
+    "path": "skills/productivity/to-questionnaire/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 54.0,
+    "breakdown": {
+      "instruction_clarity_15": 9.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 5.0,
+      "workflow_quality_15": 10.5,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 54,
+      "approx_tokens": 739
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_wait-what",
+    "skill_name": "wait-what",
+    "path": "skills/productivity/wait-what/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 27.0,
+    "breakdown": {
+      "instruction_clarity_15": 3.5,
+      "task_coverage_15": 0.0,
+      "trigger_definition_15": 2.5,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 8.5,
+      "compatibility_8": 6.5,
+      "maintainability_7": 6.0
+    },
+    "metrics": {
+      "headings": 0,
+      "code_blocks": 0,
+      "numbered_steps": 0,
+      "bullet_items": 0,
+      "checkboxes": 0,
+      "line_count": 7,
+      "approx_tokens": 100
+    },
+    "validation_status": "VALID_WITH_WARNINGS"
+  },
+  {
+    "skill_id": "mattpocock__skills__skills_productivity_writing-for-agents",
+    "skill_name": "writing-for-agents",
+    "path": "skills/productivity/writing-for-agents/SKILL.md",
+    "classification_status": "OUT_OF_SCOPE",
+    "primary_category": "NONE",
+    "static_quality_score": 71.0,
+    "breakdown": {
+      "instruction_clarity_15": 11.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 11.0,
+      "workflow_quality_15": 9.0,
+      "verification_15": 0.0,
+      "dependencies_10": 10.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 7,
+      "code_blocks": 0,
+      "numbered_steps": 3,
+      "bullet_items": 15,
+      "checkboxes": 0,
+      "line_count": 81,
+      "approx_tokens": 2740
+    },
+    "validation_status": "VALID"
+  }
+]

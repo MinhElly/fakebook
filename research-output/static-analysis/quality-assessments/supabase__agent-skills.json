@@ -1,0 +1,58 @@
+[
+  {
+    "skill_id": "supabase__agent-skills__skills_supabase-postgres-best-practices",
+    "skill_name": "supabase-postgres-best-practices",
+    "path": "skills/supabase-postgres-best-practices/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 49.5,
+    "breakdown": {
+      "instruction_clarity_15": 13.5,
+      "task_coverage_15": 7.0,
+      "trigger_definition_15": 10.0,
+      "workflow_quality_15": 0.0,
+      "verification_15": 0.0,
+      "dependencies_10": 4.0,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 5,
+      "code_blocks": 1,
+      "numbered_steps": 0,
+      "bullet_items": 17,
+      "checkboxes": 0,
+      "line_count": 64,
+      "approx_tokens": 823
+    },
+    "validation_status": "VALID"
+  },
+  {
+    "skill_id": "supabase__agent-skills__skills_supabase",
+    "skill_name": "supabase",
+    "path": "skills/supabase/SKILL.md",
+    "classification_status": "IN_SCOPE",
+    "primary_category": "DATABASE",
+    "static_quality_score": 86.0,
+    "breakdown": {
+      "instruction_clarity_15": 15.0,
+      "task_coverage_15": 15.0,
+      "trigger_definition_15": 13.0,
+      "workflow_quality_15": 12.5,
+      "verification_15": 8.0,
+      "dependencies_10": 7.5,
+      "compatibility_8": 8.0,
+      "maintainability_7": 7.0
+    },
+    "metrics": {
+      "headings": 10,
+      "code_blocks": 4,
+      "numbered_steps": 11,
+      "bullet_items": 24,
+      "checkboxes": 0,
+      "line_count": 155,
+      "approx_tokens": 3606
+    },
+    "validation_status": "VALID"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "category": "context-optimization",
+  "completed_at_utc": "2026-12-02T10:15:05.160331+00:00",
+  "total_runs": 18,
+  "summary_by_condition": {
+    "BASELINE": {
+      "n": 3,
+      "mean_score": 99.19,
+      "min_score": 97.87,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 30567,
+      "mean_output_tokens": 8093,
+      "all_activated_or_clean": true
+    },
+    "addyosmani_context-engineering": {
+      "n": 3,
+      "mean_score": 99.75,
+      "min_score": 99.26,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 48407,
+      "mean_output_tokens": 11070,
+      "all_activated_or_clean": false
+    },
+    "muratcankoylan_context-compression": {
+      "n": 3,
+      "mean_score": 99.64,
+      "min_score": 98.91,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 49084,
+      "mean_output_tokens": 10258,
+      "all_activated_or_clean": false
+    },
+    "muratcankoylan_context-optimization": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 35650,
+      "mean_output_tokens": 9633,
+      "all_activated_or_clean": false
+    },
+    "JuliusBrussee_caveman": {
+      "n": 3,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 26765,
+      "mean_output_tokens": 8353,
+      "all_activated_or_clean": false
+    },
+    "DietrichGebert_ponytail": {
+      "n": 3,
+      "mean_score": 99.73,
+      "min_score": 99.19,
+      "max_score": 100.0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 30529,
+      "mean_output_tokens": 8836,
+      "all_activated_or_clean": false
+    }
+  }
+}
